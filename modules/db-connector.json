@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/db-connector",
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "architecture": {
     "note": "Opens one database connection and shares it with every module. You can change the database, the limits, or bring your own connection.",
     "frame": "db-connector",
