@@ -42,3 +42,27 @@ func TestStaticPages(t *testing.T) {
 		t.Error("static page has live test controls")
 	}
 }
+
+func TestPrivateModules(t *testing.T) {
+	modules := []mdengine.Module{{Name: "auth-api"}, {Name: "pdf-engine"}, {Name: "zeta"}}
+	public, err := Page{Home: true, Static: true, Modules: modules}.Render()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if text := string(public); strings.Contains(text, "/modules/pdf-engine") || !strings.Contains(text, `<span class="mod private" data-find="pdf-engine">`) || strings.Index(text, ">pdf-engine <") < strings.Index(text, ">zeta<") {
+		t.Error("public site: a private module must be a gray name below the others")
+	}
+	own, err := Page{Home: true, Modules: modules}.Render()
+	if err != nil || !strings.Contains(string(own), `<a class="mod private" href="/modules/pdf-engine"`) {
+		t.Errorf("own app: the private module has no link: %v", err)
+	}
+	for source, ok := range map[string]bool{
+		`{"module":"github.com/SORNISITH/x","private":true}`:                    true,
+		`{"module":"github.com/SORNISITH/x","private":true,"version":"v0.1.0"}`: false,
+		`{"module":"github.com/you/x","private":true}`:                          false,
+	} {
+		if _, err := ParseEntry([]byte(source)); (err == nil) != ok {
+			t.Errorf("%s: %v", source, err)
+		}
+	}
+}

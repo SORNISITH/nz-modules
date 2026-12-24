@@ -172,7 +172,7 @@ func drawings(graphs []Graph, modules []mdengine.Module, base string) []drawing 
 				b.Class, b.Link = "open", addURL(slot+"-yourname")
 			case open:
 				b.Class, b.Link = "ready", base+"/modules/"+versions[0].Name
-				b.Sub = count(short(versions[0].Name), len(versions)-1)
+				b.Sub = count(cut(versions[0].Name, 17), len(versions)-1)
 			default:
 				b.Class = "ready"
 				b.Sub = count(n.Sub, len(versions)-1)
@@ -225,14 +225,6 @@ func count(text string, others int) string {
 		return text
 	}
 	return fmt.Sprintf("%s +%d", text, others)
-}
-
-// short [Private]: cuts a name to the width of a box.
-func short(name string) string {
-	if len(name) > 17 {
-		return name[:16] + "…"
-	}
-	return name
 }
 
 // wire [Private]: returns the SVG path from one box to another.

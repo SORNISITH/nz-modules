@@ -11,7 +11,7 @@ search.oninput = () => {
 };
 search.onkeydown = e => {
   if (e.key === 'Escape') { search.value = ''; search.oninput(); search.blur(); }
-  if (e.key === 'Enter') links.find(a => !a.hidden)?.click();
+  if (e.key === 'Enter') links.find(a => a.href && !a.hidden)?.click();
 };
 document.addEventListener('keydown', e => {
   if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return;

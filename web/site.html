@@ -9,7 +9,7 @@
         {{end}}</svg></div>
     </div>
     {{end}}{{end}}{{define "links"}}<span class="btns"><button type="button" class="icon copy" data-copy="{{.Path}}" title="Copy import path" aria-label="Copy import path of {{.Name}}"><svg class="i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9h12v12H9z"/><path d="M5 15H3V3h12v2"/></svg><svg class="i-done" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg></button>{{if .RepoURL}}<a class="btn icon" href="{{.RepoURL}}" target="_blank" rel="noreferrer" title="Open on GitHub" aria-label="Open {{.Name}} on GitHub"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.8c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>{{end}}</span>{{end}}<!doctype html>
-<html lang="en">
+<html lang="en" style="--scale:{{.Scale}}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>{{if .Title}}{{.Title}} · {{end}}NZ G0-MODULE</title>
@@ -25,8 +25,8 @@
     {{if .Home}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/draw"{{if .Draw}} class="active" aria-current="page"{{end}}>Draw architecture</a>
     <div class="navtitle">Modules</div>
-    {{range .Modules}}{{$open := eq .Name $.Title}}
-    <a class="mod{{if $open}} active{{end}}" href="{{$.Base}}/modules/{{.Name}}" data-find="{{.Name}} {{.Path}}"{{if $open}} aria-current="page"{{end}}>{{.Name}}{{if and $.Static (not (official .Path))}} <small>community</small>{{end}}</a>
+    {{range .Menu}}{{$open := eq .Name $.Title}}
+    {{if .Link}}<a class="mod{{if .Private}} private{{end}}{{if $open}} active{{end}}" href="{{$.Base}}/modules/{{.Name}}" data-find="{{.Name}} {{.Path}}"{{if $open}} aria-current="page"{{end}}>{{.Name}}{{if .Private}} <small>private</small>{{else if and $.Static (not (official .Path))}} <small>community</small>{{end}}</a>{{else}}<span class="mod private" data-find="{{.Name}}">{{.Name}} <small>private</small></span>{{end}}
     {{if $open}}<div class="sections">{{range $.Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     {{end}}
     <p class="muted" id="no-match" hidden>No matching modules.</p>
@@ -56,7 +56,7 @@
       <li>Follow the pattern: <code>New(Config{...})</code>, then <code>Init()</code> returns an error. Another version of a ready part must implement its interface, see <a href="#readme-extend-it">Extend it</a>.</li>
       <li>Name it after the part: <code>auth-api-mongo</code>, <code>auth-perm-simple</code>, <code>router-fiber</code>, <code>cache-redis</code>. Then it shows up in the drawings by itself.</li>
       <li>Your module needs a public GitHub repo with <code>go.mod</code>, <code>README.md</code>, <code>LICENSE</code> and a version tag like <code>v0.1.0</code>.</li>
-      <li>Optional: <a href="{{.Base}}/draw">draw its architecture</a> with drag and drop. It makes the file for you.</li>
+      <li>Optional: <a href="{{.Base}}/draw">draw its architecture</a> with drag and drop. It makes the file for you. Without a drawing, the site makes a basic one from your code.</li>
       <li>Press the button, change the file name, the module and the version, then send the pull request.</li>
       <li>We read it. After the merge your module is in the menu.</li>
     </ol></div>
@@ -91,7 +91,7 @@
   <p class="meta"><span>{{if or (not $.Static) (official .Path)}}Official{{else}}Community{{end}}</span><span>Version {{.Version}}</span><span>Released {{or .ReleaseDate "—"}}</span><span>{{.Path}}</span></p>
   {{if $.Drawings}}
   <section class="panel" id="architecture">
-    <div class="ph"><span>Architecture</span><span class="legend"><span class="k ready">inside the module</span><span class="k yours">you can change it</span><a href="{{$.Base}}/draw#{{.Name}}">Edit a copy</a></span></div>
+    <div class="ph"><span>Architecture</span><span class="legend"><span class="k ready">inside the module</span><span class="k yours">you can change it</span><a href="{{$.DrawURL}}">{{if $.Auto}}Draw a better one{{else}}Edit a copy{{end}}</a></span></div>
     {{template "graphs" $}}
   </section>
   {{end}}

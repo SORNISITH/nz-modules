@@ -25,6 +25,8 @@ type Entry struct {
 	Module       string `json:"module"`
 	Version      string `json:"version"`
 	Architecture *Graph `json:"architecture"`
+	// Private: true -> only a gray name in the menu
+	Private bool `json:"private,omitempty"`
 }
 
 // ParseEntry [Public]: reads and checks one module file.
@@ -37,6 +39,12 @@ func ParseEntry(source []byte) (Entry, error) {
 	}
 	if !validModule.MatchString(e.Module) {
 		return e, errors.New(`"module" must look like github.com/you/my-module`)
+	}
+	if e.Private {
+		if !Official(e.Module) || e.Version != "" || e.Architecture != nil {
+			return e, errors.New(`"private" is only for official modules, without version and architecture`)
+		}
+		return e, nil
 	}
 	if !validVersion.MatchString(e.Version) {
 		return e, errors.New(`"version" must look like v0.1.0`)

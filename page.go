@@ -9,12 +9,15 @@ package nzmodules
 import (
 	"bytes"
 	_ "embed"
+	"encoding/json"
+	"errors"
 	"fmt"
 	"html"
 	"html/template"
 	"net/url"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	mdengine "github.com/SORNISITH/md-engine"
@@ -56,10 +59,36 @@ type Page struct {
 	Base string
 	// Static: true -> no test button, README files link to GitHub
 	Static bool
+	// Scale: 1.5 (default) -> size of everything, 0.5 to 3; small screens keep 1
+	Scale float64
 }
 
 // section [Private]: one link under the open page in the left menu.
 type section struct{ ID, Title string }
+
+// menuItem [Private]: one module in the left menu; no Link gives only the name.
+type menuItem struct {
+	Name, Path    string
+	Private, Link bool
+}
+
+// menu [Private]: returns the public modules, then the private ones.
+func (p Page) menu(all map[string]Entry) []menuItem {
+	var public, private []menuItem
+	for _, m := range p.Modules {
+		if !all[m.Name].Private {
+			public = append(public, menuItem{Name: m.Name, Path: m.Path, Link: true})
+		}
+	}
+	for name, e := range all {
+		if e.Private {
+			here := slices.ContainsFunc(p.Modules, func(m mdengine.Module) bool { return m.Name == name })
+			private = append(private, menuItem{Name: name, Private: true, Link: here && !p.Static})
+		}
+	}
+	slices.SortFunc(private, func(a, b menuItem) int { return strings.Compare(a.Name, b.Name) })
+	return append(public, private...)
+}
 
 // view [Private]: Page plus the values the template needs.
 type view struct {
@@ -69,6 +98,9 @@ type view struct {
 	Readme   template.HTML
 	AddURL   string
 	Drawings []drawing
+	Menu     []menuItem
+	Auto     bool
+	DrawURL  string
 	Part     string
 	Versions []mdengine.Module
 	CSS      template.CSS
@@ -79,7 +111,14 @@ type view struct {
 
 // Render [Public]: returns the page as HTML.
 func (p Page) Render() ([]byte, error) {
-	v := view{Page: p, AddURL: addURL("my-module"), CSS: template.CSS(siteCSS), JS: template.JS(siteJS)}
+	if p.Scale == 0 {
+		p.Scale = 1.5
+	}
+	if !(p.Scale >= 0.5 && p.Scale <= 3) {
+		return nil, errors.New("nz-modules: Scale must be 0.5 to 3")
+	}
+	all := entries()
+	v := view{Page: p, Menu: p.menu(all), AddURL: addURL("my-module"), CSS: template.CSS(siteCSS), JS: template.JS(siteJS)}
 	switch {
 	case p.Home:
 		home, err := mdengine.RenderMarkdown(homeMarkdown)
@@ -91,12 +130,23 @@ func (p Page) Render() ([]byte, error) {
 		v.Drawings = drawings(graphs, p.Modules, p.Base)
 		v.Sections = append(append([]section{{"architecture", "Architecture"}}, v.Sections...), section{"add", "Add your module"})
 	case p.Draw:
-		v.Title, v.DrawJS, v.Entries = "Draw architecture", template.JS(drawJS), entries()
+		v.Title, v.DrawJS, v.Entries = "Draw architecture", template.JS(drawJS), all
 	case p.Module != nil:
 		v.Title = p.Module.Name
 		var readme string
 		readme, v.Sections = readmeSections(p.Module.ReadmeHTML)
-		if g := entries()[p.Module.Name].Architecture; g != nil {
+		g := all[p.Module.Name].Architecture
+		v.DrawURL = p.Base + "/draw#" + p.Module.Name
+		if g == nil {
+			if g = autoArchitecture(*p.Module, p.Modules); g != nil {
+				source, err := json.Marshal(Entry{Module: p.Module.Path, Version: p.Module.Version, Architecture: g})
+				if err != nil {
+					return nil, err
+				}
+				v.Auto, v.DrawURL = true, p.Base+"/draw#"+url.PathEscape(string(source))
+			}
+		}
+		if g != nil {
 			g.Name = p.Module.Name
 			v.Drawings = drawings([]Graph{*g}, p.Modules, p.Base)
 			v.Sections = append([]section{{"architecture", "Architecture"}}, v.Sections...)

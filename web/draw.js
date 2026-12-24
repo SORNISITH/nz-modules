@@ -290,6 +290,8 @@
   try { saved = localStorage.getItem(KEY); } catch {}
   try { d = read(saved || EMPTY); } catch { d = read(EMPTY); }
   render();
-  const wanted = decodeURIComponent(location.hash.slice(1));
-  if (Object.hasOwn(entries, wanted)) { load(JSON.stringify(entries[wanted])); history.replaceState(null, '', location.pathname); }
+  let wanted = '';
+  try { wanted = decodeURIComponent(location.hash.slice(1)); } catch {}
+  if (Object.hasOwn(entries, wanted)) wanted = JSON.stringify(entries[wanted]);
+  if (wanted.startsWith('{')) { load(wanted); history.replaceState(null, '', location.pathname); }
 }

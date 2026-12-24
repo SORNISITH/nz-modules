@@ -21,7 +21,13 @@ Holds one small file per module and builds the public NZ G0-MODULE website from 
 | version tag | `v0.1.0` |
 | `endpoints.json` | optional |
 
-Optional drawing for your module page, in the same file. Make it with drag and drop on the `/draw` page, or write it:
+Private module of the owner: a gray name in the menu, no page, nothing is downloaded:
+
+```json
+{"module": "github.com/SORNISITH/pdf-engine", "private": true}
+```
+
+Optional drawing for your module page, in the same file. Make it with drag and drop on the `/draw` page, or write it. Without it, the site makes a basic one from `Config`, `endpoints.json` and `go.mod`:
 
 ```json
 "architecture": {
@@ -69,6 +75,7 @@ go run ./cmd/build -out public -local ..            # build from local folders
 | `Modules` | `[]mdengine.Module` | left menu and module list |
 | `Base` | `string` | `""`; `"/nz-modules"` on GitHub Pages |
 | `Static` | `bool` | `false`; `true` = no test button |
+| `Scale` | `float64` | `1.5`; `1` = normal size, `0.5` to `3`; screens under 1000px always `1` |
 
 ## Custom
 

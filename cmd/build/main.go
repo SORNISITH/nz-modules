@@ -38,14 +38,15 @@ func main() {
 	out := flag.String("out", "public", "output folder")
 	base := flag.String("base", "", "path before every link")
 	local := flag.String("local", "", "read modules from folders here, not from the internet")
+	scale := flag.Float64("scale", 1.5, "size of the pages, 0.5 to 3")
 	flag.Parse()
-	if err := run(*out, *base, *local, flag.Args()); err != nil {
+	if err := run(*out, *base, *local, *scale, flag.Args()); err != nil {
 		log.Fatal(err)
 	}
 }
 
 // run [Private]: loads the modules and writes the pages.
-func run(out, base, local string, check []string) error {
+func run(out, base, local string, scale float64, check []string) error {
 	files, err := filepath.Glob("modules/*")
 	if err != nil {
 		return err
@@ -66,6 +67,10 @@ func run(out, base, local string, check []string) error {
 		if err == nil && seen[e.Module] != "" {
 			err = fmt.Errorf("%s is already in %s", e.Module, seen[e.Module])
 		}
+		if err == nil && e.Private {
+			log.Printf("private %s: only the name", e.name)
+			continue
+		}
 		var module mdengine.Module
 		if err == nil {
 			seen[e.Module] = file
@@ -85,7 +90,7 @@ func run(out, base, local string, check []string) error {
 		return err
 	}
 	slices.SortFunc(modules, func(a, b mdengine.Module) int { return strings.Compare(a.Name, b.Name) })
-	return write(out, base, modules)
+	return write(out, base, scale, modules)
 }
 
 // readEntry [Private]: reads and checks one module file.
@@ -141,7 +146,7 @@ func load(e entry, dir, local string) (mdengine.Module, error) {
 	if !hasLicense(module.Files) {
 		return none, errors.New("LICENSE is missing")
 	}
-	module.Name, module.Version = e.name, e.Version
+	module.Name, module.Version, module.Dir = e.name, e.Version, filepath.Join(root, e.name)
 	if released != "" {
 		module.ReleaseDate = released
 	}
@@ -186,7 +191,7 @@ func download(e entry) (dir, released string, err error) {
 }
 
 // write [Private]: writes every page to the output folder.
-func write(out, base string, modules []mdengine.Module) error {
+func write(out, base string, scale float64, modules []mdengine.Module) error {
 	pages := map[string]nzmodules.Page{"index.html": {Home: true}, "404.html": {}, filepath.Join("draw", "index.html"): {Draw: true}}
 	for i := range modules {
 		pages[filepath.Join("modules", modules[i].Name, "index.html")] = nzmodules.Page{Module: &modules[i]}
@@ -195,7 +200,7 @@ func write(out, base string, modules []mdengine.Module) error {
 		return err
 	}
 	for name, page := range pages {
-		page.Modules, page.Base, page.Static = modules, strings.TrimRight(base, "/"), true
+		page.Modules, page.Base, page.Static, page.Scale = modules, strings.TrimRight(base, "/"), true, scale
 		body, err := page.Render()
 		if err != nil {
 			return err
