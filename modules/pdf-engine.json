@@ -1,4 +1,21 @@
 {
   "module": "github.com/SORNISITH/pdf-engine",
-  "private": true
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Shows PDF files page by page in the browser. You can change where the files come from, who may read them and the program that draws the pages.",
+    "frame": "pdf-engine",
+    "from": 1,
+    "to": 4,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Browser", "text": "reads a page"},
+      {"col": 1, "row": 1, "kind": "custom", "title": "Who may read?", "text": "Config.Middleware"},
+      {"col": 2, "row": 1, "kind": "part", "title": "Viewer", "text": "page, zoom, jump"},
+      {"col": 3, "row": 1, "kind": "custom", "title": "Page to SVG", "text": "Config.Renderer"},
+      {"col": 5, "row": 1, "kind": "out", "title": "Poppler", "text": "on your server"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "Which file?", "text": "Config.Source"},
+      {"col": 5, "row": 0, "kind": "out", "title": "PDF files", "text": "folder or your own"},
+      {"col": 3, "row": 2, "kind": "part", "title": "Page cache", "text": "Config.CacheDir"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 2], [5, 6], [3, 7]]
+  }
 }

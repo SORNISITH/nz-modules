@@ -76,7 +76,7 @@ func TestCommunityVersions(t *testing.T) {
 }
 
 func TestModuleArchitecture(t *testing.T) {
-	for _, name := range []string{"auth-api", "auth-perm", "auth-perm-ui", "auth-ui", "db-connector", "error-ui", "file-api", "job-api", "mail-api", "md-engine", "pay-api"} {
+	for _, name := range []string{"auth-api", "auth-perm", "auth-perm-ui", "auth-ui", "db-connector", "error-ui", "file-api", "job-api", "mail-api", "md-engine", "pay-api", "pdf-engine"} {
 		if entries()[name].Architecture == nil {
 			t.Errorf("%s has no drawing", name)
 			continue

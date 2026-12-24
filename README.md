@@ -24,7 +24,7 @@ Holds one small file per module and builds the public NZ G0-MODULE website from 
 Private module of the owner: a gray name in the menu, no page, nothing is downloaded:
 
 ```json
-{"module": "github.com/SORNISITH/pdf-engine", "private": true}
+{"module": "github.com/SORNISITH/my-module", "private": true}
 ```
 
 Optional drawing for your module page, in the same file. Make it with drag and drop on the `/draw` page, or write it. Without it, the site makes a basic one from `Config`, `endpoints.json` and `go.mod`:
