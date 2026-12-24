@@ -133,3 +133,6 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 .loading::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.6em;border:2px solid #fff;border-top-color:transparent;border-radius:50%;vertical-align:-.1em;animation:turn .8s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){.loading::before{animation:none}}
+.mark{width:1.05em;height:1.05em;vertical-align:-.15em}
+.mark.official,.by.official{color:#1f5fa8}.mark.community,.by.community{color:var(--muted)}
+.by{font-weight:bold}

@@ -66,3 +66,23 @@ func TestPrivateModules(t *testing.T) {
 		}
 	}
 }
+
+func TestOfficialAndCommunityMarks(t *testing.T) {
+	ours := mdengine.Module{Name: "auth-api", Path: "github.com/SORNISITH/auth-api", Version: "v0.1.0"}
+	theirs := mdengine.Module{Name: "auth-api-mongo", Path: "github.com/someone/auth-api-mongo", Version: "v0.1.0"}
+	for name, c := range map[string]struct {
+		module     mdengine.Module
+		want, deny string
+	}{
+		"official":  {ours, `class="by official"`, `class="by community"`},
+		"community": {theirs, `class="by community"`, `class="by official"`},
+	} {
+		body, err := Page{Module: &c.module, Modules: []mdengine.Module{ours, theirs}, Static: true}.Render()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if html := string(body); !strings.Contains(html, c.want) || strings.Contains(html, c.deny) || !strings.Contains(html, "SOR NISITH, Cambodia") {
+			t.Errorf("%s: wrong mark or footer", name)
+		}
+	}
+}
