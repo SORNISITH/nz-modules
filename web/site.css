@@ -29,6 +29,7 @@ h1{font:bold 1.125rem var(--font);margin:0 0 .75rem}
 
 /* page */
 .page{margin-left:var(--side)}
+main:focus{outline:none}
 main{padding:1rem 1.125rem;min-height:calc(100vh - 3.0625rem)}
 footer{color:var(--muted);font-size:.6875rem;padding:1rem 1.125rem}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.375rem;flex-wrap:wrap}.toolbar h1{margin:0}

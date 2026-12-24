@@ -5,7 +5,7 @@
   const entries = JSON.parse($('entries').textContent), svg = $('canvas');
   const EMPTY = '{"module":"github.com/YOUR-NAME/my-module","version":"v0.1.0"}';
   let d, pick = {}, drag = null, typing = null, edit = null;
-  const past = [];
+  const past = [], { signal } = page;
 
   const el = (tag, attrs, ...children) => {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -227,7 +227,7 @@
     if (drag.box !== undefined) svg.querySelector(`[data-box="${drag.box}"]`).setAttribute('transform', `translate(${p.x - drag.start.x} ${p.y - drag.start.y})`);
     target.setAttribute('visibility', cell ? 'visible' : 'hidden');
     if (cell) { target.setAttribute('x', X(cell.col)); target.setAttribute('y', Y(cell.row)); }
-  });
+  }, { signal });
   document.addEventListener('pointerup', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const { box, add: kind, line, moved, again } = drag, p = point(e), cell = cellAt(p);
@@ -239,8 +239,8 @@
     } else if (!cell) render();
     else if (kind) { $('target').setAttribute('visibility', 'hidden'); add(kind, cell.col, cell.row); }
     else place(d.boxes[box], cell.col, cell.row);
-  });
-  document.addEventListener('pointercancel', () => { if (drag) { drag = null; render(); } });
+  }, { signal });
+  document.addEventListener('pointercancel', () => { if (drag) { drag = null; render(); } }, { signal });
 
   svg.addEventListener('focusin', e => {
     const box = e.target.closest('[data-box]');
@@ -266,7 +266,7 @@
     if (e.target.closest('input,select')) return;
     if (e.key === 'Delete' || e.key === 'Backspace') { if (pick.box !== undefined || pick.line !== undefined) { e.preventDefault(); remove(); } }
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key === 'z') { e.preventDefault(); undo(); }
-  });
+  }, { signal });
 
   const field = (id, edit) => { $(id).oninput = e => change(() => edit(e.target.value), e.target); $(id).onblur = () => { typing = null; }; };
   field('draw-module', v => { d.module = v.trim(); });
