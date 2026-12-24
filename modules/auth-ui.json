@@ -1,0 +1,22 @@
+{
+  "module": "github.com/SORNISITH/auth-ui",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Ready login pages that send their forms to a login module. You can change the look, the addresses and the buttons.",
+    "frame": "auth-ui",
+    "from": 1,
+    "to": 3,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Browser", "text": "opens /login"},
+      {"col": 1, "row": 1, "kind": "custom", "title": "Addresses", "text": "Config.Path"},
+      {"col": 2, "row": 1, "kind": "part", "title": "Pages", "text": "login, register, ..."},
+      {"col": 3, "row": 1, "kind": "part", "title": "Forms", "text": "sent to the backend"},
+      {"col": 5, "row": 1, "kind": "auth-api", "title": "Login", "text": "auth-api"},
+      {"col": 1, "row": 0, "kind": "custom", "title": "Theme", "text": "Style.Theme"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "Colors", "text": "Style.Primary, ..."},
+      {"col": 1, "row": 2, "kind": "custom", "title": "Font and corners", "text": "Style.Font, Radius"},
+      {"col": 2, "row": 2, "kind": "custom", "title": "Login buttons", "text": "Path.Providers"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 2], [6, 2], [7, 2], [8, 2]]
+  }
+}

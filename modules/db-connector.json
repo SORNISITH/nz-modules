@@ -1,0 +1,24 @@
+{
+  "module": "github.com/SORNISITH/db-connector",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Opens one database connection and shares it with every module. You can change the database, the limits, or bring your own connection.",
+    "frame": "db-connector",
+    "from": 1,
+    "to": 3.33,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Settings", "text": "DB_DIALECT, DB_DSN"},
+      {"col": 1, "row": 1, "kind": "custom", "title": "Config", "text": "Config.DSN"},
+      {"col": 2.17, "row": 1, "kind": "part", "title": "Connector", "text": "opens and checks"},
+      {"col": 3.33, "row": 1, "kind": "part", "title": "Shared handle", "text": "*sql.DB"},
+      {"col": 5, "row": 0, "kind": "out", "title": "SQLite", "text": "one file"},
+      {"col": 5, "row": 1, "kind": "out", "title": "PostgreSQL", "text": "server"},
+      {"col": 5, "row": 2, "kind": "out", "title": "MySQL", "text": "server"},
+      {"col": 2.17, "row": 0, "kind": "custom", "title": "Own connection", "text": "Config.DB"},
+      {"col": 1, "row": 0, "kind": "custom", "title": "Driver", "text": "Config.DriverName"},
+      {"col": 1, "row": 2, "kind": "custom", "title": "Limits", "text": "Config.MaxOpenConns"},
+      {"col": 3.33, "row": 2, "kind": "part", "title": "Health check", "text": "StatusHandler()"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [3, 6], [7, 2], [8, 2], [9, 2], [3, 10]]
+  }
+}

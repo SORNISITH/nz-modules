@@ -1,0 +1,26 @@
+{
+  "module": "github.com/SORNISITH/auth-api",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Checks who the user is and keeps them signed in. You can swap the pages, the storage, the login providers and the messages.",
+    "frame": "auth-api",
+    "from": 1,
+    "to": 4,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Browser or app", "text": "form, token"},
+      {"col": 1, "row": 1, "kind": "part", "title": "Requests", "text": "login, sign-up"},
+      {"col": 2, "row": 1, "kind": "part", "title": "Accounts", "text": "password check"},
+      {"col": 3, "row": 1, "kind": "part", "title": "Sessions", "text": "cookie or JWT"},
+      {"col": 4, "row": 1, "kind": "custom", "title": "User storage", "text": "Config.Database"},
+      {"col": 5, "row": 1, "kind": "db-connector", "title": "Database", "text": "db-connector"},
+      {"col": 1, "row": 0, "kind": "custom", "title": "Login pages", "text": "Config.UI"},
+      {"col": 1, "row": 2, "kind": "custom", "title": "Page addresses", "text": "Config.Routes"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "Google and more", "text": "Config.Providers"},
+      {"col": 2, "row": 2, "kind": "custom", "title": "Reset message", "text": "Config.ResetNotifier"},
+      {"col": 3, "row": 0, "kind": "custom", "title": "Session type", "text": "Config.SessionMode"},
+      {"col": 3, "row": 2, "kind": "part", "title": "Route guard", "text": "RequireAuth()"},
+      {"col": 5, "row": 2, "kind": "out", "title": "Your handlers", "text": "signed-in user"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [6, 1], [7, 1], [8, 2], [2, 9], [10, 3], [3, 11], [11, 12]]
+  }
+}

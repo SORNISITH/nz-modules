@@ -1,0 +1,25 @@
+{
+  "module": "github.com/SORNISITH/error-ui",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Shows a clean page when something goes wrong. You can change the text, the buttons, the style, or draw the whole page yourself.",
+    "frame": "error-ui",
+    "from": 1,
+    "to": 4,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Request", "text": "wrong address"},
+      {"col": 1, "row": 1, "kind": "part", "title": "Catch errors", "text": "404, 405"},
+      {"col": 2, "row": 1, "kind": "custom", "title": "Text", "text": "Config.Pages"},
+      {"col": 3, "row": 1, "kind": "custom", "title": "Design", "text": "Config.UI"},
+      {"col": 4, "row": 1, "kind": "part", "title": "Error page", "text": "right status code"},
+      {"col": 5, "row": 1, "kind": "out", "title": "Browser", "text": "HTML"},
+      {"col": 1, "row": 2, "kind": "part", "title": "Preview", "text": "/errors/404"},
+      {"col": 1, "row": 0, "kind": "out", "title": "Your handler", "text": "Forbidden(c)"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "Buttons", "text": "Config.HomeURL"},
+      {"col": 2, "row": 2, "kind": "custom", "title": "Name", "text": "Config.Brand"},
+      {"col": 3, "row": 0, "kind": "custom", "title": "Built-in style", "text": "Config.Style"},
+      {"col": 4, "row": 0, "kind": "custom", "title": "Do it yourself", "text": "Config.Renderer"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 6], [7, 1], [8, 2], [9, 2], [10, 3], [11, 4]]
+  }
+}

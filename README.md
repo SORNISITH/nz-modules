@@ -1,0 +1,89 @@
+# nz-modules: list of Go modules and their website
+
+Holds one small file per module and builds the public NZ G0-MODULE website from them. Send a pull request to add your own module; it appears on the site after the merge.
+
+## Configuration
+
+`modules/my-module.json`:
+
+```json
+{
+  "module": "github.com/you/my-module",
+  "version": "v0.1.0"
+}
+```
+
+| Needed in your repo | Example |
+| --- | --- |
+| `go.mod` | `module github.com/you/my-module` |
+| `README.md` | shown on the module page |
+| `LICENSE` | MIT |
+| version tag | `v0.1.0` |
+| `endpoints.json` | optional |
+
+Optional drawing for your module page, in the same file. Make it with drag and drop on the `/draw` page, or write it:
+
+```json
+"architecture": {
+  "note": "What it does and what you can change.",
+  "frame": "my-module", "from": 1, "to": 2,
+  "boxes": [
+    {"col": 0, "row": 1, "kind": "out", "title": "Request", "text": "GET /x"},
+    {"col": 1, "row": 1, "kind": "part", "title": "My part", "text": "what it does"},
+    {"col": 2, "row": 1, "kind": "custom", "title": "Storage", "text": "Config.Store"}
+  ],
+  "lines": [[0, 1], [1, 2]]
+}
+```
+
+| Key | Value |
+| --- | --- |
+| `col`, `row` | 0 to 5, 0 to 2 |
+| `kind` | `out` = outside, `part` = inside your module, `custom` = people can change it, or a module name like `auth-api` |
+| `title`, `text` | at most 16 and 20 letters |
+| `lines` | box numbers, the first box is 0 |
+| `from`, `to` | columns inside the frame |
+
+- New part or another version of a ready part: both are welcome.
+- Another version of a ready part: implement its interface, for example `authapi.Store`.
+- File name = part + your name: `auth-api-mongo.json`, `router-fiber.json`, `cache-redis.json`. The drawings then show it.
+- Pattern: `New(Config{...})`, then `Init() error`. No `log.Fatal`, no server start.
+- New version: change `version` in a new pull request.
+- Remove your module: delete its file in a new pull request.
+- Your module keeps its own license and stays yours.
+- Modules are only read, never run.
+
+```bash
+go run ./cmd/build modules/my-module.json           # check one file
+go run ./cmd/build -out public -base /nz-modules    # build the site
+go run ./cmd/build -out public -local ..            # build from local folders
+```
+
+### `nzmodules.Page`
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `Home` | `bool` | `false` |
+| `Draw` | `bool` | `false`; `true` = drawing editor |
+| `Module` | `*mdengine.Module` | `nil`; no `Home`, `Draw` or `Module` = not found page |
+| `Modules` | `[]mdengine.Module` | left menu and module list |
+| `Base` | `string` | `""`; `"/nz-modules"` on GitHub Pages |
+| `Static` | `bool` | `false`; `true` = no test button |
+
+## Custom
+
+| Change | File |
+| --- | --- |
+| Overview text and examples | `web/home.md` |
+| Overview drawings | `graphs.go` |
+| Module drawings | `modules/<name>.json`, editor `web/draw.js` |
+| Page | `web/site.html` |
+| Style | `web/site.css` |
+
+## API
+
+```go
+func (p Page) Render() ([]byte, error)
+func Official(modulePath string) bool
+func ParseEntry(source []byte) (Entry, error)
+```

@@ -1,0 +1,23 @@
+{
+  "module": "github.com/SORNISITH/md-engine",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Finds the Go modules in a folder and turns their README into web pages. You can change the folder, the file names, the renderer and the addresses.",
+    "frame": "md-engine",
+    "from": 1,
+    "to": 3,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Module folders", "text": "go.mod, README.md"},
+      {"col": 1, "row": 1, "kind": "part", "title": "Scanner", "text": "files, versions"},
+      {"col": 2, "row": 1, "kind": "custom", "title": "Renderer", "text": "Config.Render"},
+      {"col": 3, "row": 1, "kind": "part", "title": "JSON API", "text": "module list"},
+      {"col": 5, "row": 1, "kind": "out", "title": "Your website", "text": "HTML, JSON"},
+      {"col": 1, "row": 0, "kind": "custom", "title": "Folder", "text": "Config.Root"},
+      {"col": 1, "row": 2, "kind": "custom", "title": "File names", "text": "Config.ReadmeNames"},
+      {"col": 3, "row": 0, "kind": "custom", "title": "Address", "text": "Config.Prefix"},
+      {"col": 3, "row": 2, "kind": "part", "title": "Endpoint tests", "text": "endpoints.json"},
+      {"col": 2, "row": 2, "kind": "custom", "title": "Who may test", "text": "TestsMiddleware"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 1], [6, 1], [7, 3], [3, 8], [9, 8]]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "module": "github.com/SORNISITH/auth-perm-ui",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "A ready page to manage users and roles. You can change the address, the look and the API, or put it inside your own page.",
+    "frame": "auth-perm-ui",
+    "from": 1,
+    "to": 3,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Browser", "text": "admin opens page"},
+      {"col": 1, "row": 1, "kind": "custom", "title": "Address", "text": "Config.Prefix"},
+      {"col": 2, "row": 1, "kind": "part", "title": "Page", "text": "users and roles"},
+      {"col": 3, "row": 1, "kind": "custom", "title": "API address", "text": "Config.API"},
+      {"col": 5, "row": 1, "kind": "auth-perm", "title": "Permissions", "text": "auth-perm"},
+      {"col": 1, "row": 0, "kind": "custom", "title": "Theme", "text": "Config.Theme"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "Colors, font", "text": "Config.CSS"},
+      {"col": 1, "row": 2, "kind": "custom", "title": "Login link", "text": "Config.LoginURL"},
+      {"col": 2, "row": 2, "kind": "part", "title": "Component", "text": "<perm-manager>"},
+      {"col": 3, "row": 2, "kind": "out", "title": "Your own page", "text": "any HTML page"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 2], [6, 2], [7, 2], [8, 2], [8, 9]]
+  }
+}
