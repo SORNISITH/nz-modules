@@ -86,6 +86,7 @@ go run ./cmd/build -out public -local ..            # build from local folders
 | Module drawings | `modules/<name>.json`, editor `web/draw.js` |
 | Page | `web/site.html` |
 | Style | `web/site.css` |
+| Icon | `web/icon.svg` |
 
 ## API
 
@@ -93,4 +94,5 @@ go run ./cmd/build -out public -local ..            # build from local folders
 func (p Page) Render() ([]byte, error)
 func Official(modulePath string) bool
 func ParseEntry(source []byte) (Entry, error)
+var Icon []byte // SVG for GET /favicon.ico
 ```

@@ -17,7 +17,7 @@
       {"col": 3, "row": 0, "kind": "custom", "title": "Rule model", "text": "Config.ModelText"},
       {"col": 4, "row": 0, "kind": "part", "title": "Rule storage", "text": "roles, rules"},
       {"col": 5, "row": 0, "kind": "db-connector", "title": "Database", "text": "db-connector"},
-      {"col": 3, "row": 2, "kind": "part", "title": "Manager page", "text": "users and roles"},
+      {"col": 3, "row": 2, "kind": "auth-perm-ui", "title": "Manager page", "text": "Config.UI"},
       {"col": 4, "row": 2, "kind": "custom", "title": "Edit users", "text": "Config.UserAdmin"}
     ],
     "lines": [[0, 1], [1, 2], [2, 3], [4, 1], [5, 2], [2, 6], [2, 7], [7, 8], [8, 9], [2, 10], [10, 11]]

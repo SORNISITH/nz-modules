@@ -35,6 +35,11 @@ var siteJS string
 //go:embed web/draw.js
 var drawJS string
 
+// Icon [Public]: NZG icon as SVG, for GET /favicon.ico.
+//
+//go:embed web/icon.svg
+var Icon []byte
+
 //go:embed web/home.md
 var homeMarkdown string
 
@@ -107,6 +112,7 @@ type view struct {
 	JS       template.JS
 	DrawJS   template.JS
 	Entries  map[string]Entry
+	Icon     template.URL
 }
 
 // Render [Public]: returns the page as HTML.
@@ -118,7 +124,7 @@ func (p Page) Render() ([]byte, error) {
 		return nil, errors.New("nz-modules: Scale must be 0.5 to 3")
 	}
 	all := entries()
-	v := view{Page: p, Menu: p.menu(all), AddURL: addURL("my-module"), CSS: template.CSS(siteCSS), JS: template.JS(siteJS)}
+	v := view{Page: p, Menu: p.menu(all), AddURL: addURL("my-module"), CSS: template.CSS(siteCSS), JS: template.JS(siteJS), Icon: template.URL("data:image/svg+xml," + url.PathEscape(string(Icon)))}
 	switch {
 	case p.Home:
 		home, err := mdengine.RenderMarkdown(homeMarkdown)

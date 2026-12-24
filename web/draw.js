@@ -293,5 +293,6 @@
   let wanted = '';
   try { wanted = decodeURIComponent(location.hash.slice(1)); } catch {}
   if (Object.hasOwn(entries, wanted)) wanted = JSON.stringify(entries[wanted]);
-  if (wanted.startsWith('{')) { load(wanted); history.replaceState(null, '', location.pathname); }
+  const mine = d.boxes.length && !Object.values(entries).some(e => JSON.stringify(read(JSON.stringify(e))) === JSON.stringify(d));
+  if (wanted.startsWith('{')) { if (!mine || confirm('Replace your saved drawing with this one?')) load(wanted); history.replaceState(null, '', location.pathname); }
 }
