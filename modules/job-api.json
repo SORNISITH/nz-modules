@@ -1,0 +1,22 @@
+{
+  "module": "github.com/SORNISITH/job-api",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Saves jobs in your database and runs them in the background. You can change the workers, the tries and the time.",
+    "frame": "job-api",
+    "from": 1,
+    "to": 4,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Your code", "text": "Add(name, data)"},
+      {"col": 1, "row": 1, "kind": "part", "title": "Queue", "text": "saves the job"},
+      {"col": 2, "row": 1, "kind": "db-connector", "title": "Database", "text": "db-connector"},
+      {"col": 3, "row": 1, "kind": "part", "title": "Workers", "text": "take one job each"},
+      {"col": 4, "row": 1, "kind": "custom", "title": "Your function", "text": "Handle(name, fn)"},
+      {"col": 1, "row": 0, "kind": "part", "title": "Repeat", "text": "Every(name, time)"},
+      {"col": 3, "row": 0, "kind": "custom", "title": "Same time", "text": "Config.Workers"},
+      {"col": 4, "row": 0, "kind": "custom", "title": "Tries", "text": "Config.MaxTries"},
+      {"col": 3, "row": 2, "kind": "custom", "title": "Time limit", "text": "Config.Timeout"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 1], [6, 3], [7, 4], [8, 3]]
+  }
+}

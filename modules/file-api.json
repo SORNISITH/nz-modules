@@ -1,0 +1,22 @@
+{
+  "module": "github.com/SORNISITH/file-api",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Lets signed-in users upload and open files. You can change the login, the storage, the types and the limits.",
+    "frame": "file-api",
+    "from": 1,
+    "to": 4,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Browser", "text": "upload, open"},
+      {"col": 1, "row": 1, "kind": "custom", "title": "Who is it?", "text": "Config.Auth"},
+      {"col": 2, "row": 1, "kind": "part", "title": "Check", "text": "type, size, owner"},
+      {"col": 3, "row": 1, "kind": "custom", "title": "Storage", "text": "Config.Store"},
+      {"col": 5, "row": 1, "kind": "out", "title": "Files", "text": "folder or cloud"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "Types", "text": "Config.Types"},
+      {"col": 2, "row": 2, "kind": "custom", "title": "Limits", "text": "Config.MaxSize"},
+      {"col": 3, "row": 2, "kind": "part", "title": "File list", "text": "name, owner"},
+      {"col": 5, "row": 2, "kind": "db-connector", "title": "Database", "text": "db-connector"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 2], [6, 2], [2, 7], [7, 8]]
+  }
+}

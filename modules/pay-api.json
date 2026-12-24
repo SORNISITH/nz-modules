@@ -1,0 +1,23 @@
+{
+  "module": "github.com/SORNISITH/pay-api",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Opens a payment page and saves who paid. You can change the payment company, the products and what happens after a payment.",
+    "frame": "pay-api",
+    "from": 1,
+    "to": 4,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Browser", "text": "buy, cancel"},
+      {"col": 1, "row": 1, "kind": "custom", "title": "Who is it?", "text": "Config.Auth"},
+      {"col": 2, "row": 1, "kind": "part", "title": "Checkout", "text": "makes the pay page"},
+      {"col": 3, "row": 1, "kind": "custom", "title": "Provider", "text": "Config.Provider"},
+      {"col": 5, "row": 1, "kind": "out", "title": "Stripe", "text": "or your own"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "Products", "text": "Config.Products"},
+      {"col": 4, "row": 2, "kind": "part", "title": "Webhook", "text": "checks and saves"},
+      {"col": 2, "row": 2, "kind": "part", "title": "Paid?", "text": "Require(product)"},
+      {"col": 3, "row": 2, "kind": "db-connector", "title": "Database", "text": "db-connector"},
+      {"col": 4, "row": 0, "kind": "custom", "title": "After payment", "text": "Config.OnChange"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 2], [4, 6], [6, 8], [8, 7], [6, 9]]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "module": "github.com/SORNISITH/mail-api",
+  "version": "v0.1.0",
+  "architecture": {
+    "note": "Sends one email through any SMTP server. You can change the server, or bring your own sender.",
+    "frame": "mail-api",
+    "from": 1,
+    "to": 3,
+    "boxes": [
+      {"col": 0, "row": 1, "kind": "out", "title": "Your code", "text": "Send(message)"},
+      {"col": 1, "row": 1, "kind": "part", "title": "Check", "text": "address, text"},
+      {"col": 2, "row": 1, "kind": "part", "title": "Build", "text": "text and HTML"},
+      {"col": 3, "row": 1, "kind": "part", "title": "Deliver", "text": "SMTP with TLS"},
+      {"col": 5, "row": 1, "kind": "out", "title": "Mail server", "text": "any SMTP provider"},
+      {"col": 1, "row": 0, "kind": "custom", "title": "Own sender", "text": "Config.Sender"},
+      {"col": 3, "row": 0, "kind": "custom", "title": "Server", "text": "Config.Host"},
+      {"col": 2, "row": 0, "kind": "custom", "title": "From", "text": "Config.From"}
+    ],
+    "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 1], [6, 3], [7, 2]]
+  }
+}

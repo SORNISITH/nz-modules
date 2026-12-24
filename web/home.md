@@ -3,7 +3,7 @@
 Login, sign-up and a protected page:
 
 ```bash
-go get github.com/SORNISITH/auth-api@v0.1.0
+go get github.com/SORNISITH/auth-api@latest
 ```
 
 ```go
