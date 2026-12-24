@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/error-ui",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "architecture": {
     "note": "Shows a clean page when something goes wrong. You can change the text, the buttons, the style, or draw the whole page yourself.",
     "frame": "error-ui",

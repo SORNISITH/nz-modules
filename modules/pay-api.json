@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/pay-api",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "architecture": {
     "note": "Opens a payment page and saves who paid. You can change the payment company, the products and what happens after a payment.",
     "frame": "pay-api",
