@@ -30,8 +30,8 @@ h1{font:bold 1.125rem var(--font);margin:0 0 .75rem}
 /* page */
 .page{margin-left:var(--side)}
 main:focus{outline:none}
-main{padding:1rem 1.125rem;min-height:calc(100vh - 3.0625rem)}
-footer{color:var(--muted);font-size:.6875rem;padding:1rem 1.125rem}
+main{padding:1rem 1.125rem;min-height:100vh}
+footer{color:var(--muted);font-size:.6875rem;padding:.75rem .9375rem;border-top:1px solid var(--line2)}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.375rem;flex-wrap:wrap}.toolbar h1{margin:0}
 .meta{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:0 0 .75rem;color:var(--muted);font-size:.75rem;overflow-wrap:anywhere}
 
@@ -120,9 +120,9 @@ pre{padding:.5rem .625rem;margin:0;overflow:auto;font-size:.75rem;background:#fb
 html{scroll-padding-top:3.75rem}
 .sidebar{position:sticky;top:0;width:auto;max-height:100vh;border-right:none}
 .menubtn{display:block;background:none!important;border:none;color:#fff;padding:0 1rem;font-size:1.375rem}
-.nav{display:none;border-bottom:1px solid var(--line)}.nav.open{display:block}
+.nav{display:none;border-bottom:1px solid var(--line)}.nav.open{display:block}.nav:not(.open)+footer{display:none}
 .nav a{padding:.625rem .875rem}.sections a{padding:.5rem .75rem}
-.page{margin-left:0}main{min-height:calc(100vh - 6rem)}
+.page{margin-left:0}main{min-height:calc(100vh - 3.75rem)}
 }
 @media(max-width:760px){
 body{font-size:.875rem}main{padding:.625rem .5rem}

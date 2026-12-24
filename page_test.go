@@ -81,7 +81,11 @@ func TestOfficialAndCommunityMarks(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if html := string(body); !strings.Contains(html, c.want) || strings.Contains(html, c.deny) || !strings.Contains(html, "SOR NISITH, Cambodia") || !strings.Contains(html, `rel="icon" type="image/svg+xml" href="data:image/svg&#43;xml,%3Csvg`) {
+		sidebar, _, _ := strings.Cut(string(body), "</aside>")
+		if strings.Contains(sidebar, "mark official") || !strings.Contains(sidebar, "SOR NISITH, Cambodia") {
+			t.Errorf("%s: wrong sidebar", name)
+		}
+		if html := string(body); !strings.Contains(html, c.want) || strings.Contains(html, c.deny) || !strings.Contains(html, `rel="icon" type="image/svg+xml" href="data:image/svg&#43;xml,%3Csvg`) {
 			t.Errorf("%s: wrong mark, footer or icon", name)
 		}
 	}
