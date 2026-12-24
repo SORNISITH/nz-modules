@@ -20,7 +20,7 @@
   <div class="brand"><a href="{{.Base}}/">NZ <b>G0</b><span>-MODULE</span></a>
     <button type="button" class="menubtn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button></div>
   <nav class="nav" id="nav">
-    <input id="search" type="search" placeholder="Search modules  /" autocomplete="off" aria-label="Search modules">
+    <input id="search" type="search" placeholder="Search modules" autocomplete="off" aria-label="Search modules" aria-keyshortcuts="/ Control+K Alt+X">
     <a href="{{.Base}}/"{{if .Home}} class="active" aria-current="page"{{end}}>Overview</a>
     {{if .Home}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/draw"{{if .Draw}} class="active" aria-current="page"{{end}}>Draw architecture</a>
@@ -32,6 +32,7 @@
     <p class="muted" id="no-match" hidden>No matching modules.</p>
   </nav>
 </aside>
+<div class="loading" id="loading" role="status"></div>
 <div class="page">
 <main>
 {{if .Home}}

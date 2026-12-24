@@ -5,12 +5,19 @@ let page = new AbortController(); // page.signal ends the listeners of the open 
 menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
 nav.addEventListener('click', e => { if (e.target.closest('.sections')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
 
+// Search opens with /, Ctrl+K, Alt+X, or Enter when nothing is selected.
 document.addEventListener('keydown', e => {
-  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return;
+  if (e.isComposing) return;
+  const plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+  const command = (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k' || e.altKey && !e.ctrlKey && e.code === 'KeyX';
+  const slash = plain && e.key === '/' && !e.target.closest('input,textarea,select');
+  const enter = plain && e.key === 'Enter' && e.target.matches('body,main');
+  if (!command && !slash && !enter) return;
   e.preventDefault();
   nav.classList.add('open');
   menu.setAttribute('aria-expanded', 'true');
   $('search').focus();
+  $('search').select();
 });
 
 // setup: connects the menu, tabs and buttons of the page that is open
@@ -20,6 +27,7 @@ const setup = () => {
     const words = search.value.toLowerCase().split(/\s+/);
     for (const a of links) a.hidden = !words.every(w => a.dataset.find.toLowerCase().includes(w));
     $('no-match').hidden = links.some(a => !a.hidden);
+    preload(links.find(a => a.href && !a.hidden));
   };
   search.onkeydown = e => {
     if (e.key === 'Escape') { search.value = ''; search.oninput(); search.blur(); }
@@ -70,31 +78,56 @@ const setup = () => {
     run.disabled = false;
   };
 };
-setup();
 
 // Links between our pages change only the menu and the content.
 const root = new URL(document.querySelector('.brand a').href).pathname;
 const trim = path => path.replace(/\/$/, '');
 const ours = url => url.origin === location.origin && url.pathname.startsWith(root) && /^(draw\/?|modules\/[^/]+\/?)?$/.test(url.pathname.slice(root.length));
-let shown = trim(location.pathname), loading = null;
+let shown = trim(location.pathname), ticket = 0;
+
+// load: gets a page once and keeps it for one minute
+const pages = new Map();
+const load = url => {
+  const key = url.pathname + url.search, old = pages.get(key);
+  if (old && Date.now() - old.time < 60000) return old.page;
+  const page = fetch(key, { headers: { Accept: 'text/html' } }).then(async res => ({ url: res.url, ok: res.ok, html: await res.text() }));
+  pages.set(key, { time: Date.now(), page });
+  page.then(p => p.ok || pages.delete(key), () => pages.delete(key));
+  return page;
+};
+const preload = link => {
+  const url = link && new URL(link.getAttribute('href'), location.href);
+  if (url && !link.getAttribute('target') && ours(url) && trim(url.pathname) !== shown) return load(url).catch(() => {});
+};
+for (const type of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(type, e => { preload(e.target.closest('a[href]')); }, { passive: true });
+// The first move, key or touch loads every page of the menu, one after another.
+const first = new AbortController();
+for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(type, async () => {
+  if (first.signal.aborted) return;
+  first.abort();
+  if (navigator.connection?.saveData) return;
+  for (const link of [...nav.querySelectorAll(':scope > a[href]')]) await preload(link);
+}, { signal: first.signal, passive: true });
 
 const scrollToPlace = y => {
   let target = null;
   try { target = location.hash && $(decodeURIComponent(location.hash.slice(1))); } catch {}
   if (y !== undefined) scrollTo(0, y); else if (target) target.scrollIntoView(); else scrollTo(0, 0);
 };
+// waiting: shows the loading text when a page is not here after a moment
+let slow;
+const waiting = on => {
+  clearTimeout(slow);
+  if (on) slow = setTimeout(() => { $('loading').textContent = 'Loading Repo ...'; }, 150); else $('loading').textContent = '';
+};
 const open = async (url, push, y) => {
-  loading?.abort();
-  const { signal } = loading = new AbortController();
-  let res, next;
-  try {
-    res = await fetch(url.pathname + url.search, { signal, headers: { Accept: 'text/html' } });
-    next = new DOMParser().parseFromString(await res.text(), 'text/html');
-  } catch {
-    if (!signal.aborted) location.assign(url);
-    return;
-  }
-  if (signal.aborted) return;
+  const mine = ++ticket;
+  waiting(true);
+  let res;
+  try { res = await load(url); } catch { if (mine === ticket) location.assign(url); return; }
+  if (mine !== ticket) return;
+  waiting(false);
+  const next = new DOMParser().parseFromString(res.html, 'text/html');
   const main = next.querySelector('main'), menuItems = next.getElementById('nav');
   if (!main || !menuItems) return location.assign(url);
   const at = new URL(res.url);
@@ -134,9 +167,10 @@ document.addEventListener('click', e => {
 });
 addEventListener('popstate', e => {
   const y = e.state?.y;
-  if (trim(location.pathname) === shown) { loading?.abort(); scrollToPlace(y); } else open(new URL(location.href), false, y);
+  if (trim(location.pathname) === shown) { ticket++; waiting(false); scrollToPlace(y); } else open(new URL(location.href), false, y);
 });
 history.scrollRestoration = 'manual';
+setup();
 let timer;
 addEventListener('scroll', () => {
   const path = location.href;

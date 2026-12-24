@@ -68,7 +68,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:.125rem solid #
 .nav small{color:var(--muted);font-size:.6875rem;font-weight:normal}
 .legend{display:flex;flex-wrap:wrap;gap:.125rem .875rem;font-size:.6875rem;font-weight:normal;color:var(--muted)}
 .k::before{content:"";display:inline-block;width:.625rem;height:.625rem;margin-right:.3125rem;vertical-align:-1px;background:var(--blue)}.k.yours::before{background:#f47230}.k.open::before{background:#fff;border:1px dashed var(--green)}
-.tabs{display:flex;flex-wrap:wrap;padding:0 .5rem;border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;padding:0 .5rem}
+.panel>.ph:has(+.tabs){background:#f5f5f5}
 .tabs button{padding:.625rem .75rem .5rem;background:none;border:0;border-bottom:.1875rem solid transparent;color:var(--muted)}.tabs button:hover{background:#eef4fb;color:var(--text)}
 .tabs button[aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue)}
 .graph{padding:.625rem 1rem .875rem}.graph p{margin:0 0 .625rem;color:var(--muted)}.graph .pb{overflow-x:auto}
@@ -127,3 +128,8 @@ html{scroll-padding-top:3.75rem}
 body{font-size:.875rem}main{padding:.625rem .5rem}
 button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;padding:.4375rem .5rem}.fields input,select{height:2.375rem}.fields label{width:100%}
 }
+.loading{position:fixed;z-index:20;top:1rem;left:50%;transform:translateX(-50%);padding:.6rem 1.1rem;background:#1f2d3d;color:#fff;font-weight:bold}
+.loading:empty{display:none}
+.loading::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.6em;border:2px solid #fff;border-top-color:transparent;border-radius:50%;vertical-align:-.1em;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.loading::before{animation:none}}
