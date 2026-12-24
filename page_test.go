@@ -84,5 +84,8 @@ func TestOfficialAndCommunityMarks(t *testing.T) {
 		if html := string(body); !strings.Contains(html, c.want) || strings.Contains(html, c.deny) || !strings.Contains(html, `rel="icon" type="image/svg+xml" href="data:image/svg&#43;xml,%3Csvg`) {
 			t.Errorf("%s: wrong mark, footer or icon", name)
 		}
+		if strings.Contains(string(body), `href="https://sornisith.github.io/support-me/"`) != (name == "official") {
+			t.Errorf("%s: wrong support link", name)
+		}
 	}
 }

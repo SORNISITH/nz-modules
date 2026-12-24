@@ -57,6 +57,10 @@ button,.btn{font:bold .75rem var(--font);line-height:1.125rem;padding:.3125rem .
 button:hover,.btn:hover{background:#eef4fb;border-color:var(--blue);color:var(--blue);text-decoration:none}button:active,.btn:active{background:#dfeaf7}button:disabled{opacity:.5;cursor:default}
 .go{background:var(--green);border-color:var(--green);color:#fff}.go:hover,.go:active{background:#14652b;border-color:#14652b;color:#fff}
 .icon{padding:.375rem}.icon svg{display:block;width:.875rem;height:.875rem}
+.big .btn{font-size:.9375rem;line-height:1.25rem;padding:.625rem 1rem}.big .icon{padding:.625rem}.big .icon svg{width:1.25rem;height:1.25rem}
+.support{display:inline-flex;align-items:center;gap:.5rem;border:.125rem solid transparent}.big .support{padding:.5625rem 1rem}.support svg{width:1.125rem;height:1.125rem;color:var(--red)}
+.support,.support:hover,.support:active{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--run),#bdbdbd 55%,var(--blue) 75%,var(--green) 95%,#bdbdbd) border-box;animation:run 3s linear infinite}
+@property --run{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes run{to{--run:360deg}}
 .i-done,.copied .i-copy{display:none!important}.copied .i-done{display:block!important;color:var(--green)}
 td form{margin:0}td form button{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .btns{display:inline-flex;vertical-align:top;gap:.375rem;align-items:center;flex-wrap:wrap}
@@ -132,7 +136,7 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 .loading:empty{display:none}
 .loading::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.6em;border:2px solid #fff;border-top-color:transparent;border-radius:50%;vertical-align:-.1em;animation:turn .8s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.loading::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.loading::before,.support{animation:none!important}}
 .mark{width:1.05em;height:1.05em;vertical-align:-.15em}
 .mark.official,.by.official{color:#1f5fa8}.mark.community,.by.community{color:var(--muted)}
 .by{font-weight:bold}
