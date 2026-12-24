@@ -85,29 +85,29 @@ const trim = path => path.replace(/\/$/, '');
 const ours = url => url.origin === location.origin && url.pathname.startsWith(root) && /^(draw\/?|modules\/[^/]+\/?)?$/.test(url.pathname.slice(root.length));
 let shown = trim(location.pathname), ticket = 0;
 
-// load: gets a page once and keeps it for one minute
-const pages = new Map();
-const load = url => {
-  const key = url.pathname + url.search, old = pages.get(key);
-  if (old && Date.now() - old.time < 60000) return old.page;
-  const page = fetch(key, { headers: { Accept: 'text/html' } }).then(async res => ({ url: res.url, ok: res.ok, html: await res.text() }));
+// load: gets a page once; the public site keeps it until a reload, the local app for one minute
+const isStatic = 'static' in document.documentElement.dataset, pages = new Map();
+const load = (url, priority = 'high') => {
+  const key = trim(url.pathname) + (isStatic ? '/' : '') + url.search || '/', old = pages.get(key);
+  if (old && (isStatic || Date.now() - old.time < 60000)) return old.page;
+  const page = fetch(key, { priority, headers: { Accept: 'text/html' } }).then(async res => ({ url: res.url, ok: res.ok, html: await res.text() }));
   pages.set(key, { time: Date.now(), page });
   page.then(p => p.ok || pages.delete(key), () => pages.delete(key));
   return page;
 };
-const preload = link => {
+const preload = (link, priority) => {
   const url = link && new URL(link.getAttribute('href'), location.href);
-  if (url && !link.getAttribute('target') && ours(url) && trim(url.pathname) !== shown) return load(url).catch(() => {});
+  if (url && !link.getAttribute('target') && ours(url) && trim(url.pathname) !== shown) return load(url, priority).catch(() => {});
 };
 for (const type of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(type, e => { preload(e.target.closest('a[href]')); }, { passive: true });
-// The first move, key or touch loads every page of the menu, one after another.
-const first = new AbortController();
-for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(type, async () => {
-  if (first.signal.aborted) return;
-  first.abort();
+// After the page is shown, the first 20 pages of the menu load in the background, 4 at a time.
+const loadMenu = () => {
   if (navigator.connection?.saveData) return;
-  for (const link of [...nav.querySelectorAll(':scope > a[href]')]) await preload(link);
-}, { signal: first.signal, passive: true });
+  const links = [...nav.querySelectorAll(':scope > a[href]')].slice(0, 20);
+  const next = async () => { while (links.length) await preload(links.shift(), 'low'); };
+  for (let i = 0; i < 4; i++) next();
+};
+if (document.readyState === 'complete') setTimeout(loadMenu); else addEventListener('load', () => setTimeout(loadMenu));
 
 const scrollToPlace = y => {
   let target = null;
