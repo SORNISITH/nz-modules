@@ -60,6 +60,7 @@ try {
     check(code + ' opens the search', await js(`document.activeElement.id === 'search' && document.activeElement.value === ''`));
   }
   await send('Input.insertText', { text: 'error' });
+  check('the search hides empty groups', await js(`[...document.querySelectorAll('.navtitle')].filter(t => t.offsetHeight).length === 1`));
   await press('Enter', 'Enter');
   check('type and Enter opens the page', await until(() => js(`document.querySelector('h1').textContent === 'error-ui'`)));
 

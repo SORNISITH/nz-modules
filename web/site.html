@@ -25,8 +25,7 @@
     <a href="{{.Base}}/"{{if .Home}} class="active" aria-current="page"{{end}}>Overview</a>
     {{if .Home}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/draw"{{if .Draw}} class="active" aria-current="page"{{end}}>Draw architecture</a>
-    <div class="navtitle">Modules</div>
-    {{range .Menu}}{{$open := eq .Name $.Title}}
+    {{$group := ""}}{{range .Menu}}{{$open := eq .Name $.Title}}{{if ne .Group $group}}{{$group = .Group}}<h2 class="navtitle">{{.Group}}</h2>{{end}}
     {{if .Link}}<a class="mod{{if .Private}} private{{end}}{{if $open}} active{{end}}" href="{{$.Base}}/modules/{{.Name}}" data-find="{{.Name}} {{.Path}}"{{if $open}} aria-current="page"{{end}}>{{.Name}}{{if .Private}} <small>private</small>{{else if and $.Static (not (official .Path))}} {{template "community"}} <small>community</small>{{end}}</a>{{else}}<span class="mod private" data-find="{{.Name}}">{{.Name}} <small>private</small></span>{{end}}
     {{if $open}}<div class="sections">{{range $.Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     {{end}}

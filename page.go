@@ -77,6 +77,7 @@ type section struct{ ID, Title string }
 type menuItem struct {
 	Name, Path    string
 	Private, Link bool
+	Group         string
 }
 
 // menu [Private]: returns the public modules, then the private ones.
@@ -84,15 +85,17 @@ func (p Page) menu(all map[string]Entry) []menuItem {
 	var public, private []menuItem
 	for _, m := range p.Modules {
 		if !all[m.Name].Private {
-			public = append(public, menuItem{Name: m.Name, Path: m.Path, Link: true})
+			public = append(public, menuItem{Name: m.Name, Path: m.Path, Link: true, Group: groupOf(m.Name)})
 		}
 	}
 	for name, e := range all {
 		if e.Private {
 			here := slices.ContainsFunc(p.Modules, func(m mdengine.Module) bool { return m.Name == name })
-			private = append(private, menuItem{Name: name, Private: true, Link: here && !p.Static})
+			private = append(private, menuItem{Name: name, Private: true, Link: here && !p.Static, Group: "Private"})
 		}
 	}
+	// Stable: the names stay sorted inside a group.
+	slices.SortStableFunc(public, func(a, b menuItem) int { return groupPlace(a.Group) - groupPlace(b.Group) })
 	slices.SortFunc(private, func(a, b menuItem) int { return strings.Compare(a.Name, b.Name) })
 	return append(public, private...)
 }

@@ -84,6 +84,7 @@ go run ./cmd/build -out public -local ..            # build from local folders
 | --- | --- |
 | Overview text and examples | `web/home.md` |
 | Overview drawings | `graphs.go` |
+| Groups of the left menu | `groups.go`; a module without a group is under "More" |
 | Module drawings | `modules/<name>.json`, editor `web/draw.js` |
 | Page | `web/site.html` |
 | Style | `web/site.css` |

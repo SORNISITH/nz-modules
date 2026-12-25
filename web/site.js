@@ -22,10 +22,11 @@ document.addEventListener('keydown', e => {
 
 // setup: connects the menu, tabs and buttons of the page that is open
 const setup = () => {
-  const search = $('search'), links = [...nav.querySelectorAll('.mod')];
+  const search = $('search'), links = [...nav.querySelectorAll('.mod')], titles = [...nav.querySelectorAll('.navtitle')];
   search.oninput = () => {
     const words = search.value.toLowerCase().split(/\s+/);
     for (const a of links) a.hidden = !words.every(w => a.dataset.find.toLowerCase().includes(w));
+    for (const [i, title] of titles.entries()) title.hidden = !links.some(a => !a.hidden && title.compareDocumentPosition(a) & 4 && !(titles[i + 1]?.compareDocumentPosition(a) & 4));
     $('no-match').hidden = links.some(a => !a.hidden);
     preload(links.find(a => a.href && !a.hidden));
   };
