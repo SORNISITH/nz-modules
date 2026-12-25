@@ -18,6 +18,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	mdengine "github.com/SORNISITH/md-engine"
@@ -59,6 +60,9 @@ func run(out, base, local string, scale float64, check []string) error {
 		return err
 	}
 	defer os.RemoveAll(root)
+	if local == "" {
+		warm(files)
+	}
 	var modules []mdengine.Module
 	var errs []error
 	seen := map[string]string{}
@@ -91,6 +95,24 @@ func run(out, base, local string, scale float64, check []string) error {
 	}
 	slices.SortFunc(modules, func(a, b mdengine.Module) int { return strings.Compare(a.Name, b.Name) })
 	return write(out, base, scale, modules)
+}
+
+// warm [Private]: downloads all modules at the same time; load reports the errors.
+func warm(files []string) {
+	var wait sync.WaitGroup
+	free := make(chan struct{}, 8)
+	for _, file := range files {
+		e, err := readEntry(file)
+		if err != nil || e.Private {
+			continue
+		}
+		wait.Go(func() {
+			free <- struct{}{}
+			defer func() { <-free }()
+			_, _, _ = download(e)
+		})
+	}
+	wait.Wait()
 }
 
 // readEntry [Private]: reads and checks one module file.
