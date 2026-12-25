@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/pdf-engine",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "architecture": {
     "note": "Shows PDF files page by page in the browser. You can change where the files come from, who may read them and the program that draws the pages.",
     "frame": "pdf-engine",
