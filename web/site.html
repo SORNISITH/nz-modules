@@ -89,7 +89,7 @@
 {{else if .Module}}{{with .Module}}
   <div class="toolbar">
     <h1>{{.Name}}</h1>
-    <span class="btns big">{{if official .Path}}{{template "support"}}{{end}}{{template "links" .}}</span>
+    <span class="btns big">{{if $.TryURL}}<a class="btn go" href="{{$.TryURL}}">▶ Try it</a>{{end}}{{if official .Path}}{{template "support"}}{{end}}{{template "links" .}}</span>
   </div>
   <p class="meta">{{if or (not $.Static) (official .Path)}}<span class="by official">{{template "official"}} Official</span>{{else}}<span class="by community">{{template "community"}} Community</span>{{end}}<span>Version {{.Version}}</span><span>Released {{or .ReleaseDate "—"}}</span><span>{{.Path}}</span></p>
   {{if $.Drawings}}

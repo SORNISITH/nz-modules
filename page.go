@@ -62,6 +62,8 @@ type Page struct {
 	Modules []mdengine.Module
 	// Base: "/nz-modules" -> path before every link
 	Base string
+	// TryURL: "http://127.0.0.1:7274/try/auth-api" -> button to a page where the module runs
+	TryURL string
 	// Static: true -> no test button, README files link to GitHub
 	Static bool
 	// Scale: 1.5 (default) -> size of everything, 0.5 to 3; small screens keep 1

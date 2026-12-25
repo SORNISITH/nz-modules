@@ -74,6 +74,7 @@ go run ./cmd/build -out public -local ..            # build from local folders
 | `Module` | `*mdengine.Module` | `nil`; no `Home`, `Draw` or `Module` = not found page |
 | `Modules` | `[]mdengine.Module` | left menu and module list |
 | `Base` | `string` | `""`; `"/nz-modules"` on GitHub Pages |
+| `TryURL` | `string` | `""`; address of a page where the module runs = "Try it" button |
 | `Static` | `bool` | `false`; `true` = no test button |
 | `Scale` | `float64` | `1.5`; `1` = normal size, `0.5` to `3`; screens under 1000px always `1` |
 
