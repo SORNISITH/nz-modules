@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/auth-perm",
-  "version": "v0.3.1",
+  "version": "v0.4.0",
   "architecture": {
     "note": "Decides if a user may do something, before your handler runs. You can swap the login, the roles, the rules and the answers.",
     "frame": "auth-perm",

@@ -2,7 +2,7 @@ module github.com/SORNISITH/nz-modules
 
 go 1.27.5
 
-require github.com/SORNISITH/md-engine v0.1.1
+require github.com/SORNISITH/md-engine v0.2.0
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect

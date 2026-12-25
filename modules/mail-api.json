@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/mail-api",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "architecture": {
     "note": "Sends one email through any SMTP server. You can change the server, or bring your own sender.",
     "frame": "mail-api",

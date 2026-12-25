@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/md-engine",
-  "version": "v0.1.1",
+  "version": "v0.2.0",
   "architecture": {
     "note": "Finds the Go modules in a folder and turns their README into web pages. You can change the folder, the file names, the renderer and the addresses.",
     "frame": "md-engine",
