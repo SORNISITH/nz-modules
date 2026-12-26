@@ -1,6 +1,6 @@
 {
   "module": "github.com/SORNISITH/file-api",
-  "version": "v0.6.0",
+  "version": "v0.6.1",
   "architecture": {
     "note": "Lets signed-in users upload and open files. You can change the login, the storage, the types and the limits.",
     "frame": "file-api",
