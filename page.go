@@ -51,7 +51,7 @@ func addURL(name string) string {
 	}.Encode()
 }
 
-var siteTemplate = template.Must(template.New("site").Funcs(template.FuncMap{"official": Official}).Parse(siteHTML))
+var siteTemplate = template.Must(template.New("site").Funcs(template.FuncMap{"official": Official, "groupIcon": groupIcon}).Parse(siteHTML))
 
 // Page [Public]: data of one page; no Home, Draw or Module gives the not found page.
 type Page struct {
