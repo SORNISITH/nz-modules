@@ -9,7 +9,7 @@ var groups = []struct {
 }{
 	{"Start and database", "M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0", []string{"app-kit", "db-connector", "db-table", "search-api", "import-api"}},
 	{"Login and users", "M9 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M2 20c0-6.5 14-6.5 14 0M16 4.3a4 4 0 0 1 0 7.4M18.5 15.2c2.2.8 3.5 2.4 3.5 4.8", []string{"auth-api", "auth-ui", "auth-perm", "auth-perm-ui", "phone-api", "user-api", "user-ui", "address-api"}},
-	{"Payment and shop", "M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3M2 10h20M6 15h4", []string{"pay-api", "pay-ui", "khqr-api", "invoice-api", "coupon-api", "ecommerce-ui"}},
+	{"Payment and shop", "M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3M2 10h20M6 15h4", []string{"pay-api", "pay-ui", "khqr-api", "invoice-api", "coupon-api", "ecommerce-ui", "storefront-ui", "auction-api", "auction-ui"}},
 	{"Messages", "M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3M8 9h8M8 13h5", []string{"mail-api", "notify-api", "telegram-api", "live-api", "comment-api", "comment-ui", "contact-api", "newsletter-api"}},
 	{"Files and design", "M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5", []string{"file-api", "file-ui", "pdf-engine", "card-design-api", "card-design-ui"}},
 	{"Ready for a business", "M4 10v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M4.5 4h15L22 9.5H2zM10 20v-5h4v5", []string{"booking-api", "booking-ui", "project-api", "project-ui", "repair-api", "repair-ui", "print-api", "print-ui", "ride-api", "ride-ui", "pcbuild-api", "pcbuild-ui", "invite-engine"}},
