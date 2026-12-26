@@ -23,7 +23,7 @@ h1{font:bold 1.125rem var(--font);margin:0 0 .75rem}
 .nav a.active{border-left-color:var(--blue);background:#eef3f9;color:var(--blue);font-weight:bold}
 .nav .private,.nav .private small{color:#8a8a8a}.nav span.mod{display:block;padding:.375rem .75rem;border-left:.1875rem solid transparent}
 .nav p{margin:0;padding:.375rem .9375rem}
-.navtitle{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:.625rem;margin:.75rem 0 .25rem;padding:.375rem .75rem;color:var(--text);background:var(--head);font-size:.8125rem;font-weight:bold;border-block:1px solid var(--line)}.navtitle svg{flex:none;width:1.5rem;height:1.5rem;padding:.25rem;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:var(--blue)}
+.navtitle{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:.625rem;margin:.75rem 0 .25rem;padding:.375rem .75rem;color:var(--text);background:var(--head);font-size:.8125rem;font-weight:bold;border-block:1px solid var(--line)}.navtitle svg{flex:none;width:1.5rem;height:1.5rem;padding:.125rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .nav .mod{padding-left:2.6875rem}.mod+.sections{margin-left:3.0625rem}
 .sections{margin:.125rem 0 .375rem 1.125rem;border-left:1px solid var(--line)}
 .sections a{padding:.1875rem .625rem;font-size:.75rem;color:var(--muted)}.sections a:hover{color:var(--text)}
