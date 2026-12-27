@@ -41,6 +41,9 @@ var drawJS string
 //go:embed web/icon.svg
 var Icon []byte
 
+//go:embed web/faq.md
+var faqMarkdown string
+
 //go:embed web/start.md
 var startMarkdown string
 
@@ -69,11 +72,13 @@ func addURL(name string) string {
 
 var siteTemplate = template.Must(template.New("site").Funcs(template.FuncMap{"official": Official, "groupIcon": groupIcon, "layer": layerOf}).Parse(siteHTML))
 
-// Page [Public]: data of one page; no Home, Draw or Module gives the not found page.
+// Page [Public]: data of one page; no Home, Draw, FAQ or Module gives the not found page.
 type Page struct {
 	Home bool
 	// Draw: true -> the drawing editor
-	Draw    bool
+	Draw bool
+	// FAQ: true -> why this project is made, and the usual questions
+	FAQ     bool
 	Module  *mdengine.Module
 	Modules []mdengine.Module
 	// Base: "/nz-modules" -> path before every link
@@ -195,6 +200,14 @@ func (p Page) Render() ([]byte, error) {
 		v.Sections = slices.Concat([]section{{"architecture", "Architecture"}, {"configuration", "Foundation"}}, v.Sections, more, []section{{"inside", "How it works inside"}, {"board", "All settings"}, {"add", "Add your module"}})
 	case p.Draw:
 		v.Title, v.DrawJS, v.Entries = "Draw architecture", template.JS(drawJS), all
+	case p.FAQ:
+		faq, err := mdengine.RenderMarkdown(faqMarkdown)
+		if err != nil {
+			return nil, err
+		}
+		v.Title = "FAQ"
+		faq, v.Sections = readmeSections(faq)
+		v.Readme = template.HTML(faq)
 	case p.Module != nil:
 		v.Title = p.Module.Name
 		var readme string

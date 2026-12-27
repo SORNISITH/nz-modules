@@ -35,7 +35,7 @@ const (
 
 var graphs = []Graph{
 	{
-		Name: "MVP", Note: "The shortest way to a working product: one Go program and one database.",
+		Name: "First version", Note: "Start small: one Go program and one database. That is enough for your first users.",
 		Frame: "Go backend, one binary", From: 1, To: 4,
 		Nodes: []Node{
 			{0, 1, "out", "Clients", "web, mobile, API"}, {1, 1, "router", "Router", "Gin or your own"},

@@ -91,7 +91,8 @@ go run ./cmd/build -out public -local ..            # build from local folders
 | --- | --- | --- |
 | `Home` | `bool` | `false` |
 | `Draw` | `bool` | `false`; `true` = drawing editor |
-| `Module` | `*mdengine.Module` | `nil`; no `Home`, `Draw` or `Module` = not found page |
+| `FAQ` | `bool` | `false`; `true` = why this project is made, text in `web/faq.md` |
+| `Module` | `*mdengine.Module` | `nil`; no `Home`, `Draw`, `FAQ` or `Module` = not found page |
 | `Modules` | `[]mdengine.Module` | left menu and module list |
 | `Base` | `string` | `""`; `"/nz-modules"` on GitHub Pages |
 | `TryURL` | `string` | `""`; address of a page where the module runs = "Try it" button |

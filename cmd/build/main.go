@@ -214,7 +214,7 @@ func download(e entry) (dir, released string, err error) {
 
 // write [Private]: writes every page to the output folder.
 func write(out, base string, scale float64, modules []mdengine.Module) error {
-	pages := map[string]nzmodules.Page{"index.html": {Home: true}, "404.html": {}, filepath.Join("draw", "index.html"): {Draw: true}}
+	pages := map[string]nzmodules.Page{"index.html": {Home: true}, "404.html": {}, filepath.Join("draw", "index.html"): {Draw: true}, filepath.Join("faq", "index.html"): {FAQ: true}}
 	for i := range modules {
 		pages[filepath.Join("modules", modules[i].Name, "index.html")] = nzmodules.Page{Module: &modules[i]}
 	}

@@ -73,3 +73,15 @@ func TestOverviewStart(t *testing.T) {
 		t.Error("a picture of the first steps is missing")
 	}
 }
+
+func TestFAQ(t *testing.T) {
+	page, err := Page{FAQ: true, Static: true, Base: "/base"}.Render()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`href="/base/faq" class="active"`, `id="readme-why-go"`, `href="#readme-why-go"`, "And what is bad about it?"} {
+		if !strings.Contains(string(page), want) {
+			t.Error("FAQ without ", want)
+		}
+	}
+}

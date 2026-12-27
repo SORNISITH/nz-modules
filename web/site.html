@@ -25,6 +25,8 @@
     <a href="{{.Base}}/"{{if .Home}} class="active" aria-current="page"{{end}}>Overview</a>
     {{if .Home}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/draw"{{if .Draw}} class="active" aria-current="page"{{end}}>Draw architecture</a>
+    <a href="{{.Base}}/faq"{{if .FAQ}} class="active" aria-current="page"{{end}}>FAQ</a>
+    {{if .FAQ}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     {{$group := ""}}{{range .Menu}}{{$open := eq .Name $.Title}}{{if ne .Group $group}}{{$group = .Group}}<h2 class="navtitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{groupIcon .Group}}"/></svg><span>{{.Group}}</span></h2>{{end}}
     {{if .Link}}<a class="mod{{if .Private}} private{{end}}{{if $open}} active{{end}}" href="{{$.Base}}/modules/{{.Name}}" data-find="{{.Name}} {{.Path}}"{{if $open}} aria-current="page"{{end}}>{{.Name}}{{if .Private}} <small>private</small>{{else if and $.Static (not (official .Path))}} {{template "community"}} <small>community</small>{{end}} <small class="layer">{{layer .Name}}</small></a>{{else}}<span class="mod private" data-find="{{.Name}}">{{.Name}} <small>private</small> <small class="layer">{{layer .Name}}</small></span>{{end}}
     {{if $open}}<div class="sections">{{range $.Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
@@ -41,7 +43,7 @@
     <h1>Welcome to NZ G0-MODULE</h1>
     <span class="btns big">{{template "support"}}<a class="btn" href="#configuration">Foundation</a><a class="btn" href="{{.Base}}/draw">Draw your own</a><a class="btn go" href="{{.AddURL}}" target="_blank" rel="noreferrer">+ Add your module</a></span>
   </div>
-  <p class="lead">Go modules for building MVPs. Launch sooner: add login, permissions, payments, file uploads, emails and background jobs in minutes, and spend your time on the features that make your product different.</p>
+  <p class="lead">Every app needs a login, payments, file uploads and emails. I already built them, so you don't have to. Take the parts you need, and spend your time on your own idea.</p>
   <section class="panel" id="architecture">
     <div class="ph"><span>Architecture</span><span class="legend"><span class="k ready">ready module</span><span class="k yours">you build this</span><span class="k open">open: add a module</span></span></div>
     <div class="tabs">{{range $i, $g := .Drawings}}<button type="button" aria-pressed="{{eq $i 0}}" data-graph="graph-{{$i}}">{{$g.Name}}</button>{{end}}</div>
@@ -115,6 +117,13 @@
       <li>Press the button, change the file name, the module and the version, then send the pull request.</li>
       <li>We read it. After the merge your module is in the menu.</li>
     </ol></div>
+  </section>
+{{else if .FAQ}}
+  <div class="toolbar"><h1>Why I made this</h1></div>
+  <p class="lead">I write C and Go. I like things that are small, fast, and simple enough to understand completely. Here is why this project exists, and also when you should not use it.</p>
+  <section class="panel">
+    <div class="ph"><span>FAQ</span><span class="src">my opinion, not a law</span></div>
+    <div class="pb pad readme faq">{{.Readme}}</div>
   </section>
 {{else if .Draw}}
   <div class="toolbar">
