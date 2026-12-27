@@ -34,6 +34,16 @@ Take only what you need, but keep the name and the type:
 
 `Router` alone is enough for the smallest module.
 
+Your module puts everything in `Config`. The **app** decides where the value comes from:
+
+| What is it? | Where in the app |
+| --- | --- |
+| a password, a key, the address of a server | `.env` |
+| a text, a number, on or off | `app.config` |
+| a connection: router, login, database, your own function | `main.go` |
+
+A comment like `// "auto" (default) | "light" | "dark"` behind a field becomes a menu on `/settings-dev`.
+
 ## Start here
 
 The smallest module. It needs only [Go](https://go.dev/dl/) and Gin, none of our modules.

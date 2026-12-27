@@ -33,6 +33,23 @@ This is how the ready apps work, for example `starter-app`. Before you go online
 go run . check
 ```
 
+You don't know what you can change? This shows every setting of your app, its value now and what it does:
+
+```bash
+go run . settings
+```
+
+You want another value online? Write it in the part `online` of `app.config`:
+
+```json
+{
+  "file-api": {"MaxFiles": 10},
+  "online": {
+    "file-api": {"MaxFiles": 500}
+  }
+}
+```
+
 ## Your first component
 
 A component is a folder with one Go file: a `Config`, `New` and `Init`. Start with this and make it bigger later.
