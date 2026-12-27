@@ -75,8 +75,8 @@ func autoArchitecture(m mdengine.Module, modules []mdengine.Module) *Graph {
 	return g
 }
 
-// readConfig [Private]: returns the package name and the Config fields, replaceable parts first.
-func readConfig(dir string) (string, []string) {
+// parseConfig [Private]: returns the package name, its Config and the names of its interfaces.
+func parseConfig(dir string) (string, *ast.StructType, map[string]bool) {
 	files, _ := filepath.Glob(filepath.Join(dir, "*.go"))
 	pkg, interfaces := "", map[string]bool{}
 	var config *ast.StructType
@@ -111,6 +111,12 @@ func readConfig(dir string) (string, []string) {
 			}
 		}
 	}
+	return pkg, config, interfaces
+}
+
+// readConfig [Private]: returns the package name and the Config fields, replaceable parts first.
+func readConfig(dir string) (string, []string) {
+	pkg, config, interfaces := parseConfig(dir)
 	if config == nil {
 		return pkg, nil
 	}

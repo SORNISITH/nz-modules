@@ -88,6 +88,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:.125rem solid #
 .arch a:hover .body,.arch a:focus-visible .body{stroke:var(--text);stroke-width:2}
 .arch .wire path{fill:none;stroke:#555;stroke-width:1.5}.arch marker path{fill:#555}
 
+/* settings: a color for each socket, a full mark = you must give it */
+.need{--c1:var(--c,#555);display:inline-block;width:.8125rem;height:.8125rem;vertical-align:-.125rem;border:.125rem solid var(--c1)}.need.must{background:var(--c1)}.need.case{background:linear-gradient(135deg,var(--c1) 50%,#fff 50%)}.needs .need{margin-right:.3125rem}
+.read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plugs{list-style:none;padding:0!important;max-width:62rem}.plugs li{display:grid;grid-template-columns:10rem 5rem minmax(0,1fr);align-items:stretch}
+.plugs li>code{align-self:center;justify-self:end;text-align:right}.plugs .heads{color:var(--muted);font-size:.75rem}.plugs .heads>span{text-align:right}.plugs .heads>b{padding:.375rem .75rem;color:#fff;background:var(--nav)}
+.plugs li>i{position:relative;margin-left:.5rem;background:linear-gradient(var(--c,transparent),var(--c,transparent)) 0 50%/calc(100% - 1.75rem) .25rem no-repeat}
+.plugs li:not(.heads)>i::before{content:"";position:absolute;right:.75rem;top:calc(50% - .5rem);width:1.125rem;height:1rem;background:var(--c)}.plugs li:not(.heads)>i::after{content:"";position:absolute;right:0;top:calc(50% - .3125rem);width:.75rem;height:.625rem;border-block:.1875rem solid #8a8a8a}
+.plugs li>span:last-child{padding:.5rem .75rem;background:#f5f7fa;border:solid var(--line);border-width:0 1px;border-left:.5rem solid var(--c)}.plugs li:last-child>span{border-bottom-width:1px}.plugs li>span b{color:var(--c)}.plugs small,.settings small{color:var(--muted);white-space:nowrap}.board small{color:var(--muted)}
+.house{max-width:52rem;margin:0 auto 1rem}.roof{height:3.5rem;margin:0 -.75rem;background:var(--nav);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.floor{padding:.625rem .875rem;border:1px solid #9aa7b5;border-top:0;border-left-width:.5rem}.floor p{margin:.25rem 0!important}.floor>b{font-size:.9375rem}.floor small{color:var(--muted)}
+.l4{border-left-color:#e0661f;background:#fff3ec}.l3{border-left-color:#7a4fb5;border-bottom-style:dashed;background:#f6f1fc}.l2{border-left-color:var(--blue);background:#eef4fb}.l2.ui{border-left-color:#0b7f86;background:#ebf6f6}.rooms{display:grid;grid-template-columns:1fr 1fr}
+.l1{margin:0 -.75rem;border-left-color:var(--green);border-bottom:.375rem solid #8a6d4b;background:#edf6ef}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}.tools p{margin:0!important;padding:.5rem .75rem;border:1px dashed var(--line)}
+.panel>.pb:has(>.board){overflow:auto;max-height:85vh}.board{font-size:.6875rem}.board th,.board td{padding:.1875rem .25rem}.board td{text-align:center}.board .own{text-align:left;white-space:normal;min-width:10rem}
+.board thead th{position:sticky;top:0;z-index:2;border-top:.25rem solid var(--c,var(--head));text-align:center;font-size:.625rem}.board thead th:first-child{text-align:left}.board tbody th{position:sticky;left:0;background:var(--panel);font-weight:normal}.board .group th{padding-top:.5rem;background:var(--head);font-weight:bold}
+.settings{list-style:none;padding:0!important}.settings li{display:grid;grid-template-columns:1.5rem 11rem 5.5rem minmax(0,1fr);gap:.375rem;padding:.3125rem .5rem;border-left:.375rem solid var(--c);border-bottom:1px solid var(--line2)}.settings .need{margin-top:.1875rem}details>summary{margin-bottom:.625rem;cursor:pointer;font-weight:bold}
+@media(max-width:760px){.plugs li{grid-template-columns:1fr}.plugs .heads,.plugs li>i{display:none}.plugs li>code{justify-self:start;margin-top:.625rem;border-left:.5rem solid var(--c)!important}.plugs li>span:last-child{border-width:1px}.rooms,.tools{grid-template-columns:1fr}.settings li{grid-template-columns:1.5rem minmax(0,1fr) auto}.settings li>span{grid-column:2/-1}.roof,.l1{margin-inline:0}}
+
 /* drawing editor */
 .legend a{font-weight:bold}
 .palette,.fields{display:flex;flex-wrap:wrap;gap:.5rem .625rem;align-items:center;padding:.625rem 1rem}.palette{border-bottom:1px solid var(--line)}.fields{align-items:end}.graph+.fields{border-top:1px solid var(--line)}

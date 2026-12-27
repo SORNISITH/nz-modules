@@ -1,4 +1,4 @@
-{{define "graphs"}}{{range $i, $g := .Drawings}}
+{{define "needs"}}<span class="legend needs"><span><i class="need must"></i>you must give it</span><span><i class="need case"></i>in some cases</span><span><i class="need can"></i>optional</span></span>{{end}}{{define "settings"}}{{range .}}<li style="--c:{{.Socket.Color}}"><i class="need {{or .Need "can"}}"></i><b>{{.Name}}</b><small>{{.Socket.Title}}</small><span>{{.Note}}</span></li>{{end}}{{end}}{{define "graphs"}}{{range $i, $g := .Drawings}}
     <div class="graph" id="graph-{{$i}}"{{if $i}} hidden{{end}}>
       <p>{{.Note}}</p>
       <div class="pb"><svg class="arch" viewBox="0 0 1090 366" role="group" aria-label="{{.Label}}">
@@ -47,9 +47,47 @@
     <div class="tabs">{{range $i, $g := .Drawings}}<button type="button" aria-pressed="{{eq $i 0}}" data-graph="graph-{{$i}}">{{$g.Name}}</button>{{end}}</div>
     {{template "graphs" .}}
   </section>
+  <section class="panel" id="configuration">
+    <div class="ph"><span>Configuration</span><span class="src">in your app, never inside a module folder</span></div>
+    <div class="pb pad readme">
+      <h2>1. Every module has the same sockets</h2>
+      <p>A module is like a machine with colored sockets. You plug in what it asks for, then you start it. A socket has the same name and the same color in every module.</p>
+      <ol class="plugs" aria-label="What you plug into a module">
+        <li class="heads"><span>You give</span><i></i><b>The module gets</b></li>
+        {{range .Sockets}}<li style="--c:{{.Color}}"><code>{{.Plug}}</code><i aria-hidden="true"></i><span><b>{{.Title}}</b> {{.Job}}{{if .From}} <small>from {{.From}}</small>{{end}}</span></li>
+        {{end}}
+      </ol>
+      <p>In code it is always the same two steps: <code>New(Config{...})</code>, then <code>Init()</code>. An empty socket takes its default. If a needed one is empty, <code>Init()</code> returns an error with its name.</p>
+
+      <h2>2. Where each module stands</h2>
+      <p>An app is built like a house, from the ground up. <b>L</b> is the floor. The menu shows the floor of every module.</p>
+      <div class="house">
+        <div class="roof" aria-hidden="true"></div>
+        <div class="floor l4"><b>L4 App</b><p>Your product, or a ready one like <code>blog-app</code>. It chooses the modules and plugs them together.</p><small>set it in <code>main.go</code></small></div>
+        <div class="floor l3"><b>L3 Platform</b><p>A shortcut, not a must: <code>app-kit</code> starts database, login, roles, email, jobs, files and backup for you.</p><small>set it in <code>.env</code></small></div>
+        <div class="rooms">
+          <div class="floor l2"><b>L2 Service</b><p>Does the work and saves the data: login, files, payments. Every <code>*-api</code>.</p><small>set it in its <code>Config</code></small></div>
+          <div class="floor l2 ui"><b>L2 Interface</b><p>The pages of a service. Every <code>*-ui</code>. It goes into the service as <code>UI</code>.</p><small>set it in its own <code>Config</code></small></div>
+        </div>
+        <div class="floor l1"><b>L1 Core</b><p>The ground: <code>db-connector</code> and <code>db-table</code> keep the data, <code>guard-api</code> protects, <code>lang-api</code> translates.</p><small>set it in <code>Config</code> or <code>.env</code></small></div>
+        <div class="tools"><p><b>Component</b> the bricks: buttons, fields and cards for the pages. <code>component-ui</code></p><p><b>Design</b> the paint: colors and places on all pages. <code>theme-ui</code> <code>layout-ui</code> <code>layout-module-app</code> <code>ui-studio</code></p></div>
+      </div>
+      <p>Somebody uploads a photo: the page <code>file-ui</code> shows the button, the service <code>file-api</code> checks and saves the file, the ground <code>db-connector</code> remembers it. Your app put the three together.</p>
+      <p>A small app needs only L1, L2 and L4. What does each module need? See <a href="#board">all settings</a>.</p>
+    </div>
+  </section>
   <section class="panel">
     <div class="ph"><span>How to use</span><span class="src">copy and run</span></div>
     <div class="pb pad readme">{{.Readme}}</div>
+  </section>
+  <section class="panel" id="board">
+    <div class="ph"><span>All settings</span>{{template "needs"}}</div>
+    <div class="pb"><table class="board">
+      <thead><tr><th>Module</th>{{range .Sockets}}<th style="--c:{{.Color}}" title="{{.Job}}"><span>{{.Title}}</span></th>{{end}}<th>Only this module</th></tr></thead>
+      {{range .Board}}<tbody><tr class="group"><th colspan="11">{{.Title}}</th></tr>
+      {{range $m := .Modules}}<tr><th scope="row"><a href="{{$.Base}}/modules/{{.Name}}{{if .Settings}}#config{{end}}">{{.Name}}</a></th>{{if .Settings}}{{range $.Sockets}}<td style="--c:{{.Color}}">{{with $m.Has .Key}}<i class="need {{.}}"></i><span class="read">{{if eq . "must"}}you must give it{{else if eq . "case"}}in some cases{{else}}optional{{end}}</span>{{end}}</td>{{end}}<td class="own">{{with .Own}}{{range .Must}}<i class="need {{.Need}}"></i> {{.Name}} {{end}}{{if .More}}<small>{{if .Must}}+ {{end}}{{.More}} optional</small>{{end}}{{end}}</td>{{else}}<td colspan="10" class="own"><small>no Config: you call its functions</small></td>{{end}}</tr>
+      {{end}}</tbody>{{end}}
+    </table></div>
   </section>
   <section class="panel" id="add">
     <div class="ph"><span>Add your module</span><a class="btn go" href="{{.AddURL}}" target="_blank" rel="noreferrer">+ Add your module</a></div>
@@ -95,6 +133,15 @@
   <section class="panel" id="architecture">
     <div class="ph"><span>Architecture</span><span class="legend"><span class="k ready">inside the module</span><span class="k yours">you can change it</span><a href="{{$.DrawURL}}">{{if $.Auto}}Draw a better one{{else}}Edit a copy{{end}}</a></span></div>
     {{template "graphs" $}}
+  </section>
+  {{end}}
+  {{if $.Config.Settings}}
+  <section class="panel" id="config">
+    <div class="ph"><span>Settings</span>{{template "needs"}}</div>
+    <div class="pb pad readme">
+      {{with $.Config.Needed}}<p>Plug these in:</p><ul class="settings">{{template "settings" .}}</ul>{{else}}<p>Nothing is required. It works with an empty <code>Config{}</code>.</p>{{end}}
+      {{with $.Config.Free}}<details><summary>{{len .}} optional, with a default</summary><ul class="settings">{{template "settings" .}}</ul></details>{{end}}
+    </div>
   </section>
   {{end}}
   <section class="panel">

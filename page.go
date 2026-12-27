@@ -118,6 +118,32 @@ type view struct {
 	DrawJS   template.JS
 	Entries  map[string]Entry
 	Icon     template.URL
+	Sockets  []socket
+	Config   configModel
+	Board    []boardGroup
+}
+
+// boardGroup [Private]: one title of the menu with the settings of its modules.
+type boardGroup struct {
+	Title   string
+	Modules []configModel
+}
+
+// board [Private]: returns the settings of every module, in the order of the menu; apps have none.
+func (p Page) board(menu []menuItem) []boardGroup {
+	var groups []boardGroup
+	for _, item := range menu {
+		at := slices.IndexFunc(p.Modules, func(m mdengine.Module) bool { return m.Name == item.Name })
+		if !item.Link || at < 0 || strings.HasSuffix(item.Name, "-app") && layerOf(item.Name) == "L4 App" {
+			continue
+		}
+		if len(groups) == 0 || groups[len(groups)-1].Title != item.Group {
+			groups = append(groups, boardGroup{Title: item.Group})
+		}
+		last := &groups[len(groups)-1]
+		last.Modules = append(last.Modules, configOf(p.Modules[at]))
+	}
+	return groups
 }
 
 // Render [Public]: returns the page as HTML.
@@ -129,7 +155,7 @@ func (p Page) Render() ([]byte, error) {
 		return nil, errors.New("nz-modules: Scale must be 0.5 to 3")
 	}
 	all := entries()
-	v := view{Page: p, Menu: p.menu(all), AddURL: addURL("my-module"), CSS: template.CSS(siteCSS), JS: template.JS(siteJS), Icon: template.URL("data:image/svg+xml," + url.PathEscape(string(Icon)))}
+	v := view{Page: p, Sockets: sockets, Menu: p.menu(all), AddURL: addURL("my-module"), CSS: template.CSS(siteCSS), JS: template.JS(siteJS), Icon: template.URL("data:image/svg+xml," + url.PathEscape(string(Icon)))}
 	switch {
 	case p.Home:
 		home, err := mdengine.RenderMarkdown(homeMarkdown)
@@ -139,7 +165,8 @@ func (p Page) Render() ([]byte, error) {
 		home, v.Sections = readmeSections(home)
 		v.Readme = template.HTML(home)
 		v.Drawings = drawings(graphs, p.Modules, p.Base)
-		v.Sections = append(append([]section{{"architecture", "Architecture"}}, v.Sections...), section{"add", "Add your module"})
+		v.Board = p.board(v.Menu)
+		v.Sections = append(append([]section{{"architecture", "Architecture"}, {"configuration", "Configuration"}}, v.Sections...), section{"board", "All settings"}, section{"add", "Add your module"})
 	case p.Draw:
 		v.Title, v.DrawJS, v.Entries = "Draw architecture", template.JS(drawJS), all
 	case p.Module != nil:
@@ -161,6 +188,10 @@ func (p Page) Render() ([]byte, error) {
 			g.Name = p.Module.Name
 			v.Drawings = drawings([]Graph{*g}, p.Modules, p.Base)
 			v.Sections = append([]section{{"architecture", "Architecture"}}, v.Sections...)
+		}
+		if v.Config = configOf(*p.Module); len(v.Config.Settings) > 0 {
+			at := len(v.Drawings)
+			v.Sections = slices.Insert(v.Sections, at, section{"config", "Settings"})
 		}
 		v.Readme = p.readmeHTML(readme)
 		if v.Part = family(p.Module.Name); v.Part != "" {

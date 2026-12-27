@@ -2,6 +2,14 @@
 
 Holds one small file per module and builds the public NZ G0-MODULE website from them. Send a pull request to add your own module; it appears on the site after the merge.
 
+![The configuration part of the site](settings.png)
+
+| On the site | What you see |
+| --- | --- |
+| Overview, Configuration | what you plug into a module, and the house of layers L1 to L4 |
+| Overview, All settings | one row for each module: what it needs, what is optional |
+| Page of a module, Settings | its fields, read from its `Config` and the table in its README |
+
 ## Configuration
 
 `modules/my-module.json`:
@@ -49,6 +57,16 @@ Optional drawing for your module page, in the same file. Make it with drag and d
 | `title`, `text` | at most 16 and 20 letters |
 | `lines` | box numbers, the first box is 0 |
 | `from`, `to` | columns inside the frame |
+
+Your settings on the site come from the code. Write the comments like this:
+
+```go
+type Config struct {
+	Router gin.IRouter // required                      -> "you must give it"
+	Auth   Auth        // required with Router          -> "in some cases"
+	Prefix string      // "/foo" (default)              -> "optional"
+}
+```
 
 - New part or another version of a ready part: both are welcome.
 - Another version of a ready part: implement its interface, for example `authapi.Store`.

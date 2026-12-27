@@ -1,41 +1,6 @@
-## Configuration
+## An example
 
-You configure everything in **your app**, never inside a module folder.
-
-An app is built in layers, like a house. `L` means layer, and L1 is the ground. Every module in the menu has the tag of its layer.
-
-| Layer | What it usually is | Its job |
-| --- | --- | --- |
-| **L1 Core** | the ground: database, protection, languages | opens the database, makes the tables, stops too many requests, translates texts |
-| **L2 Service** | one feature without pages: login, files, payments, bookings | checks who may do what, does the work, saves the data |
-| **L2 Interface** | the pages of a service | shows the data and the forms in the browser; the service also works without it, for a mobile app |
-| **L3 Platform** | a ready start: L1 and the usual L2 modules, already connected | reads `.env`, then starts database, login, roles, email, jobs, files and backup |
-| **L4 App** | your product, or a ready template like `blog-app` | chooses the modules, gives them their settings, adds what only you have |
-| **Component** | small parts of a page: button, field, product card; no number, because only pages use it | gives all pages the same parts, and tells the page what was clicked |
-| **Design** | the look; no number, because it goes over all pages | sets colors, fonts and the places of blocks |
-
-One example, somebody uploads a photo:
-
-1. **L2 Interface** `file-ui` shows the page with the upload button.
-2. **L2 Service** `file-api` checks the login and the file, then saves it.
-3. **L1 Core** `db-connector` is the database that remembers it.
-4. **L4 App** is your `main.go`, which put these three together.
-
-Which module is in which layer, and where you configure it:
-
-| Layer | Modules | Configure it in |
-| --- | --- | --- |
-| **L1 Core** | `db-connector`, `db-table`, `guard-api`, `lang-api` | `Config` of the module, or `.env` |
-| **L2 Service** | `auth-api`, `file-api`, `pay-api` and every other `*-api` | `Config` of the module |
-| **L2 Interface** | `auth-ui`, `file-ui`, `pay-ui` and every other `*-ui` | its own `Config`, given to the service as `UI` |
-| **L3 Platform** | `app-kit` | `.env` |
-| **L4 App** | your code, `blog-app`, `starter-app` | `main.go` or `app.go` |
-| **Component** | `component-ui` | in the HTML of the page: `{{button "Save" "primary"}}` |
-| **Design** | `theme-ui`, `layout-ui`, `layout-module-app`, `ui-studio` | `themeui.Config`, `layout.config`, `designs/*.json` |
-
-Small app: L1, L2 and L4 are enough. L3, Component and Design are optional.
-
-Every module works the same way: `New(Config{...})`, then `Init()`.
+Login and file upload, with a database. This is the whole program:
 
 ```go
 package main
@@ -87,9 +52,9 @@ func check(err error) {
 }
 ```
 
-Where to change what:
+I want to change...
 
-| You want to change | Place |
+| What | Where |
 | --- | --- |
 | Password, key, database, email, domain | `.env`, read by `app-kit` or a `ConfigFromEnv()` |
 | What a module does, who is admin | `Config` of the `*-api` |
@@ -97,20 +62,6 @@ Where to change what:
 | Colors, font, corners of all pages | `themeui.Config{Theme: ...}` |
 | Colors of one page | `CSS` in the `Config` of its `*-ui` |
 | Places of the blocks | `layout.config`, made with `layout-module-app` on `/layout-dev` |
-
-The same names in most modules:
-
-| Field | Meaning |
-| --- | --- |
-| `Router` | where the pages and addresses go |
-| `Auth` | your login, from `auth-api` |
-| `DB`, `Dialect` | your database, from `db-connector` |
-| `Admin` | who can manage it, like `perms.Require("users", "manage")` from `auth-perm` |
-| `Prefix` | the address, like `/files` |
-| `UI` | the pages, a `*-ui` module or your own |
-
-- An empty field takes its default. `Init()` tells you which required field is missing.
-- All fields of a module: open it in the menu, table **Config**.
 
 ## Quick start
 
