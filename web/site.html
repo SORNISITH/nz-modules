@@ -126,7 +126,7 @@
       <p>Config is the list of settings of a module. Give what is required; everything else has a default.</p>
       <ul class="conf" aria-label="Example: the Config of file-api, line by line">
         <li><code>files := fileapi.New(fileapi.Config{</code><span><b>New</b> makes the module</span></li>
-        <li class="must"><code>    Router:  r,</code><span>its addresses open in your app</span></li>
+        <li class="must"><code>    Router:  ginRouter,</code><span>its addresses open in your app</span></li>
         <li class="must"><code>    Auth:    auth,</code><span>who is this person?</span></li>
         <li class="must"><code>    DB:      db.DB,</code><span>where it saves its data</span></li>
         <li class="may"><code>    Prefix:  "/api/photos",</code><span>its address, else <code>/api/files</code></span></li>
