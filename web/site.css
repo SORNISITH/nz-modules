@@ -156,7 +156,13 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 .loading:empty{display:none}
 .loading::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.6em;border:2px solid #fff;border-top-color:transparent;border-radius:50%;vertical-align:-.1em;animation:turn .8s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.loading::before,.support{animation:none!important}}
+.bug{position:relative;width:9rem;height:2.5rem;border-bottom:1px dashed var(--line)}.bug summary{list-style:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;margin:0;cursor:pointer;animation:walk 9s linear infinite}.bug summary::-webkit-details-marker{display:none}
+.bug svg{width:2rem;height:2rem;fill:none;stroke:var(--green);stroke-width:1.8;animation:steps .35s ease-in-out infinite alternate}
+.bug:hover *,.bug:focus-within *,.bug[open] *{animation-play-state:paused}
+.bug div{position:absolute;z-index:20;top:calc(100% + .375rem);left:0;width:17rem;background:var(--panel);border:1px solid var(--line)}.bug p{margin:0;padding:.5rem .75rem;color:var(--muted)}.bug a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .75rem;border-top:1px solid var(--line2);color:var(--text);text-decoration:none}.bug a:hover{background:var(--head)}.bug a span{color:var(--muted)}
+@keyframes walk{0%{translate:0 0;rotate:90deg}46%{translate:6.5rem 0;rotate:90deg}50%{translate:6.5rem 0;rotate:-90deg}96%{translate:0 0;rotate:-90deg}100%{translate:0 0;rotate:90deg}}
+@keyframes steps{from{rotate:-7deg}to{rotate:7deg}}
+@media (prefers-reduced-motion:reduce){.loading::before,.support,.bug *{animation:none!important}}
 .mark{width:1.05em;height:1.05em;vertical-align:-.15em}
 .mark.official,.by.official{color:#1f5fa8}.mark.community,.by.community{color:var(--muted)}
 .by{font-weight:bold}

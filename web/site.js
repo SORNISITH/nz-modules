@@ -197,3 +197,9 @@ addEventListener('scroll', () => {
   timer = setTimeout(() => { if (location.href === path && trim(location.pathname) === shown) history.replaceState({ y: scrollY }, ''); }, 120);
 }, { passive: true });
 if (history.state?.y !== undefined) scrollTo(0, history.state.y);
+
+// the list of the walking bug closes with a click outside or Escape
+for (const bug of document.querySelectorAll('.bug')) {
+  document.addEventListener('click', e => { if (!bug.contains(e.target)) bug.open = false; });
+  bug.addEventListener('keydown', e => { if (e.key === 'Escape') bug.open = false; });
+}
