@@ -246,7 +246,7 @@ func write(out, base string, scale float64, modules []mdengine.Module) error {
 		}
 	}
 	slices.Sort(addresses)
-	if err := errors.Join(os.WriteFile(filepath.Join(out, "sitemap.xml"), nzmodules.Sitemap(addresses), 0o644), os.WriteFile(filepath.Join(out, "cover.png"), nzmodules.Cover, 0o644),
+	if err := errors.Join(os.WriteFile(filepath.Join(out, "sitemap.xml"), nzmodules.Sitemap(addresses), 0o644), os.WriteFile(filepath.Join(out, "cover.png"), nzmodules.Cover, 0o644), os.WriteFile(filepath.Join(out, "angkor.svg"), nzmodules.Angkor, 0o644),
 		os.WriteFile(filepath.Join(out, googleFile), []byte("google-site-verification: "+googleFile), 0o644)); err != nil {
 		return err
 	}

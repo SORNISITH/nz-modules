@@ -14,7 +14,7 @@ h1{font:bold 1.125rem var(--font);margin:0 0 .75rem}
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);z-index:5}
 .brand{background:var(--nav);border-bottom:.1875rem solid #3b6ea5;display:flex;align-items:stretch}
 .brand a{flex:1;padding:.625rem .875rem;color:#fff;font:bold 1.0625rem var(--font);white-space:nowrap}.brand a:hover{text-decoration:none}
-.brand span{color:#8fb8e8}.brand b{color:#f47230}
+.brand a{position:relative}.brand img{position:absolute;bottom:0;height:80%;margin-left:.5rem;opacity:.3}.brand span{color:#8fb8e8}.brand b{color:#f47230}
 .menubtn{display:none}
 .nav{flex:1;overflow-y:auto;scroll-padding-top:2.5rem;padding-bottom:1rem}
 .nav input{display:block;width:calc(100% - 1.25rem);margin:.625rem}
