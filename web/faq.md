@@ -1,18 +1,12 @@
 ## Why did you make this?
 
+I spent years building the same things, again and again. Every new project needed the same login, the same uploads, the same payments. So I made them into modules, and now I can use them again.
+
 Building one part of an app is easy. The hard part comes later, when all the parts must work together.
 
 You add a login. Then you add payments, and payments must know who is logged in. Then uploads, and an upload belongs to a person too. Each part comes from another place, with its own idea of a user, a database and a page. After some weeks you don't work on your idea anymore. You write glue.
 
 I wanted parts that know each other from the first day. That is the whole project.
-
-## Where do these modules come from?
-
-From real work. The core of these modules comes from my own production apps and from private jobs I did.
-
-I did not copy whole apps. I took only the core part, the part that I needed again in the next project, and made it a module that works alone.
-
-So this did not start as a plan for a framework. It started with things I had to build anyway.
 
 ## Why Go?
 
