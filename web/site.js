@@ -43,6 +43,21 @@ const setup = () => {
     }
   };
 
+  // the code of the first steps gets a copy button
+  for (const pre of document.querySelectorAll('#start pre')) {
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'btn copypre', textContent: 'Copy', ariaLabel: 'Copy the code' });
+    const code = pre.textContent;
+    button.onclick = async () => {
+      try { await navigator.clipboard.writeText(code); button.textContent = 'Copied'; } catch { button.textContent = 'Copy failed'; }
+      setTimeout(() => { button.textContent = 'Copy'; }, 1400);
+    };
+    pre.prepend(button);
+  }
+  // a link to a closed part opens it
+  const reveal = () => { const part = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1))); if (part && part.matches('#board,#inside')) part.querySelector('details').open = true; };
+  addEventListener('hashchange', reveal, { signal: page.signal });
+  reveal();
+
   for (const button of document.querySelectorAll('.copy')) {
     const { title, ariaLabel } = button;
     button.onclick = async () => {

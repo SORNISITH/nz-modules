@@ -9,6 +9,7 @@ package nzmodules
 import (
 	"bytes"
 	_ "embed"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -39,6 +40,21 @@ var drawJS string
 //
 //go:embed web/icon.svg
 var Icon []byte
+
+//go:embed web/start.md
+var startMarkdown string
+
+//go:embed web/sign-up.png
+var signUpPicture []byte
+
+//go:embed web/before.png
+var beforePicture []byte
+
+//go:embed web/after.png
+var afterPicture []byte
+
+// startPictures [Private]: pictures of web/start.md, they go into the page.
+var startPictures = map[string][]byte{"sign-up.png": signUpPicture, "before.png": beforePicture, "after.png": afterPicture}
 
 //go:embed web/home.md
 var homeMarkdown string
@@ -121,6 +137,7 @@ type view struct {
 	Sockets  []socket
 	Config   configModel
 	Example  *Example
+	Start    template.HTML
 	Board    []boardGroup
 }
 
@@ -159,15 +176,23 @@ func (p Page) Render() ([]byte, error) {
 	v := view{Page: p, Sockets: sockets, Menu: p.menu(all), AddURL: addURL("my-module"), CSS: template.CSS(siteCSS), JS: template.JS(siteJS), Icon: template.URL("data:image/svg+xml," + url.PathEscape(string(Icon)))}
 	switch {
 	case p.Home:
+		start, err := mdengine.RenderMarkdown(startMarkdown)
+		if err != nil {
+			return nil, err
+		}
 		home, err := mdengine.RenderMarkdown(homeMarkdown)
 		if err != nil {
 			return nil, err
 		}
-		home, v.Sections = readmeSections(home)
-		v.Readme = template.HTML(home)
+		start, v.Sections = readmeSections(start)
+		for name, picture := range startPictures {
+			start = strings.Replace(start, `src="`+name+`"`, `src="data:image/png;base64,`+base64.StdEncoding.EncodeToString(picture)+`"`, 1)
+		}
+		home, more := readmeSections(home)
+		v.Start, v.Readme = template.HTML(start), template.HTML(home)
 		v.Drawings = drawings(graphs, p.Modules, p.Base)
 		v.Board = p.board(v.Menu)
-		v.Sections = append(append([]section{{"architecture", "Architecture"}, {"configuration", "Configuration"}}, v.Sections...), section{"board", "All settings"}, section{"add", "Add your module"})
+		v.Sections = slices.Concat(v.Sections, []section{{"configuration", "Configuration"}}, more, []section{{"inside", "How it works inside"}, {"architecture", "Architecture"}, {"board", "All settings"}, {"add", "Add your module"}})
 	case p.Draw:
 		v.Title, v.DrawJS, v.Entries = "Draw architecture", template.JS(drawJS), all
 	case p.Module != nil:

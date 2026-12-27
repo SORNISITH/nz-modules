@@ -29,7 +29,7 @@ func TestStaticPages(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`href="/base/modules/demo"`, "<small>community</small>", "filename=modules%2Fmy-module.json", `id="readme-quick-start"`} {
+	for _, want := range []string{`href="/base/modules/demo"`, "<small>community</small>", "filename=modules%2Fmy-module.json", `id="readme-your-first-5-minutes"`} {
 		if !strings.Contains(string(home), want) {
 			t.Errorf("home: missing %s", want)
 		}

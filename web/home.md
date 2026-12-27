@@ -1,104 +1,21 @@
-## An example
+## It doesn't work
 
-Login and file upload, with a database. This is the whole program:
+Read the last line in the terminal. It starts with the name of the module that has the problem.
 
-```go
-package main
-
-import (
-	"context"
-	"log"
-
-	authapi "github.com/SORNISITH/auth-api"
-	"github.com/SORNISITH/auth-api/database/sqlstore"
-	dbconnector "github.com/SORNISITH/db-connector"
-	fileapi "github.com/SORNISITH/file-api"
-	fileui "github.com/SORNISITH/file-ui"
-	themeui "github.com/SORNISITH/theme-ui"
-	"github.com/gin-gonic/gin"
-)
-
-func main() {
-	r := gin.Default()
-
-	// L1 Core: the database
-	db, err := dbconnector.Open(context.Background(), dbconnector.Config{Dialect: "sqlite", DSN: "app.db"})
-	check(err)
-
-	// Design: before the modules with pages
-	check(themeui.New(themeui.Config{Router: r, Theme: themeui.Nord}).Init())
-
-	// L2 Service: the login
-	auth := authapi.New(authapi.Config{
-		Router:     r,
-		Database:   sqlstore.New(sqlstore.Config{DB: db.DB, Dialect: sqlstore.Dialect(db.Dialect)}),
-		SessionKey: []byte("change-me-to-32-random-characters"),
-	})
-	check(auth.Init())
-
-	// L2 Service: the api does the work, the ui inside it makes the page
-	check(fileapi.New(fileapi.Config{
-		Router: r, Auth: auth, DB: db.DB, Dialect: string(db.Dialect),
-		UI: fileui.New(fileui.Config{Prefix: "/files", Style: "grid"}),
-	}).Init())
-
-	log.Fatal(r.Run("127.0.0.1:8080")) // open /register, then /files
-}
-
-func check(err error) {
-	if err != nil {
-		log.Fatal(err)
-	}
-}
-```
-
-I want to change...
-
-| What | Where |
-| --- | --- |
-| Password, key, database, email, domain | `.env`, read by `app-kit` or a `ConfigFromEnv()` |
-| What a module does, who is admin | `Config` of the `*-api` |
-| Address, title, texts of a page | `Config` of the `*-ui` |
-| Colors, font, corners of all pages | `themeui.Config{Theme: ...}` |
-| Colors of one page | `CSS` in the `Config` of its `*-ui` |
-| Places of the blocks | `layout.config`, made with `layout-module-app` on `/layout-dev` |
-
-## Quick start
-
-Login, sign-up and a protected page:
-
-```bash
-go get github.com/SORNISITH/auth-api@latest
-```
-
-```go
-package main
-
-import (
-	"log"
-
-	authapi "github.com/SORNISITH/auth-api"
-	"github.com/SORNISITH/auth-api/database/sqlstore"
-	"github.com/gin-gonic/gin"
-)
-
-func main() {
-	r := gin.Default()
-	auth := authapi.New(authapi.Config{
-		Router:     r,
-		Database:   sqlstore.New(sqlstore.Config{DSN: "auth.db"}),
-		SessionKey: []byte("change-me-to-32-random-characters"),
-	})
-	if err := auth.Init(); err != nil {
-		log.Fatal(err)
-	}
-	r.GET("/me", auth.RequireAuth(), func(c *gin.Context) {
-		user, _ := authapi.CurrentUser(c)
-		c.JSON(200, gin.H{"email": user.Email})
-	})
-	log.Fatal(r.Run("127.0.0.1:8080")) // open /register
-}
-```
+| You see | It means | Do this |
+| --- | --- | --- |
+| `file-api: Router, Auth and DB are required` | a socket is empty | give all of them in `fileapi.Config{...}` |
+| `undefined: auth` | you use it before you made it | order: database, login, then the others |
+| `no required module provides package ...` | a module is not downloaded | `go mod tidy` |
+| `imported and not used` | an import is too much | delete that line |
+| `declared and not used: x` | you made `x` and never use it | use it or delete it |
+| `SessionKey must be at least 32 bytes` | the key is too short | `openssl rand -hex 32` makes one |
+| `file-ui has no setting "Titel"` | a spelling mistake in `app.config` | the message lists the right names |
+| `this app does not read "file"` | wrong module name in `app.config` | the message lists the right names |
+| `app.config: invalid character '}'` | a comma after the last line | delete the comma |
+| `address already in use` | the app runs already | stop the other one with Ctrl+C |
+| `handlers are already registered for path` | the same module two times | another `Prefix`, or delete one |
+| I changed `app.config`, nothing happens | the app still has the old settings | start it again |
 
 ## Your first component
 
