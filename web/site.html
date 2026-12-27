@@ -117,35 +117,26 @@
     {{template "graphs" .}}
   </section>
   <div class="says">
-    <p><b>Learn one, know them all</b>Every module in these pictures is plugged in the same way. Here is how, in 2 minutes.</p>
+    <p><b>Learn one, know them all</b>Every module in these pictures is set up in the same way. Here is how, in 2 minutes.</p>
   </div>
   <section class="panel" id="configuration">
     <div class="ph"><span>Foundation</span><span class="src">read this first, 2 minutes</span></div>
     <div class="pb pad readme">
-      <h2>1. Plug a module in</h2>
-      <p>You give it what it needs. It gives you pages and data.</p>
-      <div class="flow">
-        <figure><figcaption>You give</figcaption><svg class="stack plain hive one" viewBox="0 0 420 344" role="img" aria-label="What you give a module. In main.go: Router, Database, Login, Rights, Pages and Events. In app.config: Address, Look and Words.">
-          <g class="api"><path d="M60 4L115.4 36L115.4 100L60 132L4.6 100L4.6 36z"/><path class="icon" transform="translate(45.6 29.6) scale(1.2)" d="M3 12h18M10 12l6-7h5M10 12l6 7h5"/><text class="big" x="60" y="81">Router</text><text class="note" x="60" y="101">Router: r</text></g>
-          <g class="api"><path d="M180 4L235.4 36L235.4 100L180 132L124.6 100L124.6 36z"/><path class="icon" transform="translate(165.6 29.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text class="big" x="180" y="81">Database</text><text class="note" x="180" y="101">DB: db.DB</text></g>
-          <g class="api"><path d="M300 4L355.4 36L355.4 100L300 132L244.6 100L244.6 36z"/><path class="icon" transform="translate(285.6 29.6) scale(1.2)" d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c0-9 16-9 16 0"/><text class="big" x="300" y="81">Login</text><text class="note" x="300" y="101">Auth: auth</text></g>
-          <g class="api"><path d="M120 108L175.4 140L175.4 204L120 236L64.6 204L64.6 140z"/><path class="icon" transform="translate(105.6 133.6) scale(1.2)" d="M12 2.5l8 3V12c0 5-4 8-8 9.5C8 20 4 17 4 12V5.5zM8.5 12l2.5 2.5 4.5-5"/><text class="big" x="120" y="185">Rights</text><text class="note" x="120" y="205">Admin: isAdmin</text></g>
-          <g class="api"><path d="M240 108L295.4 140L295.4 204L240 236L184.6 204L184.6 140z"/><path class="icon" transform="translate(225.6 133.6) scale(1.2)" d="M3 4h18v16H3zM3 9h18M6 6.5h1"/><text class="big" x="240" y="185">Pages</text><text class="note" x="240" y="205">UI: fileui</text></g>
-          <g class="api"><path d="M360 108L415.4 140L415.4 204L360 236L304.6 204L304.6 140z"/><path class="icon" transform="translate(345.6 133.6) scale(1.2)" d="M13 2L5 13h6l-1 9 8-12h-6z"/><text class="big" x="360" y="185">Events</text><text class="note" x="360" y="205">OnChange: tell</text></g>
-          <g class="data"><path d="M60 212L115.4 244L115.4 308L60 340L4.6 308L4.6 244z"/><path class="icon" transform="translate(45.6 237.6) scale(1.2)" d="M12 21c-5-6-7-8-7-11a7 7 0 0 1 14 0c0 3-2 5-7 11zM12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/><text class="big" x="60" y="289">Address</text><text class="note" x="60" y="309">Prefix: &#34;/files&#34;</text></g>
-          <g class="data"><path d="M180 212L235.4 244L235.4 308L180 340L124.6 308L124.6 244z"/><path class="icon" transform="translate(165.6 237.6) scale(1.2)" d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><text class="big" x="180" y="289">Look</text><text class="note" x="180" y="309">Title: &#34;Photos&#34;</text></g>
-          <g class="data"><path d="M300 212L355.4 244L355.4 308L300 340L244.6 308L244.6 244z"/><path class="icon" transform="translate(285.6 237.6) scale(1.2)" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/><text class="big" x="300" y="289">Words</text><text class="note" x="300" y="309">Lang: &#34;km&#34;</text></g>
-        </svg></figure>
-        <figure><figcaption>The module</figcaption><svg class="stack plain hive one" viewBox="0 0 216 248" role="img" aria-label="The module file-api">
-          <g class="start"><path d="M108 4L211.9 64L211.9 184L108 244L4.1 184L4.1 64z"/><path class="icon" transform="translate(86.4 52) scale(1.8)" d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/><text class="big" x="108" y="134">file-api</text><text class="note" x="108" y="156">one module</text></g>
-        </svg></figure>
-        <figure><figcaption>You get</figcaption><svg class="stack plain hive one" viewBox="0 0 180 240" role="img" aria-label="What you get: pages at /files, and data">
-          <g class="ui"><path d="M60 4L115.4 36L115.4 100L60 132L4.6 100L4.6 36z"/><path class="icon" transform="translate(45.6 29.6) scale(1.2)" d="M3 4h18v16H3zM3 9h18M6 6.5h1"/><text class="big" x="60" y="81">Pages</text><text class="note" x="60" y="101">/files</text></g>
-          <g class="base"><path d="M120 108L175.4 140L175.4 204L120 236L64.6 204L64.6 140z"/><path class="icon" transform="translate(105.6 133.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text class="big" x="120" y="185">Data</text><text class="note" x="120" y="205">/api/files</text></g>
-        </svg></figure>
-      </div>
-      <p><span class="k main">in <code>main.go</code></span> <span class="k conf">in <code>app.config</code></span></p>
-      <p>Every module has the same plugs: <a href="{{.Base}}/make#readme-the-plugs">what each one does</a>.</p>
+      <h2>1. Every module has a Config</h2>
+      <p>Config is the list of settings of a module. Give what is required; everything else has a default.</p>
+      <ul class="conf" aria-label="Example: the Config of file-api, line by line">
+        <li><code>files := fileapi.New(fileapi.Config{</code><span><b>New</b> makes the module</span></li>
+        <li class="must"><code>    Router:  r,</code><span>its addresses open in your app</span></li>
+        <li class="must"><code>    Auth:    auth,</code><span>who is this person?</span></li>
+        <li class="must"><code>    DB:      db.DB,</code><span>where it saves its data</span></li>
+        <li class="may"><code>    Prefix:  "/api/photos",</code><span>its address, else <code>/api/files</code></span></li>
+        <li class="may"><code>    MaxSize: 20 &lt;&lt; 20,</code><span>biggest file 20 MB, else 10 MB</span></li>
+        <li class="may"><code>    UI:      fileui.New(look),</code><span>its pages, else the ready ones</span></li>
+        <li><code>})</code><span></span></li>
+        <li><code>err := files.Init()</code><span><b>Init</b> starts it, or says what is missing</span></li>
+      </ul>
+      <p><span class="k must">required</span> <span class="k may">optional, it has a default</span></p>
+      <p>The same names mean the same thing in every module: <a href="{{.Base}}/make#readme-the-plugs">see all names</a>.</p>
       <h2>2. Four files, four jobs</h2>
       <ul class="doors">
         <li style="--c:#1f5fa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M10 12l6-7h5M10 12l6 7h5"/></svg><b>Connect</b><code>main.go</code><span>which modules you use</span></li>

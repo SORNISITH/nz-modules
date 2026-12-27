@@ -12,20 +12,20 @@ import (
 // socket [Private]: one kind of setting that many modules have, with its color.
 type socket struct {
 	Key, Title, Color string
-	Plug, Job         string // what you give, what it is for
+	Job               string // what it is for
 	fields            []string
 }
 
 var sockets = []socket{
-	{"router", "Router", "#1f5fa8", "Router: r", "Opens its addresses in your app.", []string{"Router"}},
-	{"db", "Database", "#1a7f37", "DB: db.DB", "Saves its data.", []string{"DB", "Dialect", "Database", "DSN"}},
-	{"auth", "Login", "#e0661f", "Auth: auth", "Who is this person?", []string{"Auth"}},
-	{"admin", "Rights", "#c0392b", "Admin: isAdmin", "Who may manage it?", []string{"Admin", "Admins", "AdminEmails", "Allow", "May", "Manager"}},
-	{"ui", "Pages", "#7a4fb5", "UI: fileui.New(...)", "What people see.", []string{"UI"}},
-	{"prefix", "Address", "#0b7f86", "Prefix: \"/files\"", "Where people open it.", []string{"Prefix", "Path", "RoutePrefix"}},
-	{"look", "Look", "#b8407f", "Title: \"My files\"", "Its title and colors.", []string{"Title", "Theme", "Style", "Scale", "CSS", "Header"}},
-	{"words", "Words", "#8a6d00", "Lang: \"km\"", "Its language and texts.", []string{"Lang", "Languages", "Texts"}},
-	{"events", "Events", "#5a6572", "OnChange: tellMe", "Calls your function when something happens.", nil},
+	{"router", "Router", "#1f5fa8", "Opens its addresses in your app.", []string{"Router"}},
+	{"db", "Database", "#1a7f37", "Saves its data.", []string{"DB", "Dialect", "Database", "DSN"}},
+	{"auth", "Login", "#e0661f", "Who is this person?", []string{"Auth"}},
+	{"admin", "Rights", "#c0392b", "Who may manage it?", []string{"Admin", "Admins", "AdminEmails", "Allow", "May", "Manager"}},
+	{"ui", "Pages", "#7a4fb5", "What people see.", []string{"UI"}},
+	{"prefix", "Address", "#0b7f86", "Where people open it.", []string{"Prefix", "Path", "RoutePrefix"}},
+	{"look", "Look", "#b8407f", "Its title and colors.", []string{"Title", "Theme", "Style", "Scale", "CSS", "Header"}},
+	{"words", "Words", "#8a6d00", "Its language and texts.", []string{"Lang", "Languages", "Texts"}},
+	{"events", "Events", "#5a6572", "Calls your function when something happens.", nil},
 }
 
 // ownSocket [Private]: the settings that only this module has.
