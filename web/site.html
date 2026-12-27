@@ -25,6 +25,7 @@
     <a href="{{.Base}}/"{{if .Home}} class="active" aria-current="page"{{end}}>Overview</a>
     {{if .Home}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/draw"{{if .Draw}} class="active" aria-current="page"{{end}}>Draw architecture</a>
+    <a href="https://sornisith.github.io/layout-demo/" target="_blank" rel="noreferrer">Layout demo</a>
     <a href="{{.Base}}/make"{{if .Make}} class="active" aria-current="page"{{end}}>How modules connect</a>
     {{if .Make}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/faq"{{if .FAQ}} class="active" aria-current="page"{{end}}>FAQ</a>
@@ -43,7 +44,7 @@
 {{if .Home}}
   <div class="toolbar">
     <h1>Welcome to NZ G0-MODULE</h1>
-    <span class="btns big">{{template "support"}}<a class="btn" href="#configuration">Foundation</a><a class="btn" href="{{.Base}}/draw">Draw your own</a><a class="btn go" href="{{.AddURL}}" target="_blank" rel="noreferrer">+ Add your module</a></span>
+    <span class="btns big">{{template "support"}}<a class="btn" href="https://sornisith.github.io/layout-demo/" target="_blank" rel="noreferrer">Layout demo</a><a class="btn" href="{{.Base}}/draw">Draw your own</a><a class="btn go" href="{{.AddURL}}" target="_blank" rel="noreferrer">+ Add your module</a></span>
   </div>
   <p class="lead">Every app needs a login, payments, file uploads and emails. I already built them, so you don't have to. Take the parts you need, and spend your time on your own idea.</p>
   <p class="lead"><b>Modular by design:</b> every part is its own module, and all modules run as one app. Developers call this a modular monolith.</p>
