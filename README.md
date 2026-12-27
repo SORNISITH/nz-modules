@@ -1,6 +1,6 @@
 # nz-modules: list of Go modules and their website
 
-Holds one small file per module and builds the public NZ G0-MODULE website from them. Send a pull request to add your own module; it appears on the site after the merge.
+Holds one small file per module and builds the public NZ GO MODULE website from them. Send a pull request to add your own module; it appears on the site after the merge.
 
 ![The configuration part of the site](settings.png)
 

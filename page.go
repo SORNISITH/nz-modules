@@ -88,6 +88,8 @@ type Page struct {
 	Modules []mdengine.Module
 	// Base: "/nz-modules" -> path before every link
 	Base string
+	// URL: "https://sornisith.github.io" -> full addresses for search engines and shared links
+	URL string
 	// TryURL: "http://127.0.0.1:7274/try/auth-api" -> button to a page where the module runs
 	TryURL string
 	// Static: true -> no test button, README files link to GitHub

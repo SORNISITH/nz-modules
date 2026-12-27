@@ -25,6 +25,9 @@ import (
 	nzmodules "github.com/SORNISITH/nz-modules"
 )
 
+// siteURL [Private]: the website, for search engines.
+const siteURL = "https://sornisith.github.io"
+
 var validFile = regexp.MustCompile(`^modules/[a-z0-9][a-z0-9-]*\.json$`)
 
 // entry [Private]: one file in modules/.
@@ -221,8 +224,12 @@ func write(out, base string, scale float64, modules []mdengine.Module) error {
 	if err := os.RemoveAll(filepath.Join(out, "modules")); err != nil {
 		return err
 	}
+	addresses := []string{}
 	for name, page := range pages {
-		page.Modules, page.Base, page.Static, page.Scale = modules, strings.TrimRight(base, "/"), true, scale
+		page.Modules, page.Base, page.Static, page.Scale, page.URL = modules, strings.TrimRight(base, "/"), true, scale, siteURL
+		if page.Path() != "" {
+			addresses = append(addresses, page.URL+page.Base+page.Path())
+		}
 		body, err := page.Render()
 		if err != nil {
 			return err
@@ -234,6 +241,10 @@ func write(out, base string, scale float64, modules []mdengine.Module) error {
 		if err := os.WriteFile(file, body, 0o644); err != nil {
 			return err
 		}
+	}
+	slices.Sort(addresses)
+	if err := errors.Join(os.WriteFile(filepath.Join(out, "sitemap.xml"), nzmodules.Sitemap(addresses), 0o644), os.WriteFile(filepath.Join(out, "cover.png"), nzmodules.Cover, 0o644)); err != nil {
+		return err
 	}
 	log.Printf("wrote %d pages to %s", len(pages), out)
 	return nil
