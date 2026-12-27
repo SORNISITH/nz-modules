@@ -46,21 +46,21 @@
     <span class="btns big">{{template "support"}}<a class="btn" href="#configuration">Foundation</a><a class="btn" href="{{.Base}}/draw">Draw your own</a><a class="btn go" href="{{.AddURL}}" target="_blank" rel="noreferrer">+ Add your module</a></span>
   </div>
   <p class="lead">Every app needs a login, payments, file uploads and emails. I already built them, so you don't have to. Take the parts you need, and spend your time on your own idea.</p>
-  <p class="lead">It is a <b>modular monolith</b>: many small modules, but only one app to build, start and put online. No microservices.</p>
+  <p class="lead">It is a <b>modular monolith</b>: many small modules, but only one app to build, start and put online.</p>
   <section class="panel" id="monolith">
-    <div class="ph"><span>What is a modular monolith?</span><span class="src">the same app, built in 3 ways</span></div>
+    <div class="ph"><span>What is a modular monolith?</span><span class="legend"><span class="k ready">ready module</span><span class="k yours">you build this</span></span></div>
     <div class="pb pad">
-      <div class="ways">
-        <figure><figcaption><b>One big block</b></figcaption>
-          <div class="way"><div class="oneapp"><small>1 app</small><p>login payments files email login files payments email files login email payments login files email payments files login payments email</p></div><span class="store">1 database</span></div>
-          <p>All code is mixed. You fix the login, and the payments break.</p></figure>
-        <figure class="ours"><figcaption><b>Modular monolith</b> <small>ours</small></figcaption>
-          <div class="way"><div class="oneapp"><small>1 app</small><div class="bits"><i>Login</i><i>Payments</i><i>Files</i><i>Email</i></div></div><span class="store">1 database</span></div>
-          <p>Every part has its own place, in one app. Easy to change, easy to run.</p></figure>
-        <figure><figcaption><b>Microservices</b></figcaption>
-          <div class="way many"><div><div class="oneapp"><small>app 1</small><div class="bits"><i>Login</i></div></div><span class="store">database</span></div><div><div class="oneapp"><small>app 2</small><div class="bits"><i>Payments</i></div></div><span class="store">database</span></div><div><div class="oneapp"><small>app 3</small><div class="bits"><i>Files</i></div></div><span class="store">database</span></div><div><div class="oneapp"><small>app 4</small><div class="bits"><i>Email</i></div></div><span class="store">database</span></div></div>
-          <p>Every part is its own app, and they talk over the network. Good for many teams, a lot of work for one person.</p></figure>
-      </div>
+      <svg class="stack" viewBox="0 74 800 290" role="img" aria-label="Login, payments, files and email are blocks on one app with one database. Your idea is one more block on top.">
+          <g class="data"><path d="M12 306h740v52h-740z"/><path class="top" d="M12 306l34 -26h740l-34 26z"/><path class="side" d="M752 306l34 -26v52l-34 26z"/><text x="382" y="339"><tspan class="big">1 database</tspan><tspan dx="14">all parts save here</tspan></text></g>
+          <g class="app"><path d="M12 250h740v56h-740z"/><path class="top" d="M12 250l34 -26h740l-34 26z"/><path class="side" d="M752 250l34 -26v56l-34 26z"/><text x="382" y="285"><tspan class="big">1 app</tspan><tspan dx="14">one file to start and put online</tspan></text></g>
+          <g class="part"><path d="M28 146h122v96h-122z"/><path class="top" d="M28 146l18 -13h122l-18 13z"/><path class="side" d="M150 146l18 -13v96l-18 13z"/><text class="big" x="89" y="192">Login</text><text x="89" y="216">auth-api</text></g>
+          <g class="part"><path d="M174 146h122v96h-122z"/><path class="top" d="M174 146l18 -13h122l-18 13z"/><path class="side" d="M296 146l18 -13v96l-18 13z"/><text class="big" x="235" y="192">Payments</text><text x="235" y="216">pay-api</text></g>
+          <g class="part"><path d="M320 146h122v96h-122z"/><path class="top" d="M320 146l18 -13h122l-18 13z"/><path class="side" d="M442 146l18 -13v96l-18 13z"/><text class="big" x="381" y="192">Files</text><text x="381" y="216">file-api</text></g>
+          <g class="part"><path d="M466 146h122v96h-122z"/><path class="top" d="M466 146l18 -13h122l-18 13z"/><path class="side" d="M588 146l18 -13v96l-18 13z"/><text class="big" x="527" y="192">Email</text><text x="527" y="216">mail-api</text></g>
+          <path class="drop" d="M682 196v38m-9-10l9 10l9-10"/>
+          <g class="part idea"><path d="M612 96h122v96h-122z"/><path class="top" d="M612 96l18 -13h122l-18 13z"/><path class="side" d="M734 96l18 -13v96l-18 13z"/><text class="big" x="673" y="142">Your idea</text><text x="673" y="166">you build it</text></g>
+      </svg>
+      <p class="stackline">Every part is its own block. Put in what you need, change one, and the others stay the same.</p>
     </div>
   </section>
   <section class="panel" id="architecture">

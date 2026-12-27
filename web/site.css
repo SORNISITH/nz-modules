@@ -176,10 +176,6 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 @media(max-width:760px){.core,.mine{gap:.375rem;padding-inline:.375rem}.core small,.mine code{font-size:.6875rem}}
 .wins.then li:nth-child(n) b{color:var(--c)}
 
-/* the same app in 3 ways */
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.ways figure{display:flex;flex-direction:column;margin:0;padding:.75rem;border:1px solid var(--line)}.ways .ours{border:.1875rem solid var(--green);background:#f1f8f3}.ways figcaption{font-size:.9375rem}.ours figcaption small{padding:.0625rem .375rem;color:#fff;background:var(--green)}.ways figure>p{margin:.5rem 0 0}
-.way{display:flex;flex-direction:column;flex:1;margin-top:.625rem}.oneapp{display:flex;flex-direction:column;flex:1;padding:.5rem;color:#fff;background:var(--nav)}.oneapp p{margin:.375rem 0 0;color:#b9c4d0}.bits{display:grid;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:.375rem;margin-top:.375rem}.bits i{display:grid;place-content:center;padding:.375rem .25rem;font-style:normal;font-weight:bold;text-align:center;background:var(--blue)}
-.store{position:relative;margin-top:1rem;padding:.25rem;color:#fff;background:var(--green);text-align:center;font-size:.75rem}.store::before{content:"";position:absolute;left:calc(50% - .125rem);bottom:100%;width:.25rem;height:1rem;background:var(--green)}
-.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.many>div{position:relative;display:flex;flex-direction:column}.many .bits{grid-template-columns:1fr}.many .store{margin-top:.5rem}.many .store::before{height:.5rem}.many>div:nth-child(-n+2){flex-direction:column-reverse}.many>div:nth-child(-n+2) .store{margin:0 0 .5rem}.many>div:nth-child(-n+2) .store::before{bottom:auto;top:100%}
-.many>div:nth-child(odd)::after,.many>div:nth-child(-n+2)::before{content:"";position:absolute;border:0 dashed var(--red)}.many>div:nth-child(odd)::after{left:100%;top:1.5rem;width:1rem;border-top-width:.1875rem}.many>div:first-child::after{top:auto;bottom:1.5rem}.many>div:nth-child(-n+2)::before{left:50%;top:100%;height:1rem;border-left-width:.1875rem}
-@media(max-width:760px){.ways{grid-template-columns:1fr}}
+/* blocks on one app */
+.stack{display:block;width:100%;max-width:60rem;margin:auto}.stack g{fill:var(--blue)}.stack .app{fill:var(--nav)}.stack .data{fill:var(--green)}.stack .idea{fill:#e0661f}.stack .top{filter:brightness(1.35)}.stack .side{filter:brightness(.7)}
+.stack text{fill:#fff;font:16px var(--font);text-anchor:middle}.stack .big{font-size:21px;font-weight:bold}.stack .drop{fill:none;stroke:#e0661f;stroke-width:3}.stackline{margin:.75rem 0 0;text-align:center}
