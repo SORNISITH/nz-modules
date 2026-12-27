@@ -70,6 +70,8 @@ It makes me feel bad.
 
 I don't mean the tool. I mean code that nobody read. Somebody pastes it, it works on the first day, and on the second day nobody can explain it. Then the next person has to live with it.
 
+I use AI as a tool. I decide the design, and I test every module.
+
 My rule is simple: if you can't explain it, don't ship it. Keep it small, test it, and delete what you don't need.
 
 If you find something here that looks like slop, [tell me](https://github.com/SORNISITH/nz-modules/issues). I mean it.
