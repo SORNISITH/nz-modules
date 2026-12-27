@@ -42,9 +42,10 @@ And what you learn there often stays there. What you learn here is mostly just G
 Because I want to open one file and see the whole app.
 
 ```go
-files := fileapi.New(fileapi.Config{Router: r, Auth: auth, DB: db.DB})
-err := files.Init()
+err := errorui.New(errorui.Config{Router: r}).Init()
 ```
+
+That is a whole module. Now your app has its own error pages.
 
 - **No magic.** Nothing scans your folders or starts by itself. If it is not in `main.go`, it does not run.
 - **Always the same.** You learn `New` and `Init` once, then you know how to start almost every module.
