@@ -6,6 +6,14 @@ You add a login. Then you add payments, and payments must know who is logged in.
 
 I wanted parts that know each other from the first day. That is the whole project.
 
+## Where do these modules come from?
+
+From real work. The core of these modules comes from my own production apps and from private jobs I did.
+
+I did not copy whole apps. I took only the core part, the part that I needed again in the next project, and made it a module that works alone.
+
+So this did not start as a plan for a framework. It started with things I had to build anyway.
+
 ## Why Go?
 
 I like C. Nothing is hidden, and you feel the machine under your code. For a long time I wanted to build everything in C.
