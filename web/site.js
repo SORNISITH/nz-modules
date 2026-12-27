@@ -101,7 +101,7 @@ const setup = () => {
 // Links between our pages change only the menu and the content.
 const root = new URL(document.querySelector('.brand a').href).pathname;
 const trim = path => path.replace(/\/$/, '');
-const ours = url => url.origin === location.origin && url.pathname.startsWith(root) && /^((draw|faq)\/?|modules\/[^/]+\/?)?$/.test(url.pathname.slice(root.length));
+const ours = url => url.origin === location.origin && url.pathname.startsWith(root) && /^((draw|make|faq)\/?|modules\/[^/]+\/?)?$/.test(url.pathname.slice(root.length));
 let shown = trim(location.pathname), ticket = 0;
 
 // load: gets a page once; the public site keeps it until a reload, the local app for one minute

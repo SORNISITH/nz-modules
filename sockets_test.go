@@ -85,3 +85,15 @@ func TestFAQ(t *testing.T) {
 		}
 	}
 }
+
+func TestMakePage(t *testing.T) {
+	page, err := Page{Make: true, Static: true, Base: "/base"}.Render()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`href="/base/make" class="active"`, `id="readme-without-our-modules"`, `href="#readme-with-our-modules"`} {
+		if !strings.Contains(string(page), want) {
+			t.Error("page without ", want)
+		}
+	}
+}

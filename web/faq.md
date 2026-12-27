@@ -86,12 +86,9 @@ If you find something here that looks like slop, [tell me](https://github.com/SO
 
 You should know this before you start:
 
-- **I am one person.** There is no big team behind it. Sometimes an answer takes time.
-- **It is young.** The versions start with `v0`, so something can still change.
 - **You need some Go.** This is not a tool to click an app together.
 - **It is made for Gin.** Other routers work, but with an adapter.
 - **The pages are simple.** That is on purpose, but maybe you want more animation.
-- **Few people use it so far.** You will not find a hundred answers when you search for an error.
 
 If your company needs support on the phone, take something bigger. That is fine.
 
