@@ -117,25 +117,46 @@
   <section class="panel" id="configuration">
     <div class="ph"><span>Foundation</span><span class="src">read this first, 2 minutes</span></div>
     <div class="pb pad readme">
-      <h2>1. An app is modules, plugged together</h2>
-      <p>You give a module what it needs. It gives you pages and data. The same color is the same thing in every module.</p>
-      <ol class="plugs" aria-label="What you plug into a module">
-        <li class="heads"><span>You give</span><i></i><b>The module gets</b></li>
-        {{range .Sockets}}<li style="--c:{{.Color}}"><code>{{.Plug}}</code><i aria-hidden="true"></i><span><b>{{.Title}}</b> {{.Job}}<em>{{.Place}}</em></span></li>
-        {{end}}
-      </ol>
-      <p>Always two steps: <code>New(Config{...})</code>, then <code>Init()</code>. Something is missing? <code>Init()</code> tells you its name.</p>
-      <h2>2. Four places to change things</h2>
+      <h2>1. Plug a module in</h2>
+      <p>You give it what it needs. It gives you pages and data.</p>
+      <div class="flow">
+        <figure><figcaption>You give</figcaption><svg class="stack plain hive one" viewBox="0 0 420 344" role="img" aria-label="What you give a module. In main.go: Router, Database, Login, Rights, Pages and Events. In app.config: Address, Look and Words.">
+          <g class="api"><path d="M60 4L115.4 36L115.4 100L60 132L4.6 100L4.6 36z"/><path class="icon" transform="translate(45.6 29.6) scale(1.2)" d="M3 12h18M10 12l6-7h5M10 12l6 7h5"/><text class="big" x="60" y="81">Router</text><text class="note" x="60" y="101">Router: r</text></g>
+          <g class="api"><path d="M180 4L235.4 36L235.4 100L180 132L124.6 100L124.6 36z"/><path class="icon" transform="translate(165.6 29.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text class="big" x="180" y="81">Database</text><text class="note" x="180" y="101">DB: db.DB</text></g>
+          <g class="api"><path d="M300 4L355.4 36L355.4 100L300 132L244.6 100L244.6 36z"/><path class="icon" transform="translate(285.6 29.6) scale(1.2)" d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c0-9 16-9 16 0"/><text class="big" x="300" y="81">Login</text><text class="note" x="300" y="101">Auth: auth</text></g>
+          <g class="api"><path d="M120 108L175.4 140L175.4 204L120 236L64.6 204L64.6 140z"/><path class="icon" transform="translate(105.6 133.6) scale(1.2)" d="M12 2.5l8 3V12c0 5-4 8-8 9.5C8 20 4 17 4 12V5.5zM8.5 12l2.5 2.5 4.5-5"/><text class="big" x="120" y="185">Rights</text><text class="note" x="120" y="205">Admin: isAdmin</text></g>
+          <g class="api"><path d="M240 108L295.4 140L295.4 204L240 236L184.6 204L184.6 140z"/><path class="icon" transform="translate(225.6 133.6) scale(1.2)" d="M3 4h18v16H3zM3 9h18M6 6.5h1"/><text class="big" x="240" y="185">Pages</text><text class="note" x="240" y="205">UI: fileui</text></g>
+          <g class="api"><path d="M360 108L415.4 140L415.4 204L360 236L304.6 204L304.6 140z"/><path class="icon" transform="translate(345.6 133.6) scale(1.2)" d="M13 2L5 13h6l-1 9 8-12h-6z"/><text class="big" x="360" y="185">Events</text><text class="note" x="360" y="205">OnChange: tell</text></g>
+          <g class="data"><path d="M60 212L115.4 244L115.4 308L60 340L4.6 308L4.6 244z"/><path class="icon" transform="translate(45.6 237.6) scale(1.2)" d="M12 21c-5-6-7-8-7-11a7 7 0 0 1 14 0c0 3-2 5-7 11zM12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/><text class="big" x="60" y="289">Address</text><text class="note" x="60" y="309">Prefix: &#34;/files&#34;</text></g>
+          <g class="data"><path d="M180 212L235.4 244L235.4 308L180 340L124.6 308L124.6 244z"/><path class="icon" transform="translate(165.6 237.6) scale(1.2)" d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><text class="big" x="180" y="289">Look</text><text class="note" x="180" y="309">Title: &#34;Photos&#34;</text></g>
+          <g class="data"><path d="M300 212L355.4 244L355.4 308L300 340L244.6 308L244.6 244z"/><path class="icon" transform="translate(285.6 237.6) scale(1.2)" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/><text class="big" x="300" y="289">Words</text><text class="note" x="300" y="309">Lang: &#34;km&#34;</text></g>
+        </svg></figure>
+        <figure><figcaption>The module</figcaption><svg class="stack plain hive one" viewBox="0 0 216 248" role="img" aria-label="The module file-api">
+          <g class="start"><path d="M108 4L211.9 64L211.9 184L108 244L4.1 184L4.1 64z"/><path class="icon" transform="translate(86.4 52) scale(1.8)" d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/><text class="big" x="108" y="134">file-api</text><text class="note" x="108" y="156">one module</text></g>
+        </svg></figure>
+        <figure><figcaption>You get</figcaption><svg class="stack plain hive one" viewBox="0 0 180 240" role="img" aria-label="What you get: pages at /files, and data">
+          <g class="ui"><path d="M60 4L115.4 36L115.4 100L60 132L4.6 100L4.6 36z"/><path class="icon" transform="translate(45.6 29.6) scale(1.2)" d="M3 4h18v16H3zM3 9h18M6 6.5h1"/><text class="big" x="60" y="81">Pages</text><text class="note" x="60" y="101">/files</text></g>
+          <g class="base"><path d="M120 108L175.4 140L175.4 204L120 236L64.6 204L64.6 140z"/><path class="icon" transform="translate(105.6 133.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text class="big" x="120" y="185">Data</text><text class="note" x="120" y="205">/api/files</text></g>
+        </svg></figure>
+      </div>
+      <p><span class="k main">in <code>main.go</code></span> <span class="k conf">in <code>app.config</code></span></p>
+      <p>Every module has the same plugs: <a href="{{.Base}}/make#readme-the-plugs">what each one does</a>.</p>
+      <h2>2. Four files, four jobs</h2>
       <ul class="doors">
-        <li style="--c:#1f5fa8"><code>main.go</code><b>Connect</b><span>which modules, and what they are plugged into</span></li>
-        <li style="--c:#1a7f37"><code>app.config</code><b>Change</b><span>titles, addresses, limits: <a href="{{$.Base}}/modules/settings-api">/settings-dev</a></span></li>
-        <li style="--c:#c0392b"><code>.env</code><b>Hide</b><span>passwords and keys, never on GitHub</span></li>
-        <li style="--c:#b8407f"><code>layout.config</code><b>Paint</b><span>places of the blocks: <a href="{{$.Base}}/modules/layout-module-app">/layout-dev</a></span></li>
+        <li style="--c:#1f5fa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M10 12l6-7h5M10 12l6 7h5"/></svg><b>Connect</b><code>main.go</code><span>which modules you use</span></li>
+        <li style="--c:#1a7f37"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><b>Change</b><code>app.config</code><span>titles and limits, on <a href="{{.Base}}/modules/settings-api">/settings-dev</a></span></li>
+        <li style="--c:#b8407f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M10 9v11"/></svg><b>Move</b><code>layout.config</code><span>blocks of a page, on <a href="{{.Base}}/modules/layout-module-app">/layout-dev</a></span></li>
+        <li style="--c:#c0392b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg><b>Hide</b><code>.env</code><span>passwords and keys, never on GitHub</span></li>
       </ul>
-      <h2>3. Which value wins</h2>
-      <ol class="wins"><li style="--c:#1a7f37"><b>app.config</b><code>"Title": "Photos"</code></li><li style="--c:#1f5fa8"><b>main.go</b><code>Title: "My files"</code></li><li style="--c:#8a8a8a"><b>the module</b><code>"Your files"</code></li></ol>
-      <p>Left wins. Here people see <b>Photos</b>.</p>
-      <p>That is all you need. Now make <a href="#readme-your-first-5-minutes">your first app in 5 minutes</a>.</p>
+      <h2>3. The last value wins</h2>
+      <p>Three places can set the same title. The next one replaces the one before.</p>
+      <ol class="wins then last">
+        <li style="--c:#66717d"><b>The module</b><code><s>Your files</s></code></li>
+        <li style="--c:#1f5fa8"><b>main.go</b><code><s>My files</s></code></li>
+        <li style="--c:#1a7f37"><b>app.config</b><code>Photos</code></li>
+        <li class="window"><i aria-hidden="true"></i><b>Photos</b><span>what people see</span></li>
+      </ol>
+      <p>That is all. Now make <a href="#readme-your-first-5-minutes">your first app in 5 minutes</a>.</p>
     </div>
   </section>
   <section class="panel" id="more">
@@ -144,21 +165,18 @@
       <p class="first"><b>New here?</b> Read the <a href="#configuration">Foundation</a> first. Then the steps below are easy.</p>
       {{.Start}}{{.Readme}}
       <details id="inside"><summary>How it works inside: L1 to L4</summary>
-      <p>An app is built like a house, from the ground up. <b>L</b> is the floor. The menu shows the floor of every module.</p>
-      <div class="house">
-        <div class="roof" aria-hidden="true"></div>
-        <div class="floor l4"><b>L4 App</b><p>Your product, or a ready one like <code>blog-app</code>. It chooses the modules and plugs them together.</p><small>set it in <code>main.go</code></small></div>
-        <div class="lift"><div>
-        <div class="rooms">
-          <div class="floor l2"><b>L2 Service</b><p>Does the work and saves the data: login, files, payments. Every <code>*-api</code>.</p><small>set it in its <code>Config</code></small></div>
-          <div class="floor l2 ui"><b>L2 Interface</b><p>The pages of a service. Every <code>*-ui</code>. It goes into the service as <code>UI</code>.</p><small>set it in its own <code>Config</code></small></div>
-        </div>
-        <div class="floor l1"><b>L1 Core</b><p>The ground: <code>db-connector</code> and <code>db-table</code> keep the data, <code>guard-api</code> protects, <code>lang-api</code> translates, <code>settings-api</code> reads <code>app.config</code>, <code>monitor-api</code> shows errors.</p><small>set it in <code>Config</code> or <code>.env</code></small></div>
-        </div><div class="floor l3"><b>L3 Platform</b><p>The lift. <code>app-kit</code> starts database, login, roles, email, jobs and backup for you.</p><p>No lift? Take the stairs: start each module yourself.</p><small>set it in <code>.env</code></small></div></div>
-        <div class="tools"><p><b>Helper</b> the toolbox: small functions without pages or tables. <code>kit</code> <code>import-api</code> <code>invoice-api</code> <code>idcard-api</code></p><p><b>Component</b> the bricks: buttons, fields and cards for the pages. <code>component-ui</code></p><p><b>Design</b> the paint: colors and places on all pages. <code>theme-ui</code> <code>layout-ui</code> <code>layout-module-app</code> <code>ui-studio</code> <code>dev-ui</code></p></div>
-      </div>
-      <p>Somebody uploads a photo: the page <code>file-ui</code> shows the button, the service <code>file-api</code> checks and saves the file, the ground <code>db-connector</code> remembers it. Your app put the three together.</p>
-      <p>A small app needs only L1, L2 and L4.</p>
+      <p>An app has floors, like a building. <b>L</b> is the floor: each one stands on the floor below. The menu shows it for every module.</p>
+      <ol class="floors">
+        <li style="--c:#e0661f"><i>L4</i><div><b>App</b><p>Your product. It chooses the modules.</p></div><p><code>blog-app</code> <code>starter-app</code></p></li>
+        <li style="--c:#7a4fb5" class="free"><i>L3</i><div><b>Platform</b> <small>optional</small><p>Starts the basic modules for you.</p></div><p><code>app-kit</code></p></li>
+        <li style="--c:#0b7f86"><i>L2</i><div><b>Interface</b><p>The pages people see.</p></div><p><code>file-ui</code> <code>pay-ui</code> <code>auth-ui</code></p></li>
+        <li style="--c:#1f5fa8"><i>L2</i><div><b>Service</b><p>Does the work and saves the data.</p></div><p><code>file-api</code> <code>pay-api</code> <code>auth-api</code></p></li>
+        <li style="--c:#1a7f37"><i>L1</i><div><b>Core</b><p>Database, protection, languages, settings.</p></div><p><code>db-connector</code> <code>guard-api</code> <code>lang-api</code></p></li>
+      </ol>
+      <p><b>Beside the floors</b>, for every floor:</p>
+      <ul class="tools"><li><b>Helper</b><span>small functions</span><code>kit</code> <code>import-api</code></li><li><b>Component</b><span>buttons, fields, cards</span><code>component-ui</code></li><li><b>Design</b><span>colors and places</span><code>theme-ui</code> <code>layout-ui</code></li></ul>
+      <p><b>Example:</b> somebody uploads a photo.</p>
+      <ol class="wins then"><li style="--c:#0b7f86"><b>L2 file-ui</b><span>shows the button</span></li><li style="--c:#1f5fa8"><b>L2 file-api</b><span>checks and saves the file</span></li><li style="--c:#1a7f37"><b>L1 db-connector</b><span>remembers it</span></li></ol>
     </details>
     </div>
   </section>

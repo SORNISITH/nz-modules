@@ -28,15 +28,6 @@ var sockets = []socket{
 	{"events", "Events", "#5a6572", "OnChange: tellMe", "Calls your function when something happens.", nil},
 }
 
-// Place [Public]: the file where people change it, see the four places on the Overview.
-func (s socket) Place() string {
-	switch s.Key {
-	case "prefix", "look", "words":
-		return "app.config"
-	}
-	return "main.go"
-}
-
 // ownSocket [Private]: the settings that only this module has.
 var ownSocket = socket{Key: "own", Title: "Its own", Color: "#222"}
 

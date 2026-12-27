@@ -97,3 +97,11 @@ func TestMakePage(t *testing.T) {
 		}
 	}
 }
+
+func TestFoundationShowsEveryPlug(t *testing.T) {
+	for _, s := range sockets {
+		if field, _, _ := strings.Cut(s.Plug, ":"); !strings.Contains(siteHTML, ">"+s.Title+"</text><text class=\"note\"") || !strings.Contains(siteHTML, ">"+field+": ") {
+			t.Error("Foundation without ", s.Title)
+		}
+	}
+}
