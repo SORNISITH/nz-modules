@@ -171,15 +171,14 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 .chips{display:flex;flex-wrap:wrap;gap:.375rem}.chips b{padding:.125rem .5rem;color:#fff;background:var(--c);font-size:.8125rem}
 .wins.then li:nth-child(n) b{color:var(--c)}
 
-/* modules and their plugs */
-.stack{display:block;width:100%;max-width:62rem;margin:auto}.stack g{fill:var(--blue)}.stack .base{fill:var(--nav)}.stack .idea{fill:#d95f18}
-.stack .yours{fill:#fff6f0;stroke:#e0661f;stroke-width:3;stroke-dasharray:9 6}.stack .yours text{fill:var(--text);stroke:none}
-.plug-edge{fill:#000;opacity:.25}.plug-pin{fill:#7d8894}.plug-socket{fill:#ccd3db}
+/* modules as a honeycomb */
+.stack{display:block;width:100%;max-width:62rem;margin:auto}
 .stack text{fill:#fff;font:16px var(--font);text-anchor:middle}.stack .big{font-size:19px;font-weight:bold}
 .stack+p{margin-top:.75rem}
 .plain g{stroke-width:1.5}.plain text{fill:var(--text);stroke:none}.plain .left{text-anchor:start}.plain .note{fill:#4d5661;font-size:14px}.plain .free{stroke-dasharray:3 4}
 .plain .tpl{fill:#f0ebf8;stroke:#a994cf}.plain .comp{fill:#fbeaf1;stroke:#d892b0}.plain .ui{fill:#e2f4f1;stroke:#74b8af}.plain .api{fill:#e6effb;stroke:#86a9d8}.plain .base{fill:#e3e7ed;stroke:#8493a5}.plain .go{fill:#fdf5dc;stroke:#d3b560}.plain .data{fill:#e9f5e7;stroke:#8dbf8a}
 .plain .yours{fill:#f7bdb5;stroke:var(--red);stroke-width:2.5;stroke-dasharray:none}.plain .icon{fill:none;stroke:#46515d}.plain .disk{fill:#fff;stroke:#5c8a59;stroke-width:2}.plain .hug{fill:none;stroke:#2da44e;stroke-width:3.5}.plain .span{fill:none;stroke:#55606c;stroke-width:2}
 .hive{min-width:700px}.hive .icon{stroke-dasharray:none}.hive text{font-size:15px}.hive .big{font-size:18px}.hive .note{font-size:13px}.hive .arrow{fill:none;stroke:#c3b5de;stroke-width:1.25}.hive .hug{stroke:#a9d6b5;stroke-width:2}
-.ways{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.ways li{display:grid;gap:.375rem;align-content:start;justify-items:start;padding:.75rem;border:1px solid var(--line)}.ways code{overflow-wrap:anywhere}.ways .stack{max-width:18rem;margin:0 0 .375rem}
+.hive.one{min-width:0;max-width:22rem}
+.ways{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.ways li{display:grid;gap:.375rem;align-content:start;justify-items:start;padding:.75rem;border:1px solid var(--line)}.ways code{overflow-wrap:anywhere}.ways .stack{max-width:15rem;margin:0 0 .375rem}
 @media(max-width:760px){.ways{grid-template-columns:1fr}}

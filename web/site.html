@@ -1,4 +1,4 @@
-{{define "plug"}}<symbol id="plug" overflow="visible"><path d="M-3 0h6v4h6l5 5v8h-28v-8l5-5h6z"/><path class="plug-edge" d="M-14 14h28v3h-28z"/><path class="plug-pin" d="M-8.5 17h5v10h-5zM3.5 17h5v10h-5z"/><path class="plug-socket" d="M-18 24h36v8h-36z"/><path class="plug-pin" d="M-8.5 20h5v7h-5zM3.5 20h5v7h-5z"/></symbol>{{end}}{{define "needs"}}<span class="legend needs"><span><i class="need must"></i>you must give it</span><span><i class="need case"></i>in some cases</span><span><i class="need can"></i>optional</span></span>{{end}}{{define "settings"}}{{range .}}<li style="--c:{{.Socket.Color}}"><i class="need {{or .Need "can"}}"></i><b>{{.Name}}</b><small>{{.Socket.Title}}</small><span>{{.Note}}</span></li>{{end}}{{end}}{{define "graphs"}}{{range $i, $g := .Drawings}}
+{{define "needs"}}<span class="legend needs"><span><i class="need must"></i>you must give it</span><span><i class="need case"></i>in some cases</span><span><i class="need can"></i>optional</span></span>{{end}}{{define "settings"}}{{range .}}<li style="--c:{{.Socket.Color}}"><i class="need {{or .Need "can"}}"></i><b>{{.Name}}</b><small>{{.Socket.Title}}</small><span>{{.Note}}</span></li>{{end}}{{end}}{{define "graphs"}}{{range $i, $g := .Drawings}}
     <div class="graph" id="graph-{{$i}}"{{if $i}} hidden{{end}}>
       <p>{{.Note}}</p>
       <div class="pb"><svg class="arch" viewBox="0 0 1090 366" role="group" aria-label="{{.Label}}">
@@ -176,39 +176,36 @@
   <div class="toolbar"><h1>How modules connect</h1></div>
   <p class="lead">Make your own module. Same plugs as ours, so it fits into every app.</p>
   <section class="panel">
-    <div class="ph"><span>The picture</span><span class="src">one color = one plug</span></div>
+    <div class="ph"><span>The picture</span><span class="legend"><span class="k yours red">you build this</span></span></div>
     <div class="pb pad readme faq">
-      <svg class="stack" viewBox="0 0 760 222" role="img" aria-label="Your module plugs into the core: Router into gin, DB into db-connector, Auth into auth-api, Admin into auth-perm.">
-        {{template "plug"}}
-        <g class="yours"><path d="M1.5 1.5h757v84h-757z"/><text class="big" x="380" y="34">YOUR module</text><text x="92" y="70">Router</text><text x="284" y="70">DB</text><text x="476" y="70">Auth</text><text x="668" y="70">Admin</text></g>
-        <g style="fill:#1f5fa8"><use href="#plug" transform="translate(92 87)"/></g>
-        <g style="fill:#1f5fa8"><path d="M0 119h184v58h-184z"/><text class="big" x="92" y="143">Router</text><text x="92" y="164">gin</text></g>
-        <g style="fill:#1a7f37"><use href="#plug" transform="translate(284 87)"/></g>
-        <g style="fill:#1a7f37"><path d="M192 119h184v58h-184z"/><text class="big" x="284" y="143">Database</text><text x="284" y="164">db-connector</text></g>
-        <g style="fill:#e0661f"><use href="#plug" transform="translate(476 87)"/></g>
-        <g style="fill:#e0661f"><path d="M384 119h184v58h-184z"/><text class="big" x="476" y="143">Login</text><text x="476" y="164">auth-api</text></g>
-        <g style="fill:#c0392b"><use href="#plug" transform="translate(668 87)"/></g>
-        <g style="fill:#c0392b"><path d="M576 119h184v58h-184z"/><text class="big" x="668" y="143">Rights</text><text x="668" y="164">auth-perm</text></g>
-        <g class="base"><path d="M0 177h760v44h-760z"/><text x="380" y="205"><tspan class="big">The core</tspan><tspan dx="14">already in your app, in main.go</tspan></text></g>
+      <svg class="stack plain hive one" viewBox="0 0 424 408.1" role="img" aria-label="A honeycomb with your module in the middle. Around it is what it can take: Router from gin, Database from db-connector, Login from auth-api, Rights from auth-perm, Settings from app.config, Events for other modules.">
+        <g class="go"><path d="M142 7.2L207.5 45L207.5 120.6L142 158.5L76.5 120.6L76.5 45z"/><path class="icon" transform="translate(129 26.8) scale(1.1)" d="M3 12h18M10 12l6-7h5M10 12l6 7h5"/><text class="big" x="142" y="76.8">Router</text><text x="142" y="97.8">gin</text><text class="note" x="142" y="117.8">Router: r</text></g>
+        <g class="base"><path d="M282 7.2L347.5 45L347.5 120.6L282 158.5L216.5 120.6L216.5 45z"/><path class="icon" transform="translate(269 26.8) scale(1.1)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text class="big" x="282" y="76.8">Database</text><text x="282" y="97.8">db-connector</text><text class="note" x="282" y="117.8">DB: db.DB</text></g>
+        <g class="api"><path d="M72 128.4L137.5 166.3L137.5 241.9L72 279.7L6.5 241.9L6.5 166.3z"/><path class="icon" transform="translate(59 148.1) scale(1.1)" d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c0-9 16-9 16 0"/><text class="big" x="72" y="198.1">Login</text><text x="72" y="219.1">auth-api</text><text class="note" x="72" y="239.1">Auth: auth</text></g>
+        <g class="api"><path d="M352 128.4L417.5 166.3L417.5 241.9L352 279.7L286.5 241.9L286.5 166.3z"/><path class="icon" transform="translate(339 148.1) scale(1.1)" d="M12 2.5l8 3V12c0 5-4 8-8 9.5C8 20 4 17 4 12V5.5zM8.5 12l2.5 2.5 4.5-5"/><text class="big" x="352" y="198.1">Rights</text><text x="352" y="219.1">auth-perm</text><text class="note" x="352" y="239.1">Admin: isAdmin</text></g>
+        <g class="base"><path d="M142 249.7L207.5 287.5L207.5 363.1L142 400.9L76.5 363.1L76.5 287.5z"/><path class="icon" transform="translate(129 269.3) scale(1.1)" d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/><text class="big" x="142" y="319.3">Settings</text><text x="142" y="340.3">app.config</text><text class="note" x="142" y="360.3">Title, Max, ...</text></g>
+        <g class="api"><path d="M282 249.7L347.5 287.5L347.5 363.1L282 400.9L216.5 363.1L216.5 287.5z"/><path class="icon" transform="translate(269 269.3) scale(1.1)" d="M13 2L5 13h6l-1 9 8-12h-6z"/><text class="big" x="282" y="319.3">Events</text><text x="282" y="340.3">other modules</text><text class="note" x="282" y="360.3">OnAdd: tell</text></g>
+        <g class="yours"><path d="M212 128.4L277.5 166.3L277.5 241.9L212 279.7L146.5 241.9L146.5 166.3z"/><text class="big" x="212" y="200.1">YOUR module</text><text class="note" x="212" y="221.1">your idea</text></g>
+        <path class="hug" d="M173.7 149.7L169.9 143.2M184.1 143.7L180.3 137.2M239.9 143.7L243.7 137.2M250.3 149.7L254.1 143.2M145.8 210.1L138.2 210.1M145.8 198.1L138.2 198.1M278.2 198.1L285.8 198.1M278.2 210.1L285.8 210.1M184.1 264.4L180.3 270.9M173.7 258.4L169.9 264.9M250.3 258.4L254.1 264.9M239.9 264.4L243.7 270.9M208.2 76.8L215.8 76.8M208.2 88.8L215.8 88.8M114.1 143.2L110.3 149.7M103.7 137.2L99.9 143.7M320.3 137.2L324.1 143.7M309.9 143.2L313.7 149.7M110.3 258.4L114.1 264.9M99.9 264.4L103.7 270.9M324.1 264.4L320.3 270.9M313.7 258.4L309.9 264.9M208.2 319.3L215.8 319.3M208.2 331.3L215.8 331.3"/>
       </svg>
-      <p>The core has the sockets. Your module brings the plugs, only the ones it needs.</p>
+      <p>Your module sits in the middle. The app gives it what is around it, only the parts it needs.</p>
       <ol class="wins then"><li style="--c:#1f5fa8"><b>1. Config</b><code>the plugs</code></li><li style="--c:#1a7f37"><b>2. New(Config)</b><code>plug it in</code></li><li style="--c:#e0661f"><b>3. Init()</b><code>switch it on</code></li></ol>
       <h2 id="ways">3 ways to connect modules</h2>
       <ul class="ways">
-        <li><svg class="stack" viewBox="0 0 300 60" aria-hidden="true">
-        <g><path d="M0 1h134v58h-134z"/><text class="big" x="67" y="26">Payment</text><text x="67" y="47">pay-api</text></g>
-        <g><use href="#plug" transform="translate(134 30) rotate(-90)"/></g>
-        <g class=""><path d="M166 1h134v58h-134z"/><text class="big" x="233" y="26">Login</text><text x="233" y="47">auth-api</text></g>
+        <li><svg class="stack plain hive one" viewBox="0 0 276 160" aria-hidden="true">
+        <g class="api"><path d="M70 6.7L133.5 43.3L133.5 116.7L70 153.3L6.5 116.7L6.5 43.3z"/><text class="big" x="70" y="77">Payment</text><text x="70" y="98">pay-api</text></g>
+        <g class="api"><path d="M206 6.7L269.5 43.3L269.5 116.7L206 153.3L142.5 116.7L142.5 43.3z"/><text class="big" x="206" y="77">Login</text><text x="206" y="98">auth-api</text></g>
+        <path class="hug" d="M134.2 74L141.8 74M134.2 86L141.8 86"/>
           </svg><b>1. Give the module</b><span>The payment asks the login: who is this?</span><code>payapi.Config{Auth: auth}</code></li>
-        <li><svg class="stack" viewBox="0 0 300 60" aria-hidden="true">
-        <g><path d="M0 1h134v58h-134z"/><text class="big" x="67" y="26">Notify</text><text x="67" y="47">notify-api</text></g>
-        <g><use href="#plug" transform="translate(134 30) rotate(-90)"/></g>
-        <g class=""><path d="M166 1h134v58h-134z"/><text class="big" x="233" y="26">Live</text><text x="233" y="47">live-api</text></g>
+        <li><svg class="stack plain hive one" viewBox="0 0 276 160" aria-hidden="true">
+        <g class="api"><path d="M70 6.7L133.5 43.3L133.5 116.7L70 153.3L6.5 116.7L6.5 43.3z"/><text class="big" x="70" y="77">Notify</text><text x="70" y="98">notify-api</text></g>
+        <g class="api"><path d="M206 6.7L269.5 43.3L269.5 116.7L206 153.3L142.5 116.7L142.5 43.3z"/><text class="big" x="206" y="77">Live</text><text x="206" y="98">live-api</text></g>
+        <path class="hug" d="M134.2 74L141.8 74M134.2 86L141.8 86"/>
           </svg><b>2. Give one function</b><span>A new message is on the page at once.</span><code>notifyapi.Config{Live: live.Publish}</code></li>
-        <li><svg class="stack" viewBox="0 0 300 60" aria-hidden="true">
-        <g><path d="M0 1h134v58h-134z"/><text class="big" x="67" y="26">KHQR</text><text x="67" y="47">khqr-api</text></g>
-        <g><use href="#plug" transform="translate(134 30) rotate(-90)"/></g>
-        <g class="idea"><path d="M166 1h134v58h-134z"/><text class="big" x="233" y="26">Your code</text><text x="233" y="47">sendMail</text></g>
+        <li><svg class="stack plain hive one" viewBox="0 0 276 160" aria-hidden="true">
+        <g class="api"><path d="M70 6.7L133.5 43.3L133.5 116.7L70 153.3L6.5 116.7L6.5 43.3z"/><text class="big" x="70" y="77">KHQR</text><text x="70" y="98">khqr-api</text></g>
+        <g class="yours"><path d="M206 6.7L269.5 43.3L269.5 116.7L206 153.3L142.5 116.7L142.5 43.3z"/><text class="big" x="206" y="77">Your code</text><text x="206" y="98">sendMail</text></g>
+        <path class="hug" d="M134.2 74L141.8 74M134.2 86L141.8 86"/>
           </svg><b>3. Listen to an event</b><span>Paid? Your function runs and sends an email.</span><code>khqrapi.Config{OnPaid: sendMail}</code></li>
       </ul>
       <p>All three are written in <code>main.go</code>. Make the part on the right first. Connect in one direction only: if A uses B, then B does not use A.</p>
