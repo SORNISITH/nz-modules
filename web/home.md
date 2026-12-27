@@ -1,3 +1,92 @@
+## Configuration
+
+You configure everything in **your app**, never inside a module folder.
+
+| Level | Modules | Job |
+| --- | --- | --- |
+| 4 | your app | puts the modules together; all settings are here |
+| 3 | `app-kit`, optional | database, login, roles, email, jobs, files and backup, from one `.env` |
+| 2 | `*-api` | the work and its data; its `*-ui` goes inside and makes the pages |
+| 1 | `db-connector`, `db-table`, `guard-api`, `lang-api` | the basics |
+| all pages | `theme-ui`, `layout-ui` | colors, and the places of the blocks |
+
+Every module works the same way: `New(Config{...})`, then `Init()`.
+
+```go
+package main
+
+import (
+	"context"
+	"log"
+
+	authapi "github.com/SORNISITH/auth-api"
+	"github.com/SORNISITH/auth-api/database/sqlstore"
+	dbconnector "github.com/SORNISITH/db-connector"
+	fileapi "github.com/SORNISITH/file-api"
+	fileui "github.com/SORNISITH/file-ui"
+	themeui "github.com/SORNISITH/theme-ui"
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	r := gin.Default()
+
+	// 1. basics: the database
+	db, err := dbconnector.Open(context.Background(), dbconnector.Config{Dialect: "sqlite", DSN: "app.db"})
+	check(err)
+
+	// 2. for all pages, before the modules with pages
+	check(themeui.New(themeui.Config{Router: r, Theme: themeui.Nord}).Init())
+
+	// 3. login
+	auth := authapi.New(authapi.Config{
+		Router:     r,
+		Database:   sqlstore.New(sqlstore.Config{DB: db.DB, Dialect: sqlstore.Dialect(db.Dialect)}),
+		SessionKey: []byte("change-me-to-32-random-characters"),
+	})
+	check(auth.Init())
+
+	// 4. your modules: the api does the work, the ui inside it makes the page
+	check(fileapi.New(fileapi.Config{
+		Router: r, Auth: auth, DB: db.DB, Dialect: string(db.Dialect),
+		UI: fileui.New(fileui.Config{Prefix: "/files", Style: "grid"}),
+	}).Init())
+
+	log.Fatal(r.Run("127.0.0.1:8080")) // open /register, then /files
+}
+
+func check(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+Where to change what:
+
+| You want to change | Place |
+| --- | --- |
+| Password, key, database, email, domain | `.env`, read by `app-kit` or a `ConfigFromEnv()` |
+| What a module does, who is admin | `Config` of the `*-api` |
+| Address, title, texts of a page | `Config` of the `*-ui` |
+| Colors, font, corners of all pages | `themeui.Config{Theme: ...}` |
+| Colors of one page | `CSS` in the `Config` of its `*-ui` |
+| Places of the blocks | `layout.config`, made with `layout-module-app` on `/layout-dev` |
+
+The same names in most modules:
+
+| Field | Meaning |
+| --- | --- |
+| `Router` | where the pages and addresses go |
+| `Auth` | your login, from `auth-api` |
+| `DB`, `Dialect` | your database, from `db-connector` |
+| `Admin` | who can manage it, like `perms.Require("users", "manage")` from `auth-perm` |
+| `Prefix` | the address, like `/files` |
+| `UI` | the pages, a `*-ui` module or your own |
+
+- An empty field takes its default. `Init()` tells you which required field is missing.
+- All fields of a module: open it in the menu, table **Config**.
+
 ## Quick start
 
 Login, sign-up and a protected page:
@@ -34,6 +123,119 @@ func main() {
 	log.Fatal(r.Run("127.0.0.1:8080")) // open /register
 }
 ```
+
+## Your first component
+
+A component is a folder with one Go file: a `Config`, `New` and `Init`. Start with this and make it bigger later.
+
+**1. Make the folders**
+
+```bash
+mkdir -p my-app/hello && cd my-app
+go mod init my-app
+go get github.com/gin-gonic/gin
+```
+
+**2. The component:** `hello/hello.go`
+
+```go
+package hello
+
+import (
+	"bytes"
+	"errors"
+	"html/template"
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+)
+
+var page = template.Must(template.New("page").Parse(`<!doctype html>
+<title>{{.Title}}</title>
+<main>
+  <section part="welcome">
+    <h1>{{.Title}}</h1>
+    <p>{{.Text}}</p>
+  </section>
+</main>`))
+
+// Config: everything that people can change
+type Config struct {
+	Router gin.IRouter // required
+	Prefix string      // "/hello" (default)
+	Title  string      // "Hello" (default)
+	Text   string
+}
+
+type Module struct{ config Config }
+
+// New: puts in the defaults
+func New(config Config) *Module {
+	if config.Prefix == "" {
+		config.Prefix = "/hello"
+	}
+	if config.Title == "" {
+		config.Title = "Hello"
+	}
+	return &Module{config}
+}
+
+// Init: checks the config and adds the page
+func (m *Module) Init() error {
+	if m.config.Router == nil {
+		return errors.New("hello: Router is required")
+	}
+	var html bytes.Buffer
+	if err := page.Execute(&html, m.config); err != nil {
+		return err
+	}
+	m.config.Router.GET(m.config.Prefix, func(c *gin.Context) {
+		c.Data(http.StatusOK, "text/html; charset=utf-8", html.Bytes())
+	})
+	return nil
+}
+```
+
+**3. Your app uses it, two times with other settings:** `main.go`
+
+```go
+package main
+
+import (
+	"log"
+
+	"github.com/gin-gonic/gin"
+	"my-app/hello"
+)
+
+func main() {
+	r := gin.Default()
+	for _, config := range []hello.Config{
+		{Router: r},
+		{Router: r, Prefix: "/about", Title: "About us", Text: "We sell tea."},
+	} {
+		if err := hello.New(config).Init(); err != nil {
+			log.Fatal(err)
+		}
+	}
+	log.Fatal(r.Run("127.0.0.1:8080")) // open /hello and /about
+}
+```
+
+**4. Start it:** `go run .`
+
+What to add next, one at a time:
+
+| You need | Add |
+| --- | --- |
+| Another setting | a field in `Config`, its default in `New`, `{{.Name}}` in the HTML |
+| Only for people with a login | `Auth authapi.Authenticator` in `Config`, then `Router.GET(prefix, m.config.Auth.RequireAuth(), ...)` |
+| Your own data | `DB *sql.DB` in `Config`, tables with `db-table` |
+| The colors of the app | `var(--nz-panel, #fff)` in your CSS, see `theme-ui` |
+| A block that can be moved | `part="name"` in the HTML, see `layout-ui` |
+| Pages and data in two modules | `hello-api` for the data, `hello-ui` for the pages |
+
+No HTML by hand: draw the page in `ui-studio` and press "Export module". You get the same structure, ready to use.
 
 ## Extend it
 
