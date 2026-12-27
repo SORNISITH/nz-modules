@@ -16,11 +16,6 @@ const siteName = "NZ GO MODULE"
 //go:embed web/cover.png
 var Cover []byte
 
-// Angkor [Public]: picture beside the logo, at {Base}/angkor.svg.
-//
-//go:embed web/angkor.svg
-var Angkor []byte
-
 // seo [Private]: what search engines and shared links show.
 type seo struct {
 	Title, Text, Address, Cover string
