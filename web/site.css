@@ -159,3 +159,4 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 .mark.official,.by.official{color:#1f5fa8}.mark.community,.by.community{color:var(--muted)}
 .by{font-weight:bold}
 .readme td:first-child strong{white-space:nowrap}
+.readme .steps>li{margin-bottom:.625rem}.steps .copy{vertical-align:middle;margin:0 0 .25rem .375rem}.steps pre{margin:.125rem 0 0!important}

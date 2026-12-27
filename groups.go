@@ -7,7 +7,7 @@ var groups = []struct {
 	Title, Icon string
 	Modules     []string
 }{
-	{"Start and database", "M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0", []string{"app-kit", "db-connector", "db-table", "search-api", "import-api"}},
+	{"Start and database", "M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0", []string{"app-kit", "settings-api", "db-connector", "db-table", "search-api", "import-api"}},
 	{"Login and users", "M9 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M2 20c0-6.5 14-6.5 14 0M16 4.3a4 4 0 0 1 0 7.4M18.5 15.2c2.2.8 3.5 2.4 3.5 4.8", []string{"auth-api", "auth-ui", "auth-perm", "auth-perm-ui", "phone-api", "user-api", "user-ui", "member-api", "idcard-api", "staff-ui", "address-api"}},
 	{"Payment and shop", "M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3M2 10h20M6 15h4", []string{"pay-api", "pay-ui", "khqr-api", "invoice-api", "coupon-api", "ecommerce-ui", "storefront-ui", "auction-api", "auction-ui", "seller-api", "seller-ui"}},
 	{"Messages", "M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3M8 9h8M8 13h5", []string{"mail-api", "notify-api", "telegram-api", "live-api", "comment-api", "comment-ui", "contact-api", "newsletter-api"}},
@@ -35,7 +35,7 @@ func groupOf(name string) string {
 // layerOf [Private]: returns the small word beside a module in the menu, the same as in the table of web/home.md.
 func layerOf(name string) string {
 	switch name {
-	case "db-connector", "db-table", "guard-api", "lang-api":
+	case "db-connector", "db-table", "guard-api", "lang-api", "settings-api":
 		return "L1 Core"
 	case "component-ui":
 		return "Component"

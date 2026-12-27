@@ -120,6 +120,7 @@ type view struct {
 	Icon     template.URL
 	Sockets  []socket
 	Config   configModel
+	Example  *Example
 	Board    []boardGroup
 }
 
@@ -192,6 +193,9 @@ func (p Page) Render() ([]byte, error) {
 		if v.Config = configOf(*p.Module); len(v.Config.Settings) > 0 {
 			at := len(v.Drawings)
 			v.Sections = slices.Insert(v.Sections, at, section{"config", "Settings"})
+			if example, ok := ExampleOf(*p.Module, p.Modules); ok {
+				v.Example = &example
+			}
 		}
 		v.Readme = p.readmeHTML(readme)
 		if v.Part = family(p.Module.Name); v.Part != "" {
