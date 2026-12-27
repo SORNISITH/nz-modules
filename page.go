@@ -202,7 +202,7 @@ func (p Page) Render() ([]byte, error) {
 		v.Start, v.Readme = template.HTML(folds(start)), template.HTML(folds(home))
 		v.Drawings = drawings(graphs, p.Modules, p.Base)
 		v.Board = p.board(v.Menu)
-		v.Sections = slices.Concat([]section{{"architecture", "Architecture"}, {"configuration", "Foundation"}}, v.Sections, more, []section{{"inside", "How it works inside"}, {"board", "All settings"}, {"add", "Add your module"}})
+		v.Sections = slices.Concat([]section{{"monolith", "Modular monolith"}, {"architecture", "Architecture"}, {"configuration", "Foundation"}}, v.Sections, more, []section{{"inside", "How it works inside"}, {"board", "All settings"}, {"add", "Add your module"}})
 	case p.Draw:
 		v.Title, v.DrawJS, v.Entries = "Draw architecture", template.JS(drawJS), all
 	case p.FAQ, p.Make:
