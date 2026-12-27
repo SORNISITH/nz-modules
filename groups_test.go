@@ -26,7 +26,7 @@ func TestGroups(t *testing.T) {
 	for name := range seen {
 		t.Errorf("%s in groups.go is not in modules/", name)
 	}
-	for name, want := range map[string]string{"db-table": "L1 Core", "settings-api": "L1 Core", "auth-api": "L2 Service", "auth-ui": "L2 Interface", "component-ui": "Component", "app-kit": "L3 Platform", "blog-app": "L4 App", "layout-module-app": "Design"} {
+	for name, want := range map[string]string{"db-table": "L1 Core", "settings-api": "L1 Core", "monitor-api": "L1 Core", "kit": "Helper", "auth-api": "L2 Service", "auth-ui": "L2 Interface", "component-ui": "Component", "app-kit": "L3 Platform", "blog-app": "L4 App", "layout-module-app": "Design"} {
 		if got := layerOf(name); got != want {
 			t.Errorf("%s: %s, want %s", name, got, want)
 		}

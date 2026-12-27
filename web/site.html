@@ -1,4 +1,4 @@
-{{define "needs"}}<span class="legend needs"><span><i class="need must"></i>you must give it</span><span><i class="need case"></i>in some cases</span><span><i class="need can"></i>optional</span></span>{{end}}{{define "settings"}}{{range .}}<li style="--c:{{.Socket.Color}}"><i class="need {{or .Need "can"}}"></i><b>{{.Name}}</b><small>{{.Socket.Title}}</small><span>{{.Note}}</span></li>{{end}}{{end}}{{define "graphs"}}{{range $i, $g := .Drawings}}
+{{define "plug"}}<symbol id="plug" overflow="visible"><path d="M-3 0h6v4h6l5 5v8h-28v-8l5-5h6z"/><path class="plug-edge" d="M-14 14h28v3h-28z"/><path class="plug-pin" d="M-8.5 17h5v10h-5zM3.5 17h5v10h-5z"/><path class="plug-socket" d="M-18 24h36v8h-36z"/><path class="plug-pin" d="M-8.5 20h5v7h-5zM3.5 20h5v7h-5z"/></symbol>{{end}}{{define "needs"}}<span class="legend needs"><span><i class="need must"></i>you must give it</span><span><i class="need case"></i>in some cases</span><span><i class="need can"></i>optional</span></span>{{end}}{{define "settings"}}{{range .}}<li style="--c:{{.Socket.Color}}"><i class="need {{or .Need "can"}}"></i><b>{{.Name}}</b><small>{{.Socket.Title}}</small><span>{{.Note}}</span></li>{{end}}{{end}}{{define "graphs"}}{{range $i, $g := .Drawings}}
     <div class="graph" id="graph-{{$i}}"{{if $i}} hidden{{end}}>
       <p>{{.Note}}</p>
       <div class="pb"><svg class="arch" viewBox="0 0 1090 366" role="group" aria-label="{{.Label}}">
@@ -46,28 +46,50 @@
     <span class="btns big">{{template "support"}}<a class="btn" href="#configuration">Foundation</a><a class="btn" href="{{.Base}}/draw">Draw your own</a><a class="btn go" href="{{.AddURL}}" target="_blank" rel="noreferrer">+ Add your module</a></span>
   </div>
   <p class="lead">Every app needs a login, payments, file uploads and emails. I already built them, so you don't have to. Take the parts you need, and spend your time on your own idea.</p>
-  <p class="lead">It is a <b>modular monolith</b>: many small modules, but only one app to build, start and put online.</p>
+  <p class="lead"><b>Modular by design:</b> every part is its own module, and all modules run as one app. Developers call this a modular monolith.</p>
   <section class="panel" id="monolith">
-    <div class="ph"><span>What is a modular monolith?</span><span class="legend"><span class="k yours">you build this</span></span></div>
+    <div class="ph"><span>Modular by design</span><span class="legend"><span class="k yours red">you build this</span></span></div>
     <div class="pb pad">
-      <svg class="stack" viewBox="0 8 850 360" role="img" aria-label="One app as a package, from the bottom: database, core, APIs, one UI on top of each API, components and design, and the template on top. Your idea is one more API with its UI.">
-          <g class="data"><path d="M12 318h740v44h-740z"/><path class="top" d="M12 318l34 -26h740l-34 26z"/><path class="side" d="M752 318l34 -26v44l-34 26z"/><text x="382" y="347"><tspan class="big">Database</tspan><tspan dx="14">one is enough to start, more are possible</tspan></text></g>
-          <g class="base"><path d="M12 274h740v44h-740z"/><path class="top" d="M12 274l34 -26h740l-34 26z"/><path class="side" d="M752 274l34 -26v44l-34 26z"/><text x="382" y="303"><tspan class="big">Core</tspan><tspan dx="14">db-connector, db-table, guard-api, lang-api</tspan></text></g>
-          <g class="api"><path d="M28 192h122v70h-122z"/><path class="top" d="M28 192l18 -13h122l-18 13z"/><path class="side" d="M150 192l18 -13v70l-18 13z"/><text class="big" x="89" y="224">Login API</text><text x="89" y="245">auth-api</text></g>
-          <g class="api"><path d="M174 192h122v70h-122z"/><path class="top" d="M174 192l18 -13h122l-18 13z"/><path class="side" d="M296 192l18 -13v70l-18 13z"/><text class="big" x="235" y="224">Payment API</text><text x="235" y="245">pay-api</text></g>
-          <g class="api"><path d="M320 192h122v70h-122z"/><path class="top" d="M320 192l18 -13h122l-18 13z"/><path class="side" d="M442 192l18 -13v70l-18 13z"/><text class="big" x="381" y="224">Files API</text><text x="381" y="245">file-api</text></g>
-          <g class="api"><path d="M466 192h122v70h-122z"/><path class="top" d="M466 192l18 -13h122l-18 13z"/><path class="side" d="M588 192l18 -13v70l-18 13z"/><text class="big" x="527" y="224">Comment API</text><text x="527" y="245">comment-api</text></g>
-          <g class="idea"><path d="M612 192h122v70h-122z"/><path class="top" d="M612 192l18 -13h122l-18 13z"/><path class="side" d="M734 192l18 -13v70l-18 13z"/><text class="big" x="673" y="224">Your API</text><text x="673" y="245">your idea</text></g>
-          <g class="ui"><path d="M28 116h122v76h-122z"/><path class="top" d="M28 116l18 -13h122l-18 13z"/><path class="side" d="M150 116l18 -13v76l-18 13z"/><text class="big" x="89" y="157">Login UI</text><text x="89" y="178">auth-ui</text></g>
-          <g class="ui"><path d="M174 116h122v76h-122z"/><path class="top" d="M174 116l18 -13h122l-18 13z"/><path class="side" d="M296 116l18 -13v76l-18 13z"/><text class="big" x="235" y="157">Payment UI</text><text x="235" y="178">pay-ui</text></g>
-          <g class="ui"><path d="M320 116h122v76h-122z"/><path class="top" d="M320 116l18 -13h122l-18 13z"/><path class="side" d="M442 116l18 -13v76l-18 13z"/><text class="big" x="381" y="157">Files UI</text><text x="381" y="178">file-ui</text></g>
-          <g class="ui"><path d="M466 116h122v76h-122z"/><path class="top" d="M466 116l18 -13h122l-18 13z"/><path class="side" d="M588 116l18 -13v76l-18 13z"/><text class="big" x="527" y="157">Comment UI</text><text x="527" y="178">comment-ui</text></g>
-          <g class="idea"><path d="M612 116h122v76h-122z"/><path class="top" d="M612 116l18 -13h122l-18 13z"/><path class="side" d="M734 116l18 -13v76l-18 13z"/><text class="big" x="673" y="157">Your UI</text><text x="673" y="178">your idea</text></g>
-          <g class="comp"><path d="M12 84h740v44h-740z"/><path class="top" d="M12 84l34 -26h740l-34 26z"/><path class="side" d="M752 84l34 -26v44l-34 26z"/><text x="382" y="113"><tspan class="big">Component and design</tspan><tspan dx="14">component-ui, theme-ui, layout-ui</tspan></text></g>
-          <g class="tpl"><path d="M12 40h740v44h-740z"/><path class="top" d="M12 40l34 -26h740l-34 26z"/><path class="side" d="M752 40l34 -26v44l-34 26z"/><text x="382" y="69"><tspan class="big">Template</tspan><tspan dx="14">starter-app, blog-app, portfolio-app</tspan></text></g>
-          <path class="span" d="M796 14h10v278h-10"/><text class="big one" transform="translate(830 153) rotate(90)">1 app</text>
+      <svg class="stack plain hive" viewBox="0 0 1034 619" role="img" aria-label="One app like a honeycomb, from the top: components (optional), the UI cells, the API cells for email, auth, users, files and payment, the core with db-connector, db-table, settings-api, guard-api, lang-api, monitor-api and kit, Go with the Gin router, and SQLite, PostgreSQL or MySQL. Each UI touches its API. Your UI and your API are red. A template is optional and connects to every layer.">
+        <g class="comp free"><path d="M352 7.2L403.5 36.9L403.5 96.4L352 126.1L300.5 96.4L300.5 36.9z"/><path class="icon" transform="translate(338 32.7) scale(1.2)" d="M3 9h18v7H3zM8 12.5h8"/><text x="352" y="84.7">component-ui</text></g>
+        <g class="comp free"><path d="M464 7.2L515.5 36.9L515.5 96.4L464 126.1L412.5 96.4L412.5 36.9z"/><path class="icon" transform="translate(450 32.7) scale(1.2)" d="M12 3c5 6 7 8 7 11a7 7 0 0 1-14 0c0-3 2-5 7-11z"/><text x="464" y="84.7">theme-ui</text></g>
+        <g class="comp free"><path d="M576 7.2L627.5 36.9L627.5 96.4L576 126.1L524.5 96.4L524.5 36.9z"/><path class="icon" transform="translate(562 32.7) scale(1.2)" d="M3 4h18v16H3zM3 9h18M10 9v11"/><text x="576" y="84.7">layout-ui</text></g>
+        <g class="comp free"><path d="M688 7.2L739.5 36.9L739.5 96.4L688 126.1L636.5 96.4L636.5 36.9z"/><path class="icon" transform="translate(674 32.7) scale(1.2)" d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/><text x="688" y="84.7">ui-studio</text></g>
+        <text class="big left" x="926" y="65.7">Components</text><text class="left note" x="926" y="84.7">optional</text>
+        <g class="ui"><path d="M296 104.2L347.5 133.9L347.5 193.4L296 223.1L244.5 193.4L244.5 133.9z"/><text class="big" x="296" y="169.7">Login UI</text></g>
+        <g class="ui"><path d="M408 104.2L459.5 133.9L459.5 193.4L408 223.1L356.5 193.4L356.5 133.9z"/><text class="big" x="408" y="169.7">Profile UI</text></g>
+        <g class="ui"><path d="M520 104.2L571.5 133.9L571.5 193.4L520 223.1L468.5 193.4L468.5 133.9z"/><text class="big" x="520" y="169.7">Files UI</text></g>
+        <g class="ui"><path d="M632 104.2L683.5 133.9L683.5 193.4L632 223.1L580.5 193.4L580.5 133.9z"/><text class="big" x="632" y="169.7">Payment UI</text></g>
+        <g class="ui yours"><path d="M744 104.2L795.5 133.9L795.5 193.4L744 223.1L692.5 193.4L692.5 133.9z"/><text class="big" x="744" y="169.7">Your UI</text></g>
+        <text class="big left" x="926" y="169.7">UI</text>
+        <g class="api"><path d="M240 201.2L291.5 230.9L291.5 290.4L240 320.1L188.5 290.4L188.5 230.9z"/><text class="big" x="240" y="244.7">Email</text><text class="note" x="240" y="265.7">SMTP</text><text class="note" x="240" y="282.7">Text and HTML</text><text class="note" x="240" y="299.7">...</text></g>
+        <g class="api"><path d="M352 201.2L403.5 230.9L403.5 290.4L352 320.1L300.5 290.4L300.5 230.9z"/><text class="big" x="352" y="244.7">Auth</text><text class="note" x="352" y="265.7">Authentication</text><text class="note" x="352" y="282.7">Authorization</text><text class="note" x="352" y="299.7">...</text></g>
+        <g class="api"><path d="M464 201.2L515.5 230.9L515.5 290.4L464 320.1L412.5 290.4L412.5 230.9z"/><text class="big" x="464" y="244.7">Users</text><text class="note" x="464" y="265.7">Name and phone</text><text class="note" x="464" y="282.7">Photo</text><text class="note" x="464" y="299.7">...</text></g>
+        <g class="api"><path d="M576 201.2L627.5 230.9L627.5 290.4L576 320.1L524.5 290.4L524.5 230.9z"/><text class="big" x="576" y="244.7">Files</text><text class="note" x="576" y="265.7">Upload</text><text class="note" x="576" y="282.7">Download</text><text class="note" x="576" y="299.7">...</text></g>
+        <g class="api"><path d="M688 201.2L739.5 230.9L739.5 290.4L688 320.1L636.5 290.4L636.5 230.9z"/><text class="big" x="688" y="244.7">Payment</text><text class="note" x="688" y="265.7">Stripe</text><text class="note" x="688" y="282.7">PayPal</text><text class="note" x="688" y="299.7">...</text></g>
+        <g class="api yours"><path d="M800 201.2L851.5 230.9L851.5 290.4L800 320.1L748.5 290.4L748.5 230.9z"/><text class="big" x="800" y="244.7">Your API</text><text class="note" x="800" y="265.7">Your idea</text></g>
+        <text class="big left" x="926" y="266.7">API</text>
+        <g class="base"><path d="M184 298.2L235.5 327.9L235.5 387.4L184 417.1L132.5 387.4L132.5 327.9z"/><path class="icon" transform="translate(170 323.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text x="184" y="375.6">db-connector</text></g>
+        <g class="base"><path d="M296 298.2L347.5 327.9L347.5 387.4L296 417.1L244.5 387.4L244.5 327.9z"/><path class="icon" transform="translate(282 323.6) scale(1.2)" d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16"/><text x="296" y="375.6">db-table</text></g>
+        <g class="base"><path d="M408 298.2L459.5 327.9L459.5 387.4L408 417.1L356.5 387.4L356.5 327.9z"/><path class="icon" transform="translate(394 323.6) scale(1.2)" d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/><text x="408" y="375.6">settings-api</text></g>
+        <g class="base"><path d="M520 298.2L571.5 327.9L571.5 387.4L520 417.1L468.5 387.4L468.5 327.9z"/><path class="icon" transform="translate(506 323.6) scale(1.2)" d="M12 2.5l8 3V12c0 5-4 8-8 9.5C8 20 4 17 4 12V5.5zM8.5 12l2.5 2.5 4.5-5"/><text x="520" y="375.6">guard-api</text></g>
+        <g class="base"><path d="M632 298.2L683.5 327.9L683.5 387.4L632 417.1L580.5 387.4L580.5 327.9z"/><path class="icon" transform="translate(618 323.6) scale(1.2)" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/><text x="632" y="375.6">lang-api</text></g>
+        <g class="base"><path d="M744 298.2L795.5 327.9L795.5 387.4L744 417.1L692.5 387.4L692.5 327.9z"/><path class="icon" transform="translate(730 323.6) scale(1.2)" d="M2 12h5l3-7 4 14 3-7h5"/><text x="744" y="375.6">monitor-api</text></g>
+        <g class="base"><path d="M856 298.2L907.5 327.9L907.5 387.4L856 417.1L804.5 387.4L804.5 327.9z"/><path class="icon" transform="translate(842 323.6) scale(1.2)" d="M3 8h18v12H3zM8 8V4h8v4M3 13h18"/><text x="856" y="375.6">kit</text></g>
+        <text class="big left" x="926" y="356.6">Core</text><text class="left note" x="926" y="375.6">and kit</text>
+        <g class="go"><path d="M352 395.2L403.5 424.9L403.5 484.4L352 514.1L300.5 484.4L300.5 424.9z"/><path class="icon" transform="translate(338 420.6) scale(1.2)" d="M3 12h18M10 12l6-7h5M10 12l6 7h5"/><text x="352" y="472.6">Gin router</text></g>
+        <g class="go"><path d="M464 395.2L515.5 424.9L515.5 484.4L464 514.1L412.5 484.4L412.5 424.9z"/><path class="icon" transform="translate(450 420.6) scale(1.2)" d="M3 4h18v7H3zM3 13h18v7H3zM7 7.5h1M7 16.5h1"/><text x="464" y="472.6">net/http</text></g>
+        <g class="go"><path d="M576 395.2L627.5 424.9L627.5 484.4L576 514.1L524.5 484.4L524.5 424.9z"/><path class="icon" transform="translate(562 420.6) scale(1.2)" d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/><text x="576" y="472.6">html/template</text></g>
+        <g class="go"><path d="M688 395.2L739.5 424.9L739.5 484.4L688 514.1L636.5 484.4L636.5 424.9z"/><path class="icon" transform="translate(674 420.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text x="688" y="472.6">database/sql</text></g>
+        <text class="big left" x="926" y="460.6">Go + Gin</text>
+        <g class="data"><path d="M408 492.2L459.5 521.9L459.5 581.4L408 611.1L356.5 581.4L356.5 521.9z"/><path class="icon" transform="translate(394 517.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text x="408" y="569.6">SQLite</text></g>
+        <g class="data"><path d="M520 492.2L571.5 521.9L571.5 581.4L520 611.1L468.5 581.4L468.5 521.9z"/><path class="icon" transform="translate(506 517.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text x="520" y="569.6">PostgreSQL</text></g>
+        <g class="data"><path d="M632 492.2L683.5 521.9L683.5 581.4L632 611.1L580.5 581.4L580.5 521.9z"/><path class="icon" transform="translate(618 517.6) scale(1.2)" d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/><text x="632" y="569.6">MySQL</text></g>
+        <text class="big left" x="926" y="557.6">Database</text>
+        <path class="hug" d="M404.2 60.7L411.8 60.7M404.2 72.7L411.8 72.7M383.3 108.9L387.1 115.4M372.9 114.9L376.7 121.4M331.1 114.9L327.3 121.4M320.7 108.9L316.9 115.4M516.2 60.7L523.8 60.7M516.2 72.7L523.8 72.7M495.3 108.9L499.1 115.4M484.9 114.9L488.7 121.4M443.1 114.9L439.3 121.4M432.7 108.9L428.9 115.4M628.2 60.7L635.8 60.7M628.2 72.7L635.8 72.7M607.3 108.9L611.1 115.4M596.9 114.9L600.7 121.4M555.1 114.9L551.3 121.4M544.7 108.9L540.9 115.4M719.3 108.9L723.1 115.4M708.9 114.9L712.7 121.4M667.1 114.9L663.3 121.4M656.7 108.9L652.9 115.4M348.2 157.7L355.8 157.7M348.2 169.7L355.8 169.7M327.3 205.9L331.1 212.4M316.9 211.9L320.7 218.4M275.1 211.9L271.3 218.4M264.7 205.9L260.9 212.4M460.2 157.7L467.8 157.7M460.2 169.7L467.8 169.7M439.3 205.9L443.1 212.4M428.9 211.9L432.7 218.4M387.1 211.9L383.3 218.4M376.7 205.9L372.9 212.4M572.2 157.7L579.8 157.7M572.2 169.7L579.8 169.7M551.3 205.9L555.1 212.4M540.9 211.9L544.7 218.4M499.1 211.9L495.3 218.4M488.7 205.9L484.9 212.4M684.2 157.7L691.8 157.7M684.2 169.7L691.8 169.7M663.3 205.9L667.1 212.4M652.9 211.9L656.7 218.4M611.1 211.9L607.3 218.4M600.7 205.9L596.9 212.4M775.3 205.9L779.1 212.4M764.9 211.9L768.7 218.4M723.1 211.9L719.3 218.4M712.7 205.9L708.9 212.4M292.2 254.7L299.8 254.7M292.2 266.7L299.8 266.7M271.3 302.9L275.1 309.4M260.9 308.9L264.7 315.4M219.1 308.9L215.3 315.4M208.7 302.9L204.9 309.4M404.2 254.7L411.8 254.7M404.2 266.7L411.8 266.7M383.3 302.9L387.1 309.4M372.9 308.9L376.7 315.4M331.1 308.9L327.3 315.4M320.7 302.9L316.9 309.4M516.2 254.7L523.8 254.7M516.2 266.7L523.8 266.7M495.3 302.9L499.1 309.4M484.9 308.9L488.7 315.4M443.1 308.9L439.3 315.4M432.7 302.9L428.9 309.4M628.2 254.7L635.8 254.7M628.2 266.7L635.8 266.7M607.3 302.9L611.1 309.4M596.9 308.9L600.7 315.4M555.1 308.9L551.3 315.4M544.7 302.9L540.9 309.4M740.2 254.7L747.8 254.7M740.2 266.7L747.8 266.7M719.3 302.9L723.1 309.4M708.9 308.9L712.7 315.4M667.1 308.9L663.3 315.4M656.7 302.9L652.9 309.4M831.3 302.9L835.1 309.4M820.9 308.9L824.7 315.4M779.1 308.9L775.3 315.4M768.7 302.9L764.9 309.4M236.2 351.6L243.8 351.6M236.2 363.6L243.8 363.6M348.2 351.6L355.8 351.6M348.2 363.6L355.8 363.6M327.3 399.9L331.1 406.4M316.9 405.9L320.7 412.4M460.2 351.6L467.8 351.6M460.2 363.6L467.8 363.6M439.3 399.9L443.1 406.4M428.9 405.9L432.7 412.4M387.1 405.9L383.3 412.4M376.7 399.9L372.9 406.4M572.2 351.6L579.8 351.6M572.2 363.6L579.8 363.6M551.3 399.9L555.1 406.4M540.9 405.9L544.7 412.4M499.1 405.9L495.3 412.4M488.7 399.9L484.9 406.4M684.2 351.6L691.8 351.6M684.2 363.6L691.8 363.6M663.3 399.9L667.1 406.4M652.9 405.9L656.7 412.4M611.1 405.9L607.3 412.4M600.7 399.9L596.9 406.4M796.2 351.6L803.8 351.6M796.2 363.6L803.8 363.6M723.1 405.9L719.3 412.4M712.7 399.9L708.9 406.4M404.2 448.6L411.8 448.6M404.2 460.6L411.8 460.6M383.3 496.9L387.1 503.4M372.9 502.9L376.7 509.4M516.2 448.6L523.8 448.6M516.2 460.6L523.8 460.6M495.3 496.9L499.1 503.4M484.9 502.9L488.7 509.4M443.1 502.9L439.3 509.4M432.7 496.9L428.9 503.4M628.2 448.6L635.8 448.6M628.2 460.6L635.8 460.6M607.3 496.9L611.1 503.4M596.9 502.9L600.7 509.4M555.1 502.9L551.3 509.4M544.7 496.9L540.9 503.4M667.1 502.9L663.3 509.4M656.7 496.9L652.9 503.4M460.2 545.6L467.8 545.6M460.2 557.6L467.8 557.6M572.2 545.6L579.8 545.6M572.2 557.6L579.8 557.6"/>
+        <path class="arrow" d="M84 66.7H293m-9-6l9 6l-9 6M84 163.7H237m-9-6l9 6l-9 6M84 260.7H181m-9-6l9 6l-9 6M84 357.6H125m-9-6l9 6l-9 6M84 454.6H293m-9-6l9 6l-9 6M84 551.6H349m-9-6l9 6l-9 6"/>
+        <g class="tpl free"><path d="M2 28L42 2l40 26V588.3L42 614.3L2 588.3z"/><text class="big" transform="translate(37 308.2) rotate(-90)">Template (optional)</text><text transform="translate(62 308.2) rotate(-90)">starter-app, blog-app, portfolio-app, invite-app</text></g>
       </svg>
-      <p class="stackline">Read it from the bottom: the database keeps the data, the API does the work, the UI shows it, components give it one look, and the template is the finished app.</p>
     </div>
   </section>
   <section class="panel" id="architecture">
@@ -114,9 +136,9 @@
           <div class="floor l2"><b>L2 Service</b><p>Does the work and saves the data: login, files, payments. Every <code>*-api</code>.</p><small>set it in its <code>Config</code></small></div>
           <div class="floor l2 ui"><b>L2 Interface</b><p>The pages of a service. Every <code>*-ui</code>. It goes into the service as <code>UI</code>.</p><small>set it in its own <code>Config</code></small></div>
         </div>
-        <div class="floor l1"><b>L1 Core</b><p>The ground: <code>db-connector</code> and <code>db-table</code> keep the data, <code>guard-api</code> protects, <code>lang-api</code> translates.</p><small>set it in <code>Config</code> or <code>.env</code></small></div>
+        <div class="floor l1"><b>L1 Core</b><p>The ground: <code>db-connector</code> and <code>db-table</code> keep the data, <code>guard-api</code> protects, <code>lang-api</code> translates, <code>settings-api</code> reads <code>app.config</code>, <code>monitor-api</code> shows errors.</p><small>set it in <code>Config</code> or <code>.env</code></small></div>
         </div><div class="floor l3"><b>L3 Platform</b><p>The lift. <code>app-kit</code> starts database, login, roles, email, jobs and backup for you.</p><p>No lift? Take the stairs: start each module yourself.</p><small>set it in <code>.env</code></small></div></div>
-        <div class="tools"><p><b>Component</b> the bricks: buttons, fields and cards for the pages. <code>component-ui</code></p><p><b>Design</b> the paint: colors and places on all pages. <code>theme-ui</code> <code>layout-ui</code> <code>layout-module-app</code> <code>ui-studio</code></p></div>
+        <div class="tools"><p><b>Helper</b> the toolbox: small functions without pages or tables. <code>kit</code> <code>import-api</code> <code>invoice-api</code> <code>idcard-api</code></p><p><b>Component</b> the bricks: buttons, fields and cards for the pages. <code>component-ui</code></p><p><b>Design</b> the paint: colors and places on all pages. <code>theme-ui</code> <code>layout-ui</code> <code>layout-module-app</code> <code>ui-studio</code></p></div>
       </div>
       <p>Somebody uploads a photo: the page <code>file-ui</code> shows the button, the service <code>file-api</code> checks and saves the file, the ground <code>db-connector</code> remembers it. Your app put the three together.</p>
       <p>A small app needs only L1, L2 and L4.</p>
@@ -150,24 +172,40 @@
   <section class="panel">
     <div class="ph"><span>The picture</span><span class="src">one color = one plug</span></div>
     <div class="pb pad readme faq">
-      <div class="strip">
-        <div class="power"><b>The core: already in your app</b> <code>main.go</code></div>
-        <div class="core">
-          <div style="--c:#1f5fa8"><b>Router</b><small>gin</small></div>
-          <div style="--c:#1a7f37"><b>Database</b><small>db-connector</small></div>
-          <div style="--c:#e0661f"><b>Login</b><small>auth-api</small></div>
-          <div style="--c:#c0392b"><b>Rights</b><small>auth-perm</small></div>
-        </div>
-        <div class="mine">
-          <div style="--c:#1f5fa8"><span class="pins" aria-hidden="true"><i></i></span><code>Router</code></div>
-          <div style="--c:#1a7f37"><span class="pins" aria-hidden="true"><i></i></span><code>DB</code></div>
-          <div style="--c:#e0661f"><span class="pins" aria-hidden="true"><i></i></span><code>Auth</code></div>
-          <div style="--c:#c0392b"><span class="pins" aria-hidden="true"><i></i></span><code>Admin</code></div>
-          <p><b>YOUR module</b> <small>plug it in here</small></p>
-        </div>
-      </div>
+      <svg class="stack" viewBox="0 0 760 222" role="img" aria-label="Your module plugs into the core: Router into gin, DB into db-connector, Auth into auth-api, Admin into auth-perm.">
+        {{template "plug"}}
+        <g class="yours"><path d="M1.5 1.5h757v84h-757z"/><text class="big" x="380" y="34">YOUR module</text><text x="92" y="70">Router</text><text x="284" y="70">DB</text><text x="476" y="70">Auth</text><text x="668" y="70">Admin</text></g>
+        <g style="fill:#1f5fa8"><use href="#plug" transform="translate(92 87)"/></g>
+        <g style="fill:#1f5fa8"><path d="M0 119h184v58h-184z"/><text class="big" x="92" y="143">Router</text><text x="92" y="164">gin</text></g>
+        <g style="fill:#1a7f37"><use href="#plug" transform="translate(284 87)"/></g>
+        <g style="fill:#1a7f37"><path d="M192 119h184v58h-184z"/><text class="big" x="284" y="143">Database</text><text x="284" y="164">db-connector</text></g>
+        <g style="fill:#e0661f"><use href="#plug" transform="translate(476 87)"/></g>
+        <g style="fill:#e0661f"><path d="M384 119h184v58h-184z"/><text class="big" x="476" y="143">Login</text><text x="476" y="164">auth-api</text></g>
+        <g style="fill:#c0392b"><use href="#plug" transform="translate(668 87)"/></g>
+        <g style="fill:#c0392b"><path d="M576 119h184v58h-184z"/><text class="big" x="668" y="143">Rights</text><text x="668" y="164">auth-perm</text></g>
+        <g class="base"><path d="M0 177h760v44h-760z"/><text x="380" y="205"><tspan class="big">The core</tspan><tspan dx="14">already in your app, in main.go</tspan></text></g>
+      </svg>
       <p>The core has the sockets. Your module brings the plugs, only the ones it needs.</p>
       <ol class="wins then"><li style="--c:#1f5fa8"><b>1. Config</b><code>the plugs</code></li><li style="--c:#1a7f37"><b>2. New(Config)</b><code>plug it in</code></li><li style="--c:#e0661f"><b>3. Init()</b><code>switch it on</code></li></ol>
+      <h2 id="ways">3 ways to connect modules</h2>
+      <ul class="ways">
+        <li><svg class="stack" viewBox="0 0 300 60" aria-hidden="true">
+        <g><path d="M0 1h134v58h-134z"/><text class="big" x="67" y="26">Payment</text><text x="67" y="47">pay-api</text></g>
+        <g><use href="#plug" transform="translate(134 30) rotate(-90)"/></g>
+        <g class=""><path d="M166 1h134v58h-134z"/><text class="big" x="233" y="26">Login</text><text x="233" y="47">auth-api</text></g>
+          </svg><b>1. Give the module</b><span>The payment asks the login: who is this?</span><code>payapi.Config{Auth: auth}</code></li>
+        <li><svg class="stack" viewBox="0 0 300 60" aria-hidden="true">
+        <g><path d="M0 1h134v58h-134z"/><text class="big" x="67" y="26">Notify</text><text x="67" y="47">notify-api</text></g>
+        <g><use href="#plug" transform="translate(134 30) rotate(-90)"/></g>
+        <g class=""><path d="M166 1h134v58h-134z"/><text class="big" x="233" y="26">Live</text><text x="233" y="47">live-api</text></g>
+          </svg><b>2. Give one function</b><span>A new message is on the page at once.</span><code>notifyapi.Config{Live: live.Publish}</code></li>
+        <li><svg class="stack" viewBox="0 0 300 60" aria-hidden="true">
+        <g><path d="M0 1h134v58h-134z"/><text class="big" x="67" y="26">KHQR</text><text x="67" y="47">khqr-api</text></g>
+        <g><use href="#plug" transform="translate(134 30) rotate(-90)"/></g>
+        <g class="idea"><path d="M166 1h134v58h-134z"/><text class="big" x="233" y="26">Your code</text><text x="233" y="47">sendMail</text></g>
+          </svg><b>3. Listen to an event</b><span>Paid? Your function runs and sends an email.</span><code>khqrapi.Config{OnPaid: sendMail}</code></li>
+      </ul>
+      <p>All three are written in <code>main.go</code>. Make the part on the right first. Connect in one direction only: if A uses B, then B does not use A.</p>
       {{.Readme}}
     </div>
   </section>

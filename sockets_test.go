@@ -91,7 +91,7 @@ func TestMakePage(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`href="/base/make" class="active"`, `id="readme-4-rules"`, `href="#readme-the-plugs"`, `<small>db-connector</small>`, `<b>YOUR module</b>`, `<p class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#e0661f">Login</b></p>`} {
+	for _, want := range []string{`href="/base/make" class="active"`, `id="readme-4-rules"`, `href="#readme-the-plugs"`, `href="#ways"`, `id="ways"`, `>YOUR module</text>`, `<p class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#e0661f">Login</b></p>`} {
 		if !strings.Contains(string(page), want) {
 			t.Error("page without ", want)
 		}
