@@ -17,6 +17,22 @@ Read the last line in the terminal. It starts with the name of the module that h
 | `handlers are already registered for path` | the same module two times | another `Prefix`, or delete one |
 | I changed `app.config`, nothing happens | the app still has the old settings | start it again |
 
+## My computer or online
+
+| | My computer | Online |
+| --- | --- | --- |
+| Address | `http://localhost:8080` | `https://shop.example.com`, `DOMAIN` in `.env` |
+| `/settings-dev`, `/layout-dev` | open | off |
+| `app.config` | the file, start the app again | inside the program, deploy again |
+| Database | a file, or PostgreSQL in Docker | PostgreSQL, or a file for a small app |
+| Emails | written in the terminal | need `SMTP_*` in `.env` |
+
+This is how the ready apps work, for example `starter-app`. Before you go online, let the app check itself:
+
+```bash
+go run . check
+```
+
 ## Your first component
 
 A component is a folder with one Go file: a `Config`, `New` and `Init`. Start with this and make it bigger later.
