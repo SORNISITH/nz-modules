@@ -127,14 +127,22 @@
     <div class="ph"><span>The picture</span><span class="src">one color = one plug</span></div>
     <div class="pb pad readme faq">
       <div class="strip">
-        <div class="power"><b>Your app</b> <code>main.go</code><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#e0661f">Login</b><b style="--c:#c0392b">Rights</b></span></div>
-        <div class="units">
-          <div><span class="pins" aria-hidden="true"><i style="--c:#1f5fa8"></i><i style="--c:#1a7f37"></i><i style="--c:#e0661f"></i></span><b>file-api</b><small>ready module</small><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#e0661f">Login</b></span></div>
-          <div><span class="pins" aria-hidden="true"><i style="--c:#1f5fa8"></i><i style="--c:#1a7f37"></i><i style="--c:#c0392b"></i></span><b>contact-api</b><small>ready module</small><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#c0392b">Rights</b></span></div>
-          <div class="mine"><span class="pins" aria-hidden="true"><i style="--c:#1f5fa8"></i><i style="--c:#1a7f37"></i><i style="--c:#e0661f"></i></span><b>notes</b><small>YOUR module</small><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#e0661f">Login</b></span></div>
+        <div class="power"><b>The core: already in your app</b> <code>main.go</code></div>
+        <div class="core">
+          <div style="--c:#1f5fa8"><b>Router</b><small>gin</small></div>
+          <div style="--c:#1a7f37"><b>Database</b><small>db-connector</small></div>
+          <div style="--c:#e0661f"><b>Login</b><small>auth-api</small></div>
+          <div style="--c:#c0392b"><b>Rights</b><small>auth-perm</small></div>
+        </div>
+        <div class="mine">
+          <div style="--c:#1f5fa8"><span class="pins" aria-hidden="true"><i></i></span><code>Router</code></div>
+          <div style="--c:#1a7f37"><span class="pins" aria-hidden="true"><i></i></span><code>DB</code></div>
+          <div style="--c:#e0661f"><span class="pins" aria-hidden="true"><i></i></span><code>Auth</code></div>
+          <div style="--c:#c0392b"><span class="pins" aria-hidden="true"><i></i></span><code>Admin</code></div>
+          <p><b>YOUR module</b> <small>plug it in here</small></p>
         </div>
       </div>
-      <p>The app has the sockets. A module brings the plugs. Same plug, so it fits.</p>
+      <p>The core has the sockets. Your module brings the plugs, only the ones it needs.</p>
       <ol class="wins then"><li style="--c:#1f5fa8"><b>1. Config</b><code>the plugs</code></li><li style="--c:#1a7f37"><b>2. New(Config)</b><code>plug it in</code></li><li style="--c:#e0661f"><b>3. Init()</b><code>switch it on</code></li></ol>
       {{.Readme}}
     </div>
