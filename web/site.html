@@ -106,15 +106,19 @@
       </svg>
     </div>
   </section>
-  <p class="lead"><b>No magic.</b> Modules do not find each other: Go code connects them. <a href="{{.Base}}/modules/app-kit">app-kit</a> is that code for the basic part. <code>appkit.New</code> starts database, router, protection, login, roles, email and jobs, then you add your own modules. On your computer it also shows the bug button of <a href="{{.Base}}/modules/dev-ui">dev-ui</a>: a list of your developer pages, never for visitors.</p>
-  <p class="lead">Without <code>app-kit</code> you connect each module yourself in <code>main.go</code>. A template, like <code>blog-app</code>, is a full project to copy. It starts with <code>app-kit</code>.</p>
-  <p class="lead"><b>No limits.</b> Make a new module, or your own version of a ready one: login, payment, database and all others. Follow the <a href="{{.Base}}/make#readme-4-rules">4 rules</a>, and other people can <a href="#add">use it too</a>.</p>
+  <div class="says">
+    <p><b>No magic</b>Modules do not find each other. Go code in <code>main.go</code> connects them, and you can read every line.</p>
+    <p><b>A fast start</b><a href="{{.Base}}/modules/app-kit">app-kit</a> connects database, login, roles, email and jobs for you. <a href="{{.Base}}/modules/dev-ui">dev-ui</a> adds developer tools. Or copy a full project, like <code>blog-app</code>.</p>
+    <p><b>No limits</b>Make a new module, or your own version of a ready one: login, payment, database and all others. Follow the <a href="{{.Base}}/make#readme-4-rules">4 rules</a>, and other people can <a href="#add">use it too</a>.</p>
+  </div>
   <section class="panel" id="architecture">
     <div class="ph"><span>Architecture</span><span class="legend"><span class="k ready">ready module</span><span class="k yours">you build this</span><span class="k open">open: add a module</span></span></div>
     <div class="tabs">{{range $i, $g := .Drawings}}<button type="button" aria-pressed="{{eq $i 0}}" data-graph="graph-{{$i}}">{{$g.Name}}</button>{{end}}</div>
     {{template "graphs" .}}
   </section>
-  <p class="lead"><b>Think of your idea.</b> Login, files and payments are ready. Build only the part that nobody else has.</p>
+  <div class="says">
+    <p><b>Learn one, know them all</b>Every module in these pictures is plugged in the same way. Here is how, in 2 minutes.</p>
+  </div>
   <section class="panel" id="configuration">
     <div class="ph"><span>Foundation</span><span class="src">read this first, 2 minutes</span></div>
     <div class="pb pad readme">
