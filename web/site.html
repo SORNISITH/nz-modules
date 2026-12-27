@@ -40,7 +40,7 @@
     {{end}}
     <p class="muted" id="no-match" hidden>No matching modules.</p>
   </nav>
-  <footer>SOR NISITH, Cambodia</footer>
+  <footer>SOR NISITH, Cambodia{{if .Static}}<div data-signed></div>{{end}}</footer>
 </aside>
 <div class="loading" id="loading" role="status"></div>
 <div class="page">
@@ -314,8 +314,7 @@
   <p>This module does not exist. Pick one from the menu.</p>
 {{end}}
 </main>
-{{if .Static}}<footer data-signed></footer>
-{{end}}</div>
+</div>
 <script>{{.JS}}</script>{{if .Draw}}<script data-page>{{.DrawJS}}</script>{{end}}
 </body>
 </html>
