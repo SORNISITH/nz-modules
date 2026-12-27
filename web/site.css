@@ -70,7 +70,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:.125rem solid #
 
 /* overview */
 .lead{max-width:53.75rem;margin:0 0 .875rem;font-size:.875rem;line-height:1.6}
-.nav small{color:var(--muted);font-size:.6875rem;font-weight:normal}
+.nav small{color:var(--muted);font-size:.6875rem;font-weight:normal}.nav .layer{font-style:italic}
 .legend{display:flex;flex-wrap:wrap;gap:.125rem .875rem;font-size:.6875rem;font-weight:normal;color:var(--muted)}
 .k::before{content:"";display:inline-block;width:.625rem;height:.625rem;margin-right:.3125rem;vertical-align:-1px;background:var(--blue)}.k.yours::before{background:#f47230}.k.open::before{background:#fff;border:1px dashed var(--green)}
 .tabs{display:flex;flex-wrap:wrap;padding:0 .5rem}

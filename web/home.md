@@ -2,13 +2,15 @@
 
 You configure everything in **your app**, never inside a module folder.
 
-| Level | Modules | Job |
-| --- | --- | --- |
-| 4 | your app | puts the modules together; all settings are here |
-| 3 | `app-kit`, optional | database, login, roles, email, jobs, files and backup, from one `.env` |
-| 2 | `*-api` | the work and its data; its `*-ui` goes inside and makes the pages |
-| 1 | `db-connector`, `db-table`, `guard-api`, `lang-api` | the basics |
-| all pages | `theme-ui`, `layout-ui` | colors, and the places of the blocks |
+| Layer | What it is | Modules | Configure it in |
+| --- | --- | --- | --- |
+| **Layer 4** *template* | your app, or a ready `*-app`: puts the modules together | your code | `main.go` or `app.go` |
+| **Layer 3** *kit* | database, login, roles, email, jobs, files and backup in one; optional | `app-kit` | `.env` |
+| **Layer 2** *work* | the work and its data; its page *(ui)* goes inside | `*-api` with `*-ui` | `Config` of the module |
+| **Layer 1** *root* | the ground: database, protection, languages | `db-connector`, `db-table`, `guard-api`, `lang-api` | `Config` of the module, or `.env` |
+| **All layers** *edit* | colors and places on every page | `theme-ui`, `layout-ui`, `layout-module-app`, `ui-studio` | `themeui.Config`, `layout.config`, `designs/*.json` |
+
+Read it from the ground up: a layer uses only the layers below it. The same small word is beside every module in the menu.
 
 Every module works the same way: `New(Config{...})`, then `Init()`.
 
@@ -31,14 +33,14 @@ import (
 func main() {
 	r := gin.Default()
 
-	// 1. basics: the database
+	// layer 1, root: the database
 	db, err := dbconnector.Open(context.Background(), dbconnector.Config{Dialect: "sqlite", DSN: "app.db"})
 	check(err)
 
-	// 2. for all pages, before the modules with pages
+	// all layers, edit: before the modules with pages
 	check(themeui.New(themeui.Config{Router: r, Theme: themeui.Nord}).Init())
 
-	// 3. login
+	// layer 2, work: the login
 	auth := authapi.New(authapi.Config{
 		Router:     r,
 		Database:   sqlstore.New(sqlstore.Config{DB: db.DB, Dialect: sqlstore.Dialect(db.Dialect)}),
@@ -46,7 +48,7 @@ func main() {
 	})
 	check(auth.Init())
 
-	// 4. your modules: the api does the work, the ui inside it makes the page
+	// layer 2, work: the api does the work, the ui inside it makes the page
 	check(fileapi.New(fileapi.Config{
 		Router: r, Auth: auth, DB: db.DB, Dialect: string(db.Dialect),
 		UI: fileui.New(fileui.Config{Prefix: "/files", Style: "grid"}),

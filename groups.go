@@ -32,6 +32,25 @@ func groupOf(name string) string {
 	return title
 }
 
+// layerOf [Private]: returns the small word beside a module in the menu, the same as in the table of web/home.md.
+func layerOf(name string) string {
+	switch name {
+	case "db-connector", "db-table", "guard-api", "lang-api":
+		return "layer 1 root"
+	case "app-kit":
+		return "layer 3 kit"
+	case "theme-ui", "layout-ui", "layout-module-app", "ui-studio":
+		return "all layers edit"
+	}
+	if strings.HasSuffix(name, "-app") {
+		return "layer 4 template"
+	}
+	if strings.HasSuffix(name, "-ui") {
+		return "layer 2 ui"
+	}
+	return "layer 2 work"
+}
+
 // groupPlace [Private]: returns the place of a title in the menu, More is last.
 func groupPlace(title string) int {
 	for i, g := range groups {
