@@ -36,19 +36,19 @@ func groupOf(name string) string {
 func layerOf(name string) string {
 	switch name {
 	case "db-connector", "db-table", "guard-api", "lang-api":
-		return "layer 1 root"
+		return "L1 Core"
 	case "app-kit":
-		return "layer 3 kit"
+		return "L3 Platform"
 	case "theme-ui", "layout-ui", "layout-module-app", "ui-studio":
-		return "all layers edit"
+		return "Design"
 	}
 	if strings.HasSuffix(name, "-app") {
-		return "layer 4 template"
+		return "L4 App"
 	}
 	if strings.HasSuffix(name, "-ui") {
-		return "layer 2 ui"
+		return "L2 Interface"
 	}
-	return "layer 2 work"
+	return "L2 Service"
 }
 
 // groupPlace [Private]: returns the place of a title in the menu, More is last.

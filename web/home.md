@@ -4,13 +4,13 @@ You configure everything in **your app**, never inside a module folder.
 
 | Layer | What it is | Modules | Configure it in |
 | --- | --- | --- | --- |
-| **Layer 4** *template* | your app, or a ready `*-app`: puts the modules together | your code | `main.go` or `app.go` |
-| **Layer 3** *kit* | database, login, roles, email, jobs, files and backup in one; optional | `app-kit` | `.env` |
-| **Layer 2** *work* | the work and its data; its page *(ui)* goes inside | `*-api` with `*-ui` | `Config` of the module |
-| **Layer 1** *root* | the ground: database, protection, languages | `db-connector`, `db-table`, `guard-api`, `lang-api` | `Config` of the module, or `.env` |
-| **All layers** *edit* | colors and places on every page | `theme-ui`, `layout-ui`, `layout-module-app`, `ui-studio` | `themeui.Config`, `layout.config`, `designs/*.json` |
+| **L4 App** | your app, or a ready `*-app`: puts the modules together | your code | `main.go` or `app.go` |
+| **L3 Platform** | database, login, roles, email, jobs, files and backup in one; optional | `app-kit` | `.env` |
+| **L2 Service**, **L2 Interface** | the service does the work and keeps the data; its interface, the pages, goes inside | `*-api` with `*-ui` | `Config` of the module |
+| **L1 Core** | the ground: database, protection, languages | `db-connector`, `db-table`, `guard-api`, `lang-api` | `Config` of the module, or `.env` |
+| **Design** | colors and places on every page, across all layers | `theme-ui`, `layout-ui`, `layout-module-app`, `ui-studio` | `themeui.Config`, `layout.config`, `designs/*.json` |
 
-Read it from the ground up: a layer uses only the layers below it. The same small word is beside every module in the menu.
+Read it from the ground up: L1 is the ground, a layer uses only the layers below it. Every module in the menu has the same tag.
 
 Every module works the same way: `New(Config{...})`, then `Init()`.
 
@@ -33,14 +33,14 @@ import (
 func main() {
 	r := gin.Default()
 
-	// layer 1, root: the database
+	// L1 Core: the database
 	db, err := dbconnector.Open(context.Background(), dbconnector.Config{Dialect: "sqlite", DSN: "app.db"})
 	check(err)
 
-	// all layers, edit: before the modules with pages
+	// Design: before the modules with pages
 	check(themeui.New(themeui.Config{Router: r, Theme: themeui.Nord}).Init())
 
-	// layer 2, work: the login
+	// L2 Service: the login
 	auth := authapi.New(authapi.Config{
 		Router:     r,
 		Database:   sqlstore.New(sqlstore.Config{DB: db.DB, Dialect: sqlstore.Dialect(db.Dialect)}),
@@ -48,7 +48,7 @@ func main() {
 	})
 	check(auth.Init())
 
-	// layer 2, work: the api does the work, the ui inside it makes the page
+	// L2 Service: the api does the work, the ui inside it makes the page
 	check(fileapi.New(fileapi.Config{
 		Router: r, Auth: auth, DB: db.DB, Dialect: string(db.Dialect),
 		UI: fileui.New(fileui.Config{Prefix: "/files", Style: "grid"}),
