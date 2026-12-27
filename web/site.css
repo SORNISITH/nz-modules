@@ -141,3 +141,4 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 .mark{width:1.05em;height:1.05em;vertical-align:-.15em}
 .mark.official,.by.official{color:#1f5fa8}.mark.community,.by.community{color:var(--muted)}
 .by{font-weight:bold}
+.readme td:first-child strong{white-space:nowrap}
