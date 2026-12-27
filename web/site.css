@@ -156,11 +156,12 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 .loading:empty{display:none}
 .loading::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.6em;border:2px solid #fff;border-top-color:transparent;border-radius:50%;vertical-align:-.1em;animation:turn .8s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
-.bug{position:relative;width:9rem;height:2.5rem;border-bottom:1px dashed var(--line)}.bug summary{list-style:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;margin:0;cursor:pointer;animation:walk 9s linear infinite}.bug summary::-webkit-details-marker{display:none}
+.toolbar>.bug{margin-right:auto}.bug{position:relative;width:14.5rem;height:2.5rem;border-bottom:1px dashed var(--line)}.bug summary{list-style:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;margin:0;cursor:pointer;animation:walk 9s linear infinite}.bug i{display:grid;animation:turn 9s linear infinite}.bug summary b{position:absolute;left:calc(100% + .375rem);padding:.125rem .5rem;background:#ffc531;color:#1f2d3d;white-space:nowrap}.bug summary b::before{content:"";position:absolute;right:100%;top:calc(50% - .3125rem);border:.3125rem solid transparent;border-right-color:#ffc531}.bug[open] summary b{visibility:hidden}.bug summary::-webkit-details-marker{display:none}
 .bug svg{width:2rem;height:2rem;fill:none;stroke:var(--green);stroke-width:1.8;animation:steps .35s ease-in-out infinite alternate}
 .bug:hover *,.bug:focus-within *,.bug[open] *{animation-play-state:paused}
 .bug div{position:absolute;z-index:20;top:calc(100% + .375rem);left:0;width:17rem;background:var(--panel);border:1px solid var(--line)}.bug p{margin:0;padding:.5rem .75rem;color:var(--muted)}.bug a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .75rem;border-top:1px solid var(--line2);color:var(--text);text-decoration:none}.bug a:hover{background:var(--head)}.bug a span{color:var(--muted)}
-@keyframes walk{0%{translate:0 0;rotate:90deg}46%{translate:6.5rem 0;rotate:90deg}50%{translate:6.5rem 0;rotate:-90deg}96%{translate:0 0;rotate:-90deg}100%{translate:0 0;rotate:90deg}}
+@keyframes walk{0%,100%{translate:0 0}46%,50%{translate:6.5rem 0}96%{translate:0 0}}
+@keyframes turn{0%,46%,100%{rotate:90deg}50%,96%{rotate:-90deg}}
 @keyframes steps{from{rotate:-7deg}to{rotate:7deg}}
 @media (prefers-reduced-motion:reduce){.loading::before,.support,.bug *{animation:none!important}}
 .mark{width:1.05em;height:1.05em;vertical-align:-.15em}
