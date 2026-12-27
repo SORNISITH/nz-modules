@@ -176,6 +176,6 @@ button,.btn{padding:.5rem .75rem;font-size:.8125rem}input,select{font-size:1rem;
 @media(max-width:760px){.core,.mine{gap:.375rem;padding-inline:.375rem}.core small,.mine code{font-size:.6875rem}}
 .wins.then li:nth-child(n) b{color:var(--c)}
 
-/* blocks on one app */
-.stack{display:block;width:100%;max-width:60rem;margin:auto}.stack g{fill:var(--blue)}.stack .app{fill:var(--nav)}.stack .data{fill:var(--green)}.stack .idea{fill:#e0661f}.stack .top{filter:brightness(1.35)}.stack .side{filter:brightness(.7)}
-.stack text{fill:#fff;font:16px var(--font);text-anchor:middle}.stack .big{font-size:21px;font-weight:bold}.stack .drop{fill:none;stroke:#e0661f;stroke-width:3}.stackline{margin:.75rem 0 0;text-align:center}
+/* the layers of one app */
+.stack{display:block;width:100%;max-width:62rem;margin:auto}.stack g{fill:var(--blue)}.stack .base{fill:var(--nav)}.stack .data{fill:var(--green)}.stack .ui{fill:#0b7f86}.stack .comp{fill:#b8407f}.stack .tpl{fill:#7a4fb5}.stack .idea{fill:#e0661f}.stack .top{filter:brightness(1.35)}.stack .side{filter:brightness(.7)}
+.stack text{fill:#fff;font:16px var(--font);text-anchor:middle}.stack .big{font-size:19px;font-weight:bold}.stack .one{fill:var(--text)}.stack .span{fill:none;stroke:var(--text);stroke-width:2.5}.stackline{margin:.75rem auto 0;max-width:62rem;text-align:center}

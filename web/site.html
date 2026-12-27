@@ -48,19 +48,26 @@
   <p class="lead">Every app needs a login, payments, file uploads and emails. I already built them, so you don't have to. Take the parts you need, and spend your time on your own idea.</p>
   <p class="lead">It is a <b>modular monolith</b>: many small modules, but only one app to build, start and put online.</p>
   <section class="panel" id="monolith">
-    <div class="ph"><span>What is a modular monolith?</span><span class="legend"><span class="k ready">ready module</span><span class="k yours">you build this</span></span></div>
+    <div class="ph"><span>What is a modular monolith?</span><span class="legend"><span class="k yours">you build this</span></span></div>
     <div class="pb pad">
-      <svg class="stack" viewBox="0 74 800 290" role="img" aria-label="Login, payments, files and email are blocks on one app with one database. Your idea is one more block on top.">
-          <g class="data"><path d="M12 306h740v52h-740z"/><path class="top" d="M12 306l34 -26h740l-34 26z"/><path class="side" d="M752 306l34 -26v52l-34 26z"/><text x="382" y="339"><tspan class="big">1 database</tspan><tspan dx="14">all parts save here</tspan></text></g>
-          <g class="app"><path d="M12 250h740v56h-740z"/><path class="top" d="M12 250l34 -26h740l-34 26z"/><path class="side" d="M752 250l34 -26v56l-34 26z"/><text x="382" y="285"><tspan class="big">1 app</tspan><tspan dx="14">one file to start and put online</tspan></text></g>
-          <g class="part"><path d="M28 146h122v96h-122z"/><path class="top" d="M28 146l18 -13h122l-18 13z"/><path class="side" d="M150 146l18 -13v96l-18 13z"/><text class="big" x="89" y="192">Login</text><text x="89" y="216">auth-api</text></g>
-          <g class="part"><path d="M174 146h122v96h-122z"/><path class="top" d="M174 146l18 -13h122l-18 13z"/><path class="side" d="M296 146l18 -13v96l-18 13z"/><text class="big" x="235" y="192">Payments</text><text x="235" y="216">pay-api</text></g>
-          <g class="part"><path d="M320 146h122v96h-122z"/><path class="top" d="M320 146l18 -13h122l-18 13z"/><path class="side" d="M442 146l18 -13v96l-18 13z"/><text class="big" x="381" y="192">Files</text><text x="381" y="216">file-api</text></g>
-          <g class="part"><path d="M466 146h122v96h-122z"/><path class="top" d="M466 146l18 -13h122l-18 13z"/><path class="side" d="M588 146l18 -13v96l-18 13z"/><text class="big" x="527" y="192">Email</text><text x="527" y="216">mail-api</text></g>
-          <path class="drop" d="M682 196v38m-9-10l9 10l9-10"/>
-          <g class="part idea"><path d="M612 96h122v96h-122z"/><path class="top" d="M612 96l18 -13h122l-18 13z"/><path class="side" d="M734 96l18 -13v96l-18 13z"/><text class="big" x="673" y="142">Your idea</text><text x="673" y="166">you build it</text></g>
+      <svg class="stack" viewBox="0 8 850 360" role="img" aria-label="One app as a package, from the bottom: database, core, APIs, one UI on top of each API, components and design, and the template on top. Your idea is one more API with its UI.">
+          <g class="data"><path d="M12 318h740v44h-740z"/><path class="top" d="M12 318l34 -26h740l-34 26z"/><path class="side" d="M752 318l34 -26v44l-34 26z"/><text x="382" y="347"><tspan class="big">Database</tspan><tspan dx="14">one is enough to start, more are possible</tspan></text></g>
+          <g class="base"><path d="M12 274h740v44h-740z"/><path class="top" d="M12 274l34 -26h740l-34 26z"/><path class="side" d="M752 274l34 -26v44l-34 26z"/><text x="382" y="303"><tspan class="big">Core</tspan><tspan dx="14">db-connector, db-table, guard-api, lang-api</tspan></text></g>
+          <g class="api"><path d="M28 192h122v70h-122z"/><path class="top" d="M28 192l18 -13h122l-18 13z"/><path class="side" d="M150 192l18 -13v70l-18 13z"/><text class="big" x="89" y="224">Login API</text><text x="89" y="245">auth-api</text></g>
+          <g class="api"><path d="M174 192h122v70h-122z"/><path class="top" d="M174 192l18 -13h122l-18 13z"/><path class="side" d="M296 192l18 -13v70l-18 13z"/><text class="big" x="235" y="224">Payment API</text><text x="235" y="245">pay-api</text></g>
+          <g class="api"><path d="M320 192h122v70h-122z"/><path class="top" d="M320 192l18 -13h122l-18 13z"/><path class="side" d="M442 192l18 -13v70l-18 13z"/><text class="big" x="381" y="224">Files API</text><text x="381" y="245">file-api</text></g>
+          <g class="api"><path d="M466 192h122v70h-122z"/><path class="top" d="M466 192l18 -13h122l-18 13z"/><path class="side" d="M588 192l18 -13v70l-18 13z"/><text class="big" x="527" y="224">Comment API</text><text x="527" y="245">comment-api</text></g>
+          <g class="idea"><path d="M612 192h122v70h-122z"/><path class="top" d="M612 192l18 -13h122l-18 13z"/><path class="side" d="M734 192l18 -13v70l-18 13z"/><text class="big" x="673" y="224">Your API</text><text x="673" y="245">your idea</text></g>
+          <g class="ui"><path d="M28 116h122v76h-122z"/><path class="top" d="M28 116l18 -13h122l-18 13z"/><path class="side" d="M150 116l18 -13v76l-18 13z"/><text class="big" x="89" y="157">Login UI</text><text x="89" y="178">auth-ui</text></g>
+          <g class="ui"><path d="M174 116h122v76h-122z"/><path class="top" d="M174 116l18 -13h122l-18 13z"/><path class="side" d="M296 116l18 -13v76l-18 13z"/><text class="big" x="235" y="157">Payment UI</text><text x="235" y="178">pay-ui</text></g>
+          <g class="ui"><path d="M320 116h122v76h-122z"/><path class="top" d="M320 116l18 -13h122l-18 13z"/><path class="side" d="M442 116l18 -13v76l-18 13z"/><text class="big" x="381" y="157">Files UI</text><text x="381" y="178">file-ui</text></g>
+          <g class="ui"><path d="M466 116h122v76h-122z"/><path class="top" d="M466 116l18 -13h122l-18 13z"/><path class="side" d="M588 116l18 -13v76l-18 13z"/><text class="big" x="527" y="157">Comment UI</text><text x="527" y="178">comment-ui</text></g>
+          <g class="idea"><path d="M612 116h122v76h-122z"/><path class="top" d="M612 116l18 -13h122l-18 13z"/><path class="side" d="M734 116l18 -13v76l-18 13z"/><text class="big" x="673" y="157">Your UI</text><text x="673" y="178">your idea</text></g>
+          <g class="comp"><path d="M12 84h740v44h-740z"/><path class="top" d="M12 84l34 -26h740l-34 26z"/><path class="side" d="M752 84l34 -26v44l-34 26z"/><text x="382" y="113"><tspan class="big">Component and design</tspan><tspan dx="14">component-ui, theme-ui, layout-ui</tspan></text></g>
+          <g class="tpl"><path d="M12 40h740v44h-740z"/><path class="top" d="M12 40l34 -26h740l-34 26z"/><path class="side" d="M752 40l34 -26v44l-34 26z"/><text x="382" y="69"><tspan class="big">Template</tspan><tspan dx="14">starter-app, blog-app, portfolio-app</tspan></text></g>
+          <path class="span" d="M796 14h10v278h-10"/><text class="big one" transform="translate(830 153) rotate(90)">1 app</text>
       </svg>
-      <p class="stackline">Every part is its own block. Put in what you need, change one, and the others stay the same.</p>
+      <p class="stackline">Read it from the bottom: the database keeps the data, the API does the work, the UI shows it, components give it one look, and the template is the finished app.</p>
     </div>
   </section>
   <section class="panel" id="architecture">
