@@ -1,37 +1,42 @@
-## What is a module?
+## The whole idea
 
-A folder with Go code that does one job. Every module has the same three parts:
-
-| Part | Its job |
-| --- | --- |
-| `Config` | what the app gives to the module: router, database, texts |
-| `New(Config)` | makes the module and fills in the defaults |
-| `Init() error` | checks the settings and adds the pages. Something is missing? It returns an error |
-
-You don't need our modules to make one. Start without them, then add only what you need.
-
-## The folders
-
-Start with a folder inside your app. That is already a module:
+The app owns the router, the login and the database. It gives them to every module. Your module takes them the same way, so it fits.
 
 ```text
-my-app/
-├── go.mod
-├── main.go            connects everything
-├── greet/             your first module, without our modules
-│   ├── greet.go
-│   └── greet_test.go
-└── notes/             your second module, with login and database
-    └── notes.go
+main.go
+  router, login, database
+     │
+     ├── file-api     ready module
+     ├── pay-api      ready module
+     └── notes        YOUR module, plugged in the same way
 ```
 
-One folder, one job. Give it its own repo later, when a second app needs it.
+**4 rules, then it fits:**
 
-## Without our modules
+1. It has `Config`, `New(Config)` and `Init() error`.
+2. `Config` uses [the same names](#readme-what-goes-into-config) as our modules.
+3. It takes the router, login and database from the app. It never makes its own.
+4. Something is missing? `Init` returns an error. It never stops the app.
 
-You need [Go](https://go.dev/dl/) and the router Gin, nothing else.
+## What goes into Config
 
-**1. Make the folders**
+Take only what you need, but keep the name and the type:
+
+| Your module needs | Write this in `Config` | The app gives |
+| --- | --- | --- |
+| pages or an API | `Router gin.IRouter` | `r` |
+| its own address | `Prefix string` | nothing, you set a default |
+| who is logged in | `Auth authapi.Authenticator` | `auth` |
+| to save data | `DB *sql.DB` | `db.DB` |
+| the kind of database | `Dialect string` | `string(db.Dialect)` |
+| only for managers | `Admin gin.HandlerFunc` | `perms.Require("notes", "manage")` |
+| your own settings | `string`, `int`, `bool`, like `Max int` | nothing, or a value in `app.config` |
+
+`Router` alone is enough for the smallest module.
+
+## Start here
+
+The smallest module. It needs only [Go](https://go.dev/dl/) and Gin, none of our modules.
 
 ```bash
 mkdir -p my-app/greet && cd my-app
@@ -39,7 +44,7 @@ go mod init my-app
 go get github.com/gin-gonic/gin
 ```
 
-**2. The module:** `greet/greet.go`
+**The module:** `greet/greet.go`
 
 ```go
 package greet
@@ -86,7 +91,7 @@ func (m *Module) show(c *gin.Context) {
 }
 ```
 
-**3. Use it:** `main.go`
+**Plug it in:** `main.go`
 
 ```go
 package main
@@ -108,47 +113,15 @@ func main() {
 }
 ```
 
-**4. Start it:** `go run .`, then open <http://127.0.0.1:8080/greet/Dara>. You see `Good morning Dara`.
+Run `go run .` and open <http://127.0.0.1:8080/greet/Dara>. You see `Good morning Dara`.
 
-## Test it
+## Add login and database
 
-A small test is enough: `greet/greet_test.go`
+The same shape, only `Config` asks for more. Here every person has their own notes.
 
-```go
-package greet
+Start with the app from [Your first 5 minutes](../#readme-your-first-5-minutes), it has the login and the database.
 
-import (
-	"net/http/httptest"
-	"testing"
-
-	"github.com/gin-gonic/gin"
-)
-
-func TestGreet(t *testing.T) {
-	r := gin.New()
-	if err := New(Config{Router: r}).Init(); err != nil {
-		t.Fatal(err)
-	}
-	w := httptest.NewRecorder()
-	r.ServeHTTP(w, httptest.NewRequest("GET", "/greet/Dara", nil))
-	if w.Body.String() != "Hello Dara" {
-		t.Error(w.Body.String())
-	}
-	if New(Config{}).Init() == nil {
-		t.Error("no error without a Router")
-	}
-}
-```
-
-Run it with `go test ./...`.
-
-## With our modules
-
-Now a module that needs a login and a database: every person has their own notes. The shape is the same, only `Config` asks for more.
-
-**1. Start with the app** from [Your first 5 minutes](../#readme-your-first-5-minutes). It has the login and the database already.
-
-**2. The module:** `notes/notes.go`
+**The module:** `notes/notes.go`
 
 ```go
 package notes
@@ -179,6 +152,7 @@ type Config struct {
 	DB      *sql.DB               // required
 	Dialect string                // required: "sqlite", "postgres" or "mysql"
 	Prefix  string                // "/api/notes" (default)
+	Max     int                   // 100 (default): notes in the list
 }
 
 type Module struct {
@@ -190,6 +164,9 @@ type Module struct {
 func New(config Config) *Module {
 	if config.Prefix == "" {
 		config.Prefix = "/api/notes"
+	}
+	if config.Max <= 0 {
+		config.Max = 100
 	}
 	return &Module{config, dbtable.Table[Note]{DB: config.DB, Dialect: config.Dialect, Name: "my_notes"}}
 }
@@ -211,7 +188,7 @@ func (m *Module) Init() error {
 // list: GET /api/notes, only your own notes.
 func (m *Module) list(c *gin.Context) {
 	user, _ := authapi.CurrentUser(c)
-	notes, err := m.notes.Find(c.Request.Context(), "WHERE user_id = ? LIMIT 100", user.ID)
+	notes, err := m.notes.Find(c.Request.Context(), "WHERE user_id = ? LIMIT ?", user.ID, m.config.Max)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "try again"})
 		return
@@ -236,50 +213,70 @@ func (m *Module) add(c *gin.Context) {
 }
 ```
 
-**3. Use it:** add `"my-app/notes"` to the imports of `main.go`, and this before `check(settings.Init())`:
+**Plug it in:** add `"my-app/notes"` to the imports of `main.go`, and this before `check(settings.Init())`:
 
 ```go
-	check(notes.New(notes.Config{
+	mine := notes.Config{
 		Router:  r,
 		Auth:    auth,
 		DB:      db.DB,
 		Dialect: string(db.Dialect),
-	}).Init())
+	}
+	check(settings.Read("notes", &mine))
+	check(notes.New(mine).Init())
 ```
 
-**4. Start it:** `go mod tidy && go run .`, make an account at <http://127.0.0.1:8080/register>, then open <http://127.0.0.1:8080/api/notes>. You see `[]`: no notes yet. Add one in the console of the browser (F12):
+Run `go mod tidy && go run .`, make an account at <http://127.0.0.1:8080/register>, then open <http://127.0.0.1:8080/api/notes>. You see `[]`: it works, there are no notes yet.
 
-```js
-await fetch('/api/notes', {method: 'POST', body: JSON.stringify({text: 'Buy rice'})})
+Your module is now also in `app.config`, like ours:
+
+```json
+{
+  "notes": {
+    "Max": 20
+  }
+}
 ```
 
-Reload the page, your note is there. Another account does not see it.
+## Replace a part of our module
 
-## What can my module use?
+Some of our modules have an open place for your code. Example: `auth-api` makes the link for a new password, your module sends it.
 
-Take only what you need. Each one is a field in your `Config`:
+`sender/sender.go`
 
-| You need | Field in your `Config` | The app gives |
-| --- | --- | --- |
-| who is logged in | `Auth authapi.Authenticator` | `auth` |
-| only for managers | `Admin gin.HandlerFunc` | `perms.Require("notes", "manage")` |
-| to save data | `DB *sql.DB` and `Dialect string` | `db.DB` and `string(db.Dialect)` |
-| to tell the app about news | `OnAdd func(ctx context.Context, note Note)` | its own function, for example one that sends an email |
+```go
+package sender
 
-**You want a login, but not our login?** Ask for a function: `UserID func(c *gin.Context) string`. Then your module fits every app, also one without our modules.
+import (
+	"context"
+	"log"
 
-For a module with its own page, buttons and colors, see [Your first component](../#readme-your-first-component).
+	authapi "github.com/SORNISITH/auth-api"
+)
 
-## Good habits
+// Sender: sends the link for a new password.
+type Sender struct{}
 
-| Do | Don't |
-| --- | --- |
-| return an error from `Init` | stop the program inside a module |
-| use the database of the app | open a second one |
-| put every setting in `Config` | read `.env` inside the module |
-| give defaults, so a small `Config` works | ask for ten settings |
-| ask for an interface or a function | use the inside of another module |
-| check who owns the data, in every route | trust an ID that comes from the browser |
+// Go checks here that it fits.
+var _ authapi.PasswordResetNotifier = Sender{}
+
+func (Sender) SendPasswordReset(ctx context.Context, msg authapi.PasswordResetMessage) error {
+	log.Println("for testing only:", msg.Email, msg.Link) // send your SMS or chat message here
+	return nil
+}
+```
+
+Plug it in: `authapi.Config{ResetNotifier: sender.Sender{}}`. All open places are in [Extend it](../#readme-extend-it).
+
+## Does it fit?
+
+- It has `Config`, `New` and `Init() error`
+- The names in `Config` are the same as ours
+- A small `Config` works, the rest has defaults
+- No `log.Fatal`, no own server, no own database connection
+- Its address and its table have their own name, not one of ours
+- Every route checks who is logged in and who owns the data
+- It has a small test
 
 ## Give it to others
 
