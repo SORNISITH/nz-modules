@@ -91,7 +91,7 @@ go run ./cmd/build -out public -local ..            # build from local folders
 | --- | --- | --- |
 | `Home` | `bool` | `false` |
 | `Draw` | `bool` | `false`; `true` = drawing editor |
-| `Make` | `bool` | `false`; `true` = how to make a module, text in `web/make.md` |
+| `Make` | `bool` | `false`; `true` = how modules connect, and how to make one; text in `web/make.md` |
 | `FAQ` | `bool` | `false`; `true` = why this project is made, text in `web/faq.md` |
 | `Module` | `*mdengine.Module` | `nil`; no `Home`, `Draw`, `Make`, `FAQ` or `Module` = not found page |
 | `Modules` | `[]mdengine.Module` | left menu and module list |

@@ -25,7 +25,7 @@
     <a href="{{.Base}}/"{{if .Home}} class="active" aria-current="page"{{end}}>Overview</a>
     {{if .Home}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/draw"{{if .Draw}} class="active" aria-current="page"{{end}}>Draw architecture</a>
-    <a href="{{.Base}}/make"{{if .Make}} class="active" aria-current="page"{{end}}>Make a module</a>
+    <a href="{{.Base}}/make"{{if .Make}} class="active" aria-current="page"{{end}}>How modules connect</a>
     {{if .Make}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
     <a href="{{.Base}}/faq"{{if .FAQ}} class="active" aria-current="page"{{end}}>FAQ</a>
     {{if .FAQ}}<div class="sections">{{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</div>{{end}}
@@ -110,7 +110,7 @@
   </section>
   <section class="panel" id="add">
     <div class="ph"><span>Add your module</span><a class="btn go" href="{{.AddURL}}" target="_blank" rel="noreferrer">+ Add your module</a></div>
-    <div class="pb pad readme"><p>Fill an open box, or make another version of a ready part. Both are welcome. Your first one? Read <a href="{{.Base}}/make">Make a module</a>.</p>
+    <div class="pb pad readme"><p>Fill an open box, or make another version of a ready part. Both are welcome. Your first one? Read <a href="{{.Base}}/make">How modules connect</a>.</p>
     <p><b>Example to copy:</b> <a href="{{.Base}}/modules/auth-perm-ui">auth-perm-ui</a>. It is small: one Go file, one test, a README and a few web files. Its line in our list is <a href="https://github.com/SORNISITH/nz-modules/blob/main/modules/auth-perm-ui.json" target="_blank" rel="noreferrer">modules/auth-perm-ui.json</a>.</p><ol>
       <li>Follow the pattern: <code>New(Config{...})</code>, then <code>Init()</code> returns an error. Another version of a ready part must implement its interface, see <a href="#readme-extend-it">Extend it</a>.</li>
       <li>Name it after the part: <code>auth-api-mongo</code>, <code>auth-perm-simple</code>, <code>router-fiber</code>, <code>cache-redis</code>. Then it shows up in the drawings by itself.</li>
@@ -121,11 +121,23 @@
     </ol></div>
   </section>
 {{else if .Make}}
-  <div class="toolbar"><h1>Make a module</h1></div>
-  <p class="lead">Write your own module and plug it into an app, next to ours. Start with the idea, then copy the code.</p>
+  <div class="toolbar"><h1>How modules connect</h1></div>
+  <p class="lead">Make your own module. Same plugs as ours, so it fits into every app.</p>
   <section class="panel">
-    <div class="ph"><span>Your module, our modules, one app</span><span class="src">copy and change it</span></div>
-    <div class="pb pad readme faq">{{.Readme}}</div>
+    <div class="ph"><span>The picture</span><span class="src">one color = one plug</span></div>
+    <div class="pb pad readme faq">
+      <div class="strip">
+        <div class="power"><b>Your app</b> <code>main.go</code><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#e0661f">Login</b><b style="--c:#c0392b">Rights</b></span></div>
+        <div class="units">
+          <div><span class="pins" aria-hidden="true"><i style="--c:#1f5fa8"></i><i style="--c:#1a7f37"></i><i style="--c:#e0661f"></i></span><b>file-api</b><small>ready module</small><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#e0661f">Login</b></span></div>
+          <div><span class="pins" aria-hidden="true"><i style="--c:#1f5fa8"></i><i style="--c:#1a7f37"></i><i style="--c:#c0392b"></i></span><b>contact-api</b><small>ready module</small><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#c0392b">Rights</b></span></div>
+          <div class="mine"><span class="pins" aria-hidden="true"><i style="--c:#1f5fa8"></i><i style="--c:#1a7f37"></i><i style="--c:#e0661f"></i></span><b>notes</b><small>YOUR module</small><span class="chips"><b style="--c:#1f5fa8">Router</b><b style="--c:#1a7f37">Database</b><b style="--c:#e0661f">Login</b></span></div>
+        </div>
+      </div>
+      <p>The app has the sockets. A module brings the plugs. Same plug, so it fits.</p>
+      <ol class="wins then"><li style="--c:#1f5fa8"><b>1. Config</b><code>the plugs</code></li><li style="--c:#1a7f37"><b>2. New(Config)</b><code>plug it in</code></li><li style="--c:#e0661f"><b>3. Init()</b><code>switch it on</code></li></ol>
+      {{.Readme}}
+    </div>
   </section>
 {{else if .FAQ}}
   <div class="toolbar"><h1>FAQ</h1></div>

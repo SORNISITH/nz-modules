@@ -208,14 +208,14 @@ func (p Page) Render() ([]byte, error) {
 	case p.FAQ, p.Make:
 		title, source := "FAQ", faqMarkdown
 		if p.Make {
-			title, source = "Make a module", makeMarkdown
+			title, source = "How modules connect", makeMarkdown
 		}
 		text, err := mdengine.RenderMarkdown(source)
 		if err != nil {
 			return nil, err
 		}
 		v.Title = title
-		text, v.Sections = readmeSections(text)
+		text, v.Sections = readmeSections(plugChips(text))
 		v.Readme = template.HTML(text)
 	case p.Module != nil:
 		v.Title = p.Module.Name
@@ -290,6 +290,25 @@ func readmeSections(source string) (string, []section) {
 		return `<h2 id="` + id + `">` + inner + `</h2>`
 	})
 	return source, sections
+}
+
+var plugLine = regexp.MustCompile(`<p>Plugs: ([^<]*)</p>`)
+
+// plugChips [Private]: draws a line like "Plugs: Router, Login" in the colors of the sockets.
+func plugChips(source string) string {
+	return plugLine.ReplaceAllStringFunc(source, func(line string) string {
+		out := `<p class="chips">`
+		for _, title := range strings.Split(plugLine.FindStringSubmatch(line)[1], ", ") {
+			color := ownSocket.Color
+			for _, s := range sockets {
+				if s.Title == title {
+					color = s.Color
+				}
+			}
+			out += `<b style="--c:` + color + `">` + title + `</b>`
+		}
+		return out + "</p>"
+	})
 }
 
 var foldHeading = regexp.MustCompile(`(?s)<h2( id="[^"]*")>(.*?)</h2>`)
