@@ -44,7 +44,7 @@ const setup = () => {
   };
 
   // the code of the first steps gets a copy button
-  for (const pre of document.querySelectorAll('#start pre')) {
+  for (const pre of document.querySelectorAll('.folds details:nth-of-type(-n+2) pre')) {
     const button = Object.assign(document.createElement('button'), { type: 'button', className: 'btn copypre', textContent: 'Copy', ariaLabel: 'Copy the code' });
     const code = pre.textContent;
     button.onclick = async () => {
@@ -54,7 +54,10 @@ const setup = () => {
     pre.prepend(button);
   }
   // a link to a closed part opens it
-  const reveal = () => { const part = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1))); if (part && part.matches('#board,#inside')) part.querySelector('details').open = true; };
+  const reveal = () => {
+    const part = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1))), fold = part && (part.matches('details') ? part : part.id === 'board' && part.querySelector('details'));
+    if (fold && !fold.open) { fold.open = true; part.scrollIntoView(); }
+  };
   addEventListener('hashchange', reveal, { signal: page.signal });
   reveal();
 

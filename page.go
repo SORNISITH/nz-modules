@@ -189,10 +189,10 @@ func (p Page) Render() ([]byte, error) {
 			start = strings.Replace(start, `src="`+name+`"`, `src="data:image/png;base64,`+base64.StdEncoding.EncodeToString(picture)+`"`, 1)
 		}
 		home, more := readmeSections(home)
-		v.Start, v.Readme = template.HTML(start), template.HTML(home)
+		v.Start, v.Readme = template.HTML(folds(start)), template.HTML(folds(home))
 		v.Drawings = drawings(graphs, p.Modules, p.Base)
 		v.Board = p.board(v.Menu)
-		v.Sections = slices.Concat(v.Sections, []section{{"configuration", "Configuration"}}, more, []section{{"inside", "How it works inside"}, {"architecture", "Architecture"}, {"board", "All settings"}, {"add", "Add your module"}})
+		v.Sections = slices.Concat([]section{{"architecture", "Architecture"}, {"configuration", "Foundation"}}, v.Sections, more, []section{{"inside", "How it works inside"}, {"board", "All settings"}, {"add", "Add your module"}})
 	case p.Draw:
 		v.Title, v.DrawJS, v.Entries = "Draw architecture", template.JS(drawJS), all
 	case p.Module != nil:
@@ -268,6 +268,17 @@ func readmeSections(source string) (string, []section) {
 		return `<h2 id="` + id + `">` + inner + `</h2>`
 	})
 	return source, sections
+}
+
+var foldHeading = regexp.MustCompile(`(?s)<h2( id="[^"]*")>(.*?)</h2>`)
+
+// folds [Private]: puts every h2 with its text in a closed part.
+func folds(source string) string {
+	source = foldHeading.ReplaceAllString(source, "</details><details$1><summary>$2</summary>")
+	if source = strings.TrimSpace(source); !strings.HasPrefix(source, "</details>") {
+		return source
+	}
+	return strings.TrimPrefix(source, "</details>") + "</details>"
 }
 
 var readmeLink = regexp.MustCompile(`(<(img|a)\b[^>]*\b(?:src|href)=")([^"]+)(")`)

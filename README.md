@@ -6,10 +6,9 @@ Holds one small file per module and builds the public NZ G0-MODULE website from 
 
 | On the site | What you see |
 | --- | --- |
-| Overview, Start here | a first app in 5 minutes, and how to change one thing |
-| Overview, Configuration | the four places to change things, and what you plug into a module |
-| Overview, It doesn't work | the usual errors and what to do |
-| Overview, How it works inside | the house of layers L1 to L4 |
+| Overview, Architecture | how the modules work together |
+| Overview, Foundation | what you plug into a module, and the four places to change things |
+| Overview, More | a first app in 5 minutes, usual errors, your own module, L1 to L4 |
 | Overview, All settings | one row for each module: what it needs, what is optional |
 | Page of a module, Settings | its fields, read from its `Config` and the table in its README |
 

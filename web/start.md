@@ -113,4 +113,4 @@ The page made a file `app.config` for you. You can also change it by hand:
 }
 ```
 
-That is how you configure every module. Next: the four places where things are.
+That is how you configure every module.

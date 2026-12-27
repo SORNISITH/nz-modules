@@ -12,20 +12,20 @@ import (
 // socket [Private]: one kind of setting that many modules have, with its color.
 type socket struct {
 	Key, Title, Color string
-	Plug, Job, From   string // what you give, what it is for, the module it comes from
+	Plug, Job         string // what you give, what it is for
 	fields            []string
 }
 
 var sockets = []socket{
-	{"router", "Router", "#1f5fa8", "Router: r", "The door. The module opens its addresses in your app.", "gin", []string{"Router"}},
-	{"db", "Database", "#1a7f37", "DB: db.DB", "The memory. The module saves its data here.", "db-connector", []string{"DB", "Dialect", "Database", "DSN"}},
-	{"auth", "Login", "#e0661f", "Auth: auth", "Who is this person?", "auth-api", []string{"Auth"}},
-	{"admin", "Rights", "#c0392b", "Admin: isAdmin", "Who may manage it?", "auth-perm", []string{"Admin", "Admins", "AdminEmails", "Allow", "May", "Manager"}},
-	{"ui", "Pages", "#7a4fb5", "UI: fileui.New(...)", "What people see. Another module goes in here.", "a *-ui module", []string{"UI"}},
-	{"prefix", "Address", "#0b7f86", "Prefix: \"/files\"", "Where people open it.", "", []string{"Prefix", "Path", "RoutePrefix"}},
-	{"look", "Look", "#b8407f", "Title: \"My files\"", "Its title and colors. For all pages at once: theme-ui.", "theme-ui", []string{"Title", "Theme", "Style", "Scale", "CSS", "Header"}},
-	{"words", "Words", "#8a6d00", "Lang: \"km\"", "Its language, and your own words for its texts.", "", []string{"Lang", "Languages", "Texts"}},
-	{"events", "Events", "#5a6572", "OnChange: tellMe", "Your function. The module calls it when something happens.", "", nil},
+	{"router", "Router", "#1f5fa8", "Router: r", "Opens its addresses in your app.", []string{"Router"}},
+	{"db", "Database", "#1a7f37", "DB: db.DB", "Saves its data.", []string{"DB", "Dialect", "Database", "DSN"}},
+	{"auth", "Login", "#e0661f", "Auth: auth", "Who is this person?", []string{"Auth"}},
+	{"admin", "Rights", "#c0392b", "Admin: isAdmin", "Who may manage it?", []string{"Admin", "Admins", "AdminEmails", "Allow", "May", "Manager"}},
+	{"ui", "Pages", "#7a4fb5", "UI: fileui.New(...)", "What people see.", []string{"UI"}},
+	{"prefix", "Address", "#0b7f86", "Prefix: \"/files\"", "Where people open it.", []string{"Prefix", "Path", "RoutePrefix"}},
+	{"look", "Look", "#b8407f", "Title: \"My files\"", "Its title and colors.", []string{"Title", "Theme", "Style", "Scale", "CSS", "Header"}},
+	{"words", "Words", "#8a6d00", "Lang: \"km\"", "Its language and texts.", []string{"Lang", "Languages", "Texts"}},
+	{"events", "Events", "#5a6572", "OnChange: tellMe", "Calls your function when something happens.", nil},
 }
 
 // Place [Public]: the file where people change it, see the four places on the Overview.

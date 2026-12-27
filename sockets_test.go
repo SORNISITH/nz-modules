@@ -62,7 +62,7 @@ func TestOverviewStart(t *testing.T) {
 		t.Fatal(err)
 	}
 	page, last := string(home), -1
-	for _, id := range []string{"start", "readme-your-first-5-minutes", "readme-change-one-thing", "configuration", "readme-it-doesn-t-work", "inside", "architecture", "board", "add"} {
+	for _, id := range []string{"architecture", "configuration", "more", "readme-your-first-5-minutes", "readme-change-one-thing", "readme-it-doesn-t-work", "inside", "board", "add"} {
 		at := strings.Index(page, `id="`+id+`"`)
 		if at <= last {
 			t.Errorf("%s is missing or in the wrong place", id)
