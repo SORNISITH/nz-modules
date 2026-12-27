@@ -28,6 +28,9 @@ import (
 // siteURL [Private]: the website, for search engines.
 const siteURL = "https://sornisith.github.io"
 
+// googleFile [Private]: shows Google Search Console who owns the website.
+const googleFile = "google6c828f04295c3235.html"
+
 var validFile = regexp.MustCompile(`^modules/[a-z0-9][a-z0-9-]*\.json$`)
 
 // entry [Private]: one file in modules/.
@@ -243,7 +246,8 @@ func write(out, base string, scale float64, modules []mdengine.Module) error {
 		}
 	}
 	slices.Sort(addresses)
-	if err := errors.Join(os.WriteFile(filepath.Join(out, "sitemap.xml"), nzmodules.Sitemap(addresses), 0o644), os.WriteFile(filepath.Join(out, "cover.png"), nzmodules.Cover, 0o644)); err != nil {
+	if err := errors.Join(os.WriteFile(filepath.Join(out, "sitemap.xml"), nzmodules.Sitemap(addresses), 0o644), os.WriteFile(filepath.Join(out, "cover.png"), nzmodules.Cover, 0o644),
+		os.WriteFile(filepath.Join(out, googleFile), []byte("google-site-verification: "+googleFile), 0o644)); err != nil {
 		return err
 	}
 	log.Printf("wrote %d pages to %s", len(pages), out)
