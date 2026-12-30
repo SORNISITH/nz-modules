@@ -13,7 +13,7 @@ var groups = []struct {
 	{"Messages", "M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3M8 9h8M8 13h5", []string{"mail-api", "notify-api", "telegram-api", "live-api", "comment-api", "comment-ui", "contact-api", "newsletter-api"}},
 	{"Files and design", "M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5", []string{"file-api", "file-ui", "pdf-engine", "card-design-api", "card-design-ui", "map-ui"}},
 	{"Ready for a business", "M4 10v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M4.5 4h15L22 9.5H2zM10 20v-5h4v5", []string{"booking-api", "booking-ui", "project-api", "project-ui", "repair-api", "repair-ui", "print-api", "print-ui", "ride-api", "ride-ui", "pcbuild-api", "pcbuild-ui", "invite-engine"}},
-	{"Look and language", "M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5", []string{"component-ui", "theme-ui", "layout-ui", "layout-module-app", "ui-studio", "dev-ui", "error-ui", "lang-api"}},
+	{"Look and language", "M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5", []string{"component-ui", "theme-ui", "layout-ui", "layout-module-app", "ui-studio", "dev-ui", "error-ui", "lang-api", "htmx-api"}},
 	{"Safety and work", "M12 2.5l8 3V12c0 5-4 8-8 9.5C8 20 4 17 4 12V5.5zM8.5 12l2.5 2.5 4.5-5", []string{"guard-api", "audit-api", "backup-api", "job-api", "visit-api", "monitor-api", "md-engine"}},
 }
 

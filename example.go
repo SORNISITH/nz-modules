@@ -34,17 +34,21 @@ var specials = map[string]string{
 
 // fieldCode [Private]: values that the type does not tell.
 var fieldCode = map[string]string{
+	"apikey-api.Scopes":  `map[string]string{"/api/notes": "notes"}`,
 	"auth-api.Database":  "sqlstore.New(sqlstore.Config{DB: db.DB, Dialect: sqlstore.Dialect(db.Dialect)})",
+	"export-api.Exports": `[]exportapi.Export{{Name: "orders", Columns: []string{"customer", "total"}, Rows: func(_ context.Context, _ authapi.User, add func(...any) error) error { return add("Dara", 12.5) }}}`,
 	"import-api.Columns": `[]importapi.Column{{Key: "name"}, {Key: "phone"}}`,
 	"layout-ui.File":     `"layout.config"`,
 	"mail-api.From":      `"My shop <shop@example.com>"`,
 	"mail-api.Host":      `os.Getenv("SMTP_HOST")`,
 	"mail-api.Password":  `os.Getenv("SMTP_PASSWORD")`,
 	"mail-api.Username":  `os.Getenv("SMTP_USERNAME")`,
+	"pos-ui.Products":    `func(context.Context) ([]posui.Product, error) { return []posui.Product{{ID: "tea", Name: "Tea", Price: 150}}, nil }`,
 	"support-me.PayPal":  `"name"`,
 	"lang-api.Files":     `os.DirFS("locales")`,
 	"pay-api.Products":   `map[string]payapi.Product{"pro": {Price: "price_123", Subscription: true}}`,
 	"pay-api.Provider":   "payapi.StripeFromEnv()",
+	"webhook-api.Jobs":   `jobapi.New(jobapi.Config{DB: db.DB, Dialect: string(db.Dialect)})`,
 }
 
 // fieldNote [Private]: comments of fieldCode.
@@ -58,6 +62,7 @@ var packages = map[string]string{
 	"context": `"context"`, "errors": `"errors"`, "bookingui": `bookingui "github.com/SORNISITH/booking-ui"`, "fs": `"io/fs"`, "log": `"log"`, "os": `"os"`, "time": `"time"`,
 	"gin": `"github.com/gin-gonic/gin"`, "sqlstore": `"github.com/SORNISITH/auth-api/database/sqlstore"`,
 	"telegramapi": `telegramapi "github.com/SORNISITH/telegram-api"`,
+	"jobapi":      `jobapi "github.com/SORNISITH/job-api"`,
 	"authapi":     `authapi "github.com/SORNISITH/auth-api"`, "layoutui": `layoutui "github.com/SORNISITH/layout-ui"`,
 }
 
